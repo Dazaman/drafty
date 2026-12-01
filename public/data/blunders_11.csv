@@ -1,15 +1,15 @@
 team,waiver_or_free,waiver_gw,next_gw,player_in,player_in_pts,player_out,player_out_pts,net_pts
-Burp Cloth United,w,11,,Henderson,,Horníček,,
-Lulli XI,w,11,,Khusanov,,Palestra,,
-Burp Cloth United,w,11,,O'Reilly,,Gudmundsson,,
-dazzoomzzoom,w,11,,Mitchell,,Hall,,
-dazzoomzzoom,w,11,,Murillo,,Jacquet,,
-Tension nae leni FC,f,11,,George,,Iwobi,,
-Lulli XI,f,11,,Guéhi,,Khusanov,,
-Tension nae leni FC,f,11,,Mukiele,,Acheampong,,
-Tension nae leni FC,w,11,,Delap,,Thomas-Asante,,
-Burp Cloth United,w,11,,Doku,,Tel,,
-Lulli XI,w,11,,E.Le Fée,,Hinshelwood,,
-Business Class,w,11,,Costinha,,Mykolenko,,
-Mazak United,f,11,,Leno,,Martinez,,
-Business Class,w,11,,Pedro Porro,,Kerkez,,
+Burp Cloth United,w,11,12,Henderson,1,Horníček,11,-10
+Burp Cloth United,w,11,12,O'Reilly,1,Gudmundsson,11,-10
+dazzoomzzoom,w,11,12,Mitchell,1,Hall,10,-9
+Business Class,w,11,12,Costinha,0,Mykolenko,3,-3
+Business Class,w,11,12,Pedro Porro,0,Kerkez,3,-3
+Tension nae leni FC,f,11,12,George,1,Iwobi,2,-1
+Lulli XI,f,11,12,Guéhi,2,Khusanov,3,-1
+dazzoomzzoom,w,11,12,Murillo,3,Jacquet,4,-1
+Tension nae leni FC,f,11,12,Mukiele,1,Acheampong,1,0
+Mazak United,f,11,12,Leno,2,Martinez,2,0
+Lulli XI,w,11,12,E.Le Fée,1,Hinshelwood,0,1
+Lulli XI,w,11,12,Khusanov,3,Palestra,1,2
+Burp Cloth United,w,11,12,Doku,2,Tel,0,2
+Tension nae leni FC,w,11,12,Delap,4,Thomas-Asante,1,3

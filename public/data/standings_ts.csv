@@ -2,8 +2,8 @@ name,gw,pos
 Kumail,1,1
 Sheheryar,1,2
 Babar,1,3
-Feroze,1,4
 Noman,1,4
+Feroze,1,4
 Ammar,1,6
 Faaiz,1,7
 Danial,1,8
@@ -87,3 +87,11 @@ Feroze,11,5
 Ammar,11,6
 Danial,11,7
 Faaiz,11,8
+Kumail,12,1
+Babar,12,2
+Noman,12,3
+Sheheryar,12,4
+Feroze,12,5
+Ammar,12,6
+Danial,12,7
+Faaiz,12,8
