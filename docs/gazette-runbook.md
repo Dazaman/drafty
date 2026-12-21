@@ -1,0 +1,70 @@
+# Funding Scheme Gazette runbook
+
+The Gazette turns published FPL Draft scores into an edition for each completed gameweek. Its website, downloadable image and PDF use the same editorial. The local Codex automation writes new articles and publishes them; no GitHub-hosted LLM or API key is required.
+
+## Schedule and data flow
+
+- GitHub Actions runs `Weekly Data Refresh` on Tuesdays at 00:00 UTC. Scheduled starts can be delayed. A successful refresh commits score exports to `main`, triggering the Vercel deployment.
+- The local Codex automation checks on Wednesday and Thursday at 09:00 in the device's local timezone. It writes missing or stale completed editions, publishes them and saves the image and PDF. The Mac and Codex must be available for a local run.
+- `public/data/config.json` identifies the league, dataset season and last finished gameweek. `public/data/journey.json` contains reconciled scoring XIs. Weekly transfer comparisons come from `public/data/blunders_<previous GW>.csv`.
+- `public/editorials.json` stores the articles. Each edition includes a fingerprint of its source data. If relevant scores change, the website falls back to its data-derived text until an updated editorial is published.
+
+## Prepare
+
+From the repository root, check for unrelated work and sync the published data safely.
+
+```sh
+git status --short
+git fetch origin
+git log --oneline HEAD..origin/main
+```
+
+Fast-forward only when appropriate, preserving any local work. Check the [refresh workflow](https://github.com/Dazaman/drafty/actions/workflows/weekly_refresh.yaml) and the live `/data/config.json` if the expected gameweek has not appeared. Use a recent Node version capable of running TypeScript directly, as used by the repository's test commands.
+
+## Write an edition
+
+```sh
+node scripts/gazette-editorial.mjs list
+node scripts/gazette-editorial.mjs context 15 > /tmp/gazette-gw15-context.json
+```
+
+Replace `15` with the completed gameweek. The context includes the season, league ID, source key, standings, weekly points, reconciled player scores and goals/assists, transfers, bracket result and computed awards. Use these facts to write a newspaper lead, a group-chat verdict and one headline and report for each manager. Check every claim against the context. A transfer comparison uses the incoming and outgoing players' next-week scores, which may differ from points counted in a manager's scoring XI. Preserve ties and avoid invented events or quotes.
+
+Create a temporary UTF-8 JSON file with this shape. Copy the exact `season`, `leagueCode`, `gw` and `sourceKey` from the context. Include every manager under their exact `name`.
+
+```json
+{
+  "season": "2026/2027",
+  "leagueCode": 25129,
+  "gw": 15,
+  "sourceKey": "COPY_FROM_CONTEXT",
+  "lead": {"headline": "Headline", "description": "Front-page story"},
+  "verdict": "Group-chat verdict",
+  "reports": {
+    "MANAGER_NAME": {"headline": "Headline", "description": "Manager report"}
+  }
+}
+```
+
+Headlines must be 1–160 characters, descriptions 1–700 characters and the verdict 1–440 characters. The validator requires exactly the managers in the edition. It checks structure and fingerprint; it does **not** fact-check the prose.
+
+```sh
+node scripts/gazette-editorial.mjs publish 15 /tmp/gazette-gw15-editorial.json
+node scripts/gazette-editorial.mjs list
+```
+
+Publishing here updates the local archive file. If the source key changes before deployment, obtain fresh context and rewrite or revalidate the article against the changed facts.
+
+## Publish and download
+
+Review `git diff -- public/editorials.json`, then commit and push only the intended editorial changes. Confirm the specific commit's Vercel deployment has succeeded. Open the relevant `/news/#gw-15` edition, verify its headline and **AI-WRITTEN EDITORIAL** label, then use **Front page image** and **Full edition PDF**. Check the downloaded files, including all manager reports in the PDF.
+
+The local automation archives pairs in `/Users/dazam/GitHub/drafty-gazettes/<startYear>-<endYear>/`, with an accompanying `.editorial.json` manifest matching the published article. Preserve existing files in a `versions` folder before replacing an older edition. The automation does not post to WhatsApp; the files can be shared manually.
+
+## Troubleshooting
+
+- **No new edition:** check the live dataset season, `lastFinishedGw`, GitHub Actions and Vercel status. A completed fixture is not necessarily present in the published data yet.
+- **Website shows the standard story:** confirm `list` says `published` and compare the live `/editorials.json` with the deployed score data. A changed source key, different league or season, incomplete reports, or a failed archive load causes fallback text.
+- **Validation fails:** use the current `context` output, include all manager names exactly and check the length limits. The command does not overwrite the archive on validation failure.
+- **A push is rejected:** fetch and integrate the latest changes safely, rerun validation against the new data and retry. Never force-push.
+- **Download fails or is incomplete:** check that the edition shows the intended AI headline and label, wait for its data to load, then retry each download. Keep previous files until both replacements have been checked.

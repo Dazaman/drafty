@@ -4,6 +4,636 @@
     {
       "season": "2026/2027",
       "leagueCode": 25129,
+      "gw": 1,
+      "sourceKey": "c959943e",
+      "reports": {
+        "Kumail": {
+          "headline": "Hinshelwood delivers opening-day dividends for Lulli XI",
+          "description": "Two goals and 16 fantasy points from Hinshelwood set the pace. White’s 11 and Calafiori’s nine furnished the supporting cast as Kumail reached 59 and opened a nine-point lead."
+        },
+        "Sheheryar": {
+          "headline": "João Pedro in the driving seat as Rice serves notice",
+          "description": "A goal and assist from João Pedro earned 11, Xhaka contributed nine and Pickford seven. Five players reached five points and Sheheryar's 50 immediately put him among the challengers."
+        },
+        "Babar": {
+          "headline": "Ødegaard supplies the opening spark for Mazak",
+          "description": "Ødegaard’s 11 and Szoboszlai’s eight made the midfield a useful source of early returns. Kelleher added seven to take Babar to 44 and third, just one point clear of two rivals."
+        },
+        "Feroze": {
+          "headline": "Burp Cloth find goals from three different departments",
+          "description": "Gvardiol, Rogers and Havertz each scored, contributing 23 points between them. Feroze’s 43 puts him level with Business Class in fourth, leaving the early contest nicely poised."
+        },
+        "Noman": {
+          "headline": "Palmer gives Business Class a promising opening flight",
+          "description": "Palmer’s goal and assist yielded 13, with Gonzalo and Raya adding six apiece. Noman lands on 43 alongside Feroze in fourth, a single point off the early podium."
+        },
+        "Ammar": {
+          "headline": "Cherki’s double assist keeps Yurr in the opening conversation",
+          "description": "Saka took nine points and Cherki supplied eight with two assists. Lacroix added six, helping Ammar to 41. Sixth is a modest starting point, but third is only three points away."
+        },
+        "Faaiz": {
+          "headline": "Gakpo and Dewsbury-Hall do the heavy lifting for Tension",
+          "description": "Those two provided 23 of Faaiz’s 39 points, both finding the net. The task for the weeks ahead is finding a supporting cast capable of matching their opening impact."
+        },
+        "Danial": {
+          "headline": "Guéhi leads from the back as dazzoomzzoom seek an early reset",
+          "description": "Guéhi’s goal helped him to 10 points, supported by five apiece from Gabriel and Georginio. The 34-point total leaves Danial eighth. There is an entire season in which to make amends."
+        }
+      },
+      "lead": {
+        "headline": "Hinshelwood rings the opening bell as Lulli XI seize the high ground",
+        "description": "The first week belonged to Kumail and a decidedly unexpected headline act. Hinshelwood’s brace brought 16 of Lulli XI’s 59 points, with White and Calafiori contributing another 20 between them. Sheheryar finished nine points behind on 50, while only seven points separated third-placed Babar from sixth-placed Ammar. The opening table has given everyone something to talk about and very little reason to relax."
+      },
+      "verdict": "The opening-week accounts are in: Kumail has nine points of breathing room, while Feroze and Noman are already level on 43. Danial has a 25-point gap to the summit to address. No next-week transfer comparisons exist yet, so there is still time for the first recruitment masterstroke."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 2,
+      "sourceKey": "42c526b4",
+      "reports": {
+        "Feroze": {
+          "headline": "Fernandes takes centre stage in a 74-point Burp Cloth blockbuster",
+          "description": "B. Fernandes returned 23 with three goals and an assist, while Gibbs-White delivered 13. Seven players cleared five points as Feroze made up a 16-point deficit to Kumail and went three points clear."
+        },
+        "Kumail": {
+          "headline": "Haaland’s brace cannot save Lulli XI’s early lead",
+          "description": "Haaland scored twice for 13, Calafiori brought 11 and Cunha nine from two assists. The 55-point total would normally be worth celebrating, but 74 from Feroze displaced Kumail from first."
+        },
+        "Ammar": {
+          "headline": "Cherki and company send Yurr rocketing into third",
+          "description": "Cherki scored twice for 14; Mbeumo and Saka supplied 11 each. Ammar’s 64-point week takes him from sixth to third, only nine points behind second-placed Kumail."
+        },
+        "Sheheryar": {
+          "headline": "Tarkowski stars but the pace at the top gets hotter",
+          "description": "Tarkowski brought 12 and João Pedro nine as Sheheryar scored 51, one more than his opening week. The effort still costs him two places, courtesy of the huge returns from Feroze and Ammar."
+        },
+        "Noman": {
+          "headline": "Foden pulls the strings but Business Class loses an aisle seat",
+          "description": "Foden’s two assists brought nine points, alongside Palmer’s seven and Hume’s six. Noman reached 42 but dropped into fifth as the leading group accelerated. The table is beginning to separate."
+        },
+        "Babar": {
+          "headline": "Isak scores, but Mazak are swept back by the weekend’s fireworks",
+          "description": "Isak’s eight and Ajayi’s six were the only returns of five or more. Babar’s 36 took him to 80 overall and sixth position, five points behind Business Class."
+        },
+        "Danial": {
+          "headline": "Egan and Gabriel steady the ship as dazzoomzzoom climb off the bottom",
+          "description": "Egan delivered nine and Gabriel eight in a second consecutive 34-point week. Danial moves up to seventh, six points above Faaiz, although the leaders are opening up a considerable advantage."
+        },
+        "Faaiz": {
+          "headline": "A quiet second week leaves Faaiz looking for lift-off",
+          "description": "Gakpo and Semenyo each managed five from an assist, accounting for ten of the team's 23 points. Tension nae leni drop to eighth, six points away from Danial."
+        }
+      },
+      "lead": {
+        "headline": "Fernandes delivers a 23-point thunderbolt and Feroze storms the summit",
+        "description": "Feroze’s first-week 43 was merely the warm-up. A hat-trick and an assist from B. Fernandes produced 23 points, Gibbs-White brought another 13 and Wissa added eight. Burp Cloth United banked 74, enough to leap from fourth into first on 117. Kumail put together a respectable 55 but slipped three points behind, while Ammar climbed into third with 64. The summit has already changed hands."
+      },
+      "verdict": "Ammar’s Ndoye pickup beat Doku by nine points in the next-gameweek comparison. Danial’s Enzo-for-Neto move went seven the other way. Between Feroze’s fireworks and the first evidence from the waiver wire, the season has wasted little time arriving at its first set of receipts."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 3,
+      "sourceKey": "76421e37",
+      "reports": {
+        "Feroze": {
+          "headline": "Burp Cloth’s defenders maintain the advantage up top",
+          "description": "Gvardiol and Havertz jointly led the way with eight each, and N. Williams added seven. Feroze’s 42 kept him first on 159, nine points ahead of his new nearest challenger, Ammar."
+        },
+        "Ammar": {
+          "headline": "Vuskovic puts Yurr into the silver seat",
+          "description": "A goal and 12 points from Vuskovic, plus eight from Mbeumo, helped Ammar collect 45. Kumail managed only 32, so Yurr moved into second with a four-point cushion."
+        },
+        "Kumail": {
+          "headline": "Haaland keeps scoring but Lulli XI surrender second place",
+          "description": "Haaland supplied nine and Kinsky six in a week with only two five-point returns. Kumail’s 32 left him four points behind Ammar and 13 off the lead."
+        },
+        "Sheheryar": {
+          "headline": "Scott’s double assist anchors a quiet week for Rice",
+          "description": "Scott’s ten points from two assists provided the standout contribution, with Rúben adding six. A 35-point week keeps Sheheryar fourth on 136, ten behind Kumail."
+        },
+        "Babar": {
+          "headline": "Isak and Ødegaard put the Mazak engine back in gear",
+          "description": "Two Isak goals brought 13 points and Ødegaard delivered ten. Ajayi added five after replacing Keane, who scored zero. Babar's 43 moved him into fifth, five points clear of Danial."
+        },
+        "Danial": {
+          "headline": "Tavernier arrives with ten and dazzoomzzoom finally find their speed",
+          "description": "The incoming Tavernier outscored Buendía by seven on the next-week comparison. Van de Ven’s nine and Alisson’s eight made the supporting evidence equally persuasive. Danial banked a league-best 50 to reach sixth."
+        },
+        "Noman": {
+          "headline": "Suzuki saves some blushes as Business Class slides two places",
+          "description": "Suzuki’s ten points, plus five each from Kerkez and Tzolis, could not prevent Noman dropping from fifth to seventh. His 32 leaves him one point behind Danial."
+        },
+        "Faaiz": {
+          "headline": "Gakpo’s assists signal a revival at the foot",
+          "description": "Gakpo’s two assists contributed 11, Donnarumma added seven and Semenyo six. Faaiz scored 42 after last week’s 23, although he remains eighth and 13 points behind Noman."
+        }
+      },
+      "lead": {
+        "headline": "Tavernier leads the recovery as Danial finally breaks the 34-point barrier",
+        "description": "The third week provided a first weekly scoring win for dazzoomzzoom. Tavernier’s ten points, Van de Ven’s nine and Alisson’s eight led a 50-point comeback that lifted Danial into sixth, a point ahead of Noman. Further up the table, Ammar's 45 sneaked past Kumail into second, and Feroze’s 42 left him nine points clear on 159. It was a week for the supporting cast rather than the spectacular headline act."
+      },
+      "verdict": "Three clubs share the waiver honours at +8: Danial’s King, Feroze’s E. Le Fée and Faaiz’s Mendy. Danial also recorded the worst comparison, Acheampong losing six points to Milenković. One weekly scoring crown and two conflicting transfer receipts make for an interesting post-match discussion."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 4,
+      "sourceKey": "768f14b4",
+      "reports": {
+        "Feroze": {
+          "headline": "A double eleven at the back keeps Burp Cloth sitting pretty",
+          "description": "De Cuyper and Gvardiol produced 11 points apiece, both with an assist, while Gibbs-White returned eight. Feroze added 54 and holds the lead by 12 points over Kumail."
+        },
+        "Kumail": {
+          "headline": "Seven contributors lift Lulli XI back into second",
+          "description": "Haaland’s nine and Strand Larsen’s eight led a remarkably even 55-point effort with seven players reaching five. Kumail overtook Ammar, bringing his overall total to 201."
+        },
+        "Ammar": {
+          "headline": "Saka and the new arrival keep Yurr within touching distance",
+          "description": "Saka collected eight; Igor Jesus and Muharemović added seven each. Vuskovic returned six after replacing the zero-scoring Mukiele. Ammar slipped to third but sits only five points behind Kumail."
+        },
+        "Sheheryar": {
+          "headline": "João Pedro and Calvert-Lewin give Rice a double serving",
+          "description": "The strike pair each registered a goal and assist for 12 and ten points respectively. Kluivert contributed eight and Sheheryar earned 57, narrowing the gap to Ammar to three."
+        },
+        "Babar": {
+          "headline": "Groß puts his name on the Mazak recruitment report",
+          "description": "One goal, two assists and 17 points justified the Groß-for-Stach comparison, a +14 return. Emersonn added 12 and Bruno G. seven. The 60 points leave Babar fifth, just one ahead of Noman."
+        },
+        "Noman": {
+          "headline": "Business Class flies high as Schade, Raya and Dunk rack up 41",
+          "description": "Schade’s 15, Raya’s 14 and Dunk’s 12 combined majestically in a 65-point haul. Six players hit five points or more. Sixth place is progress, with Babar only one point ahead."
+        },
+        "Danial": {
+          "headline": "The defensive duo deliver but competition pushes Danial back",
+          "description": "Alisson and Gabriel each provided nine points, with Tavernier finding the net for eight. Five players reached five, but the 47-point total was overtaken by Noman's 65 and drops Danial to seventh."
+        },
+        "Faaiz": {
+          "headline": "Bogle and Kostoulas bring life to the Tension accounts",
+          "description": "Bogle scored for 15 and Kostoulas returned ten after replacing Solanke, a +8 comparison. Faaiz’s 55 takes him to 159, six away from Danial in seventh."
+        }
+      },
+      "lead": {
+        "headline": "Schade and Groß turn GW4 into a waiver-wire masterclass",
+        "description": "The two most lucrative swaps of the week belonged to Noman and Babar. Schade’s brace brought 15 points against Tel’s one, and Groß supplied 17 against Stach’s three. Both comparisons delivered +14. Noman’s Raya and Dunk added 26 and Business Class topped the weekly board with 65, while Babar scored 60. Feroze stayed first on 213, but the pursuit just became much more crowded."
+      },
+      "verdict": "The waiver wire’s joint champions made 14-point gains in their next-gameweek comparisons. At the other end, Kumail’s Thiaw returned two against Jacquet’s nine. Noman moved up only one place despite his 65, a reminder of how much ground the chasing clubs still had to make up."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 5,
+      "sourceKey": "14477d72",
+      "reports": {
+        "Sheheryar": {
+          "headline": "Tarkowski and Barnes help Rice top the menu",
+          "description": "Tarkowski’s 14 and Barnes’s nine, the latter seven more than Xhaka, led a 60-point performance. Sheheryar closes GW5 with 253 overall, eight clear of Feroze after starting the week in fourth."
+        },
+        "Feroze": {
+          "headline": "Burp Cloth lose the lead as points become scarce",
+          "description": "Enzo’s seven and Van Hecke’s six were the only scores above four. A 32-point return leaves Feroze second on 245, eight behind Sheheryar and just six clear of Kumail."
+        },
+        "Kumail": {
+          "headline": "Cunha provides the high point in a low-key Lulli XI return",
+          "description": "Cunha scored for ten and Haaland for six, with Mykolenko adding five. The 38-point result takes Kumail to third, still just 14 points from the new leader."
+        },
+        "Ammar": {
+          "headline": "Trafford delivers ten but Yurr cannot keep its podium seat",
+          "description": "Trafford led the starting XI on ten, Cherki added eight and Muharemović six. Ammar’s 36 saw him fall to fourth, seven points behind Kumail and four ahead of Babar."
+        },
+        "Babar": {
+          "headline": "Groß continues to pay dividends as Maitland-Niles chips in",
+          "description": "Groß contributed 14 from a goal and assist; Isak and Maitland-Niles supplied eight apiece. The latter beat released Bijol by eight. Babar scored 45 and still holds fifth."
+        },
+        "Faaiz": {
+          "headline": "Semenyo’s 17 sparks a leap off the basement floor",
+          "description": "Two goals and an assist from Semenyo supplied 17, Kostoulas added ten and Virgil eight. Faaiz's 57 lifted him into sixth, a point ahead of Danial and five clear of Noman."
+        },
+        "Danial": {
+          "headline": "Hall’s 13-point haul gives Danial plenty to build on",
+          "description": "Hall’s goal helped bring 13, Alisson contributed eight and Araujo seven. Danial’s 50 was the week’s third-best score but Faaiz’s 57 edged ahead of him by a single cumulative point."
+        },
+        "Noman": {
+          "headline": "Schade keeps providing service but Business Class hits turbulence",
+          "description": "Schade’s two assists earned nine and Wirtz contributed six in a 29-point week. Fernandez-Pardo’s two against Brobbey’s 17 made the worst transfer comparison. Noman is eighth, four behind Danial."
+        }
+      },
+      "lead": {
+        "headline": "Tarkowski, Barnes and Pickford propel Rice from fourth to first",
+        "description": "Sheheryar came into GW5 20 points behind Feroze and left it eight ahead. Tarkowski led with 14, Barnes supplied nine from two assists and Pickford added eight. Six players delivered five or more in a 60-point team effort. Feroze’s 32 could not protect his advantage. Further down, Faaiz’s 57 lifted him two places, while Noman experienced both extremes of the waiver wire."
+      },
+      "verdict": "Business Class made the highest and lowest transfer comparisons of the same week: Manzambi outscored King by 11, while Fernandez-Pardo returned two against Brobbey’s 17. The Manzambi return is a player-score comparison, and Noman’s actual team scored 29. The recruitment department may need to keep both spreadsheets handy."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 6,
+      "sourceKey": "314d8234",
+      "reports": {
+        "Sheheryar": {
+          "headline": "João Pedro scores twice as Rice keeps the leader’s jersey",
+          "description": "João Pedro’s 12 points and goals from Solanke and Belloumi helped produce 44. Sheheryar reaches 297 overall and keeps first, although Kumail edges two points closer in the overall chase."
+        },
+        "Kumail": {
+          "headline": "Cunha and Calafiori close the distance to the summit",
+          "description": "Cunha supplied ten, Calafiori nine and Haaland six as Lulli XI scored 46. Kumail overtook Feroze to reclaim second and now sits 12 points off Sheheryar."
+        },
+        "Feroze": {
+          "headline": "Nine apiece from Jackson and Rogers cannot stop a podium shuffle",
+          "description": "The scoring pair both found the net for nine, but nobody else reached five. Feroze’s 35 leaves him third on 280, five behind Kumail and five ahead of Ammar."
+        },
+        "Ammar": {
+          "headline": "Cherki keeps Yurr in the conversation with a ten-point return",
+          "description": "Cherki’s goal earned ten, Mbeumo and Vuskovic added eight each. Ammar’s 43 leaves him fourth and just five points from the podium, with three places above still in view."
+        },
+        "Babar": {
+          "headline": "Bruno G. brings nine as Mazak maintain fifth",
+          "description": "Bruno G. and Ndoye both scored, while Groß earned six with an assist. Their contributions helped Babar to 38 and 266 overall, nine points off fourth-placed Ammar."
+        },
+        "Noman": {
+          "headline": "Botman and Palmer share the captain’s chair in a 49-point rescue",
+          "description": "Botman’s goal and Palmer’s pair of assists produced eight each, Evanilson providing seven. Noman’s distributed scoring takes him from eighth to sixth and only six points behind Babar."
+        },
+        "Faaiz": {
+          "headline": "Kamada’s arrival returns eight, but Tension slip to seventh",
+          "description": "Kamada’s goal helped him outscore Lewis-Potter by six in the transfer comparison. McGinn added ten, but Noman’s 49 overcame Faaiz’s 38, leaving Tension six points behind Business Class."
+        },
+        "Danial": {
+          "headline": "Gomez and White share the honours on a difficult afternoon",
+          "description": "Gomez and White managed five points apiece in a 32-point week. Danial slipped to eighth and is seven points short of Faaiz, still close enough for a single strong week to matter."
+        }
+      },
+      "lead": {
+        "headline": "Business Class bounces back as Botman and Palmer lead Noman away from eighth",
+        "description": "Last week Noman hit the basement with 29. This time six of his players supplied at least five points, Botman and Palmer leading the way with eight each in a 49-point recovery. Business Class moved up two spots to sixth. João Pedro’s brace secured another week at the top for Sheheryar, although Kumail closed the lead to 12. Feroze is only five points further back, so the race has plenty of life."
+      },
+      "verdict": "Faaiz’s recruitment ledger contains both week's extremes: Kamada beat Lewis-Potter by six points, and Robertson lost six to Ajer. Noman’s six contributors make a better case for spreading the risk across the squad, and his return to sixth makes the bottom three considerably less comfortable."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 7,
+      "sourceKey": "05e2e12d",
+      "reports": {
+        "Kumail": {
+          "headline": "Haaland earns a brace while Silva helps put Lulli XI first",
+          "description": "Haaland’s 13 and Konsa’s nine were backed up by Silva’s eight, six more than O’Reilly. Affengruber also beat Mykolenko by five. Kumail’s 59 takes first place by a solitary point."
+        },
+        "Sheheryar": {
+          "headline": "Ayari scores 13 and Rice loses the summit by a whisker",
+          "description": "Ayari’s goal and assist brought 13 and Calvert-Lewin added nine. The 46-point week leaves Sheheryar on 343, just one behind Kumail after starting the round with a 12-point lead."
+        },
+        "Ammar": {
+          "headline": "Vuskovic leads Yurr up onto the podium",
+          "description": "Vuskovic’s 11 and nine apiece from Marmoush and Rice led a 57-point team effort, with six players hitting five or more. Ammar moves into third, only 11 behind Sheheryar."
+        },
+        "Babar": {
+          "headline": "Neto’s double powers the week’s top score",
+          "description": "Neto found the net twice for 15, with Isak and Maddison delivering nine apiece. Babar’s 63 moves Mazak into fourth and to within three points of Ammar’s podium position."
+        },
+        "Noman": {
+          "headline": "Manzambi delivers a transfer receipt worth saving",
+          "description": "Manzambi’s 11 points beat the released Sarr’s zero, while Evanilson provided 12 and Foden nine. A 57-point return takes Business Class up to fifth, just 12 behind Mazak."
+        },
+        "Feroze": {
+          "headline": "De Cuyper’s six heads a painful 24-point slowdown",
+          "description": "Only De Cuyper reached five points in a week that yielded 24. Feroze falls from third to sixth on 304, and Danial is now just a point behind."
+        },
+        "Danial": {
+          "headline": "Tavernier and the back line put dazzoomzzoom on the charge",
+          "description": "Tavernier’s ten was backed by Gabriel and Gomez each scoring eight. Gomez also beat Yeremy by six in the transfer comparison. Danial's 56 put him seventh and one point shy of Feroze."
+        },
+        "Faaiz": {
+          "headline": "Kostoulas and Boscagli deliver, but the chasing pack accelerates",
+          "description": "Kostoulas scored and assisted for 12, Boscagli added ten and Hill seven. Faaiz’s 45 wasn't enough to match Danial’s 56 and he slipped to eighth, four behind seventh."
+        }
+      },
+      "lead": {
+        "headline": "Haaland helps Kumail snatch the lead by one solitary point",
+        "description": "Haaland’s brace was worth 13, Konsa supplied nine and Silva chipped in eight as seven Lulli XI players returned at least five points. The 59-point result was enough to erase Sheheryar’s 12-point cushion and put Kumail on 344, ahead by one. Meanwhile Babar scored a league-best 63, and Ammar and Noman each banked 57. Feroze paid the steepest price, slipping three places after his 24."
+      },
+      "verdict": "One point at the summit, one between sixth and seventh, and a +11 waiver comparison for Business Class. Manzambi’s 11 bettered Sarr’s zero; Eze’s one lagged Iwobi’s 11. The numbers are close enough to make a single transfer seem like a boardroom decision."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 8,
+      "sourceKey": "17fe0c83",
+      "reports": {
+        "Kumail": {
+          "headline": "Konsa takes the plaudits as Lulli XI put distance between the leaders",
+          "description": "Konsa’s goal and 14 points, plus eight apiece from Haaland and Silva, drove the week’s best total of 52. Kumail reached 396, extending his lead from one point to 21."
+        },
+        "Sheheryar": {
+          "headline": "Barnes leads a 32-point week as Rice gives ground",
+          "description": "Barnes found the net for eight, Kluivert added six from an assist, but nobody else hit five. Sheheryar still holds second, just five points ahead of Ammar."
+        },
+        "Ammar": {
+          "headline": "Trafford and the defence keep Yurr on the podium",
+          "description": "Trafford’s ten, Muharemović’s nine and Muñoz’s seven contributed 26 of Ammar's 38 points. Third remains secure for now, although Mazak are a single point behind."
+        },
+        "Babar": {
+          "headline": "White and Isak keep Mazak breathing down Ammar’s neck",
+          "description": "White’s ten with an assist and Isak’s nine for a goal led the 40-point return. Babar remains fourth, but the margin to the podium has shrunk from three points to one."
+        },
+        "Feroze": {
+          "headline": "Jackson’s brace helps Burp Cloth regain some lost ground",
+          "description": "Jackson scored twice for 13, Rayan contributed ten and Roefs nine. Feroze’s 50 lifted him into fifth, just three points ahead of the two clubs sharing sixth."
+        },
+        "Danial": {
+          "headline": "Gabriel and Tavernier deliver 27 as Danial reels in Business Class",
+          "description": "Gabriel’s 17 and Tavernier’s ten led a 48-point comeback. Doku’s two-point return against Enciso’s ten gave a less flattering transfer comparison, but the overall haul puts Danial level with Noman."
+        },
+        "Noman": {
+          "headline": "Bassey rewards the swap but Business Class is caught by Danial",
+          "description": "Bassey’s eight beat O’Reilly’s zero; Raya added seven and Evanilson six. A 34-point week against Danial’s 48 meant their cumulative scores converged on 351 and joint sixth."
+        },
+        "Faaiz": {
+          "headline": "Virgil leads a respectable 38 while Hill wins the waiver honours",
+          "description": "Virgil’s nine and six each from Barcola and Robertson helped Faaiz to 38. Hill’s eleven against Giles’s two was the best transfer comparison. Eighth place remains 14 points behind the two joint sixths."
+        }
+      },
+      "lead": {
+        "headline": "Konsa’s 14 drives a 21-point cushion as Kumail extends his advantage",
+        "description": "Kumail entered GW8 just a single point in front. Konsa’s goal and 14-point return, Haaland and Silva both chipping in eight, powered Lulli XI to the highest weekly team score of 52. Sheheryar could only muster 32, leaving him 21 behind overall. Feroze and Danial found some recovery form, and Danial finished exactly level with Noman on 351. Those two have a shared sixth place rather than any breathing room."
+      },
+      "verdict": "Faaiz's Hill pickup delivered eleven against Giles’s two, the best next-gameweek comparison. Danial’s Kadıoğlu-for-White decision finished nine points down; Gabriel’s 17 in the actual XI offered some rather welcome consolation. Danial and Noman are now level, which makes the next transfer round particularly intriguing."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 9,
+      "sourceKey": "9a6e4083",
+      "reports": {
+        "Kumail": {
+          "headline": "Konsa and the defence carry Lulli XI into the final week with a 25-point lead",
+          "description": "Konsa supplied ten, Ajer and Silva eight apiece. Ajer also beat Affengruber by five. The 51-point effort takes Kumail to 447 and 25 points clear heading into the bracket finale."
+        },
+        "Sheheryar": {
+          "headline": "Six contributors keep Rice in the running for the second prize",
+          "description": "Pickford’s seven and six each from Kluivert and O. Dango led a balanced 47-point week. Sheheryar holds second, but Babar is only eight points back with one bracket week left."
+        },
+        "Babar": {
+          "headline": "McBurnie hands Mazak a late podium entrance",
+          "description": "McBurnie scored and assisted for 12, while Kelleher added seven and Dunk six. Babar’s 45 takes him into third, eight points off second and 11 ahead of Feroze."
+        },
+        "Feroze": {
+          "headline": "Three nines put Burp Cloth on the edge of the podium race",
+          "description": "De Cuyper, Havertz and Jackson each supplied nine in a 49-point effort. Feroze advances into fourth, 11 behind Babar and two ahead of the managers sharing fifth."
+        },
+        "Ammar": {
+          "headline": "Rice’s eight cannot prevent Yurr from being caught in the pack",
+          "description": "Rice’s assist yielded eight and Vuskovic six, the only five-point returns in Ammar’s XI. The 31-point week leaves him level on 401 with Noman after dropping from third."
+        },
+        "Noman": {
+          "headline": "Barry, Evanilson and Palmer provide the goals as Business Class catches Yurr",
+          "description": "Barry and Evanilson scored for nine apiece, Palmer adding eight. Noman’s 50 brings his total to 401 and shares fifth with Ammar, although Pedro Porro’s transfer comparison was five points down."
+        },
+        "Danial": {
+          "headline": "Thiago and Enciso score but dazzoomzzoom lose a place",
+          "description": "Thiago’s nine and Enciso’s eight led Danial’s 45, supported by Kudus’s seven. He remains only five points behind Noman and Ammar, despite slipping to seventh."
+        },
+        "Faaiz": {
+          "headline": "Robertson and Hill deliver at the back as Tension face the bracket finale",
+          "description": "Robertson’s eight, Hill’s six and Iwobi’s six contributed 20 of Faaiz’s 31 points. Rudoni also delivered a league-best +9 comparison. Faaiz trails Danial by 28 in the closing week of the bracket."
+        }
+      },
+      "lead": {
+        "headline": "McBurnie opens the door to third as the bracket approaches its finale",
+        "description": "Mazak United's McBurnie delivered 12 from a goal and assist, and Babar’s 45-point week became enough to leap past Ammar into third. At the top, Kumail’s 51 pushed his advantage to 25 over Sheheryar. Noman recorded 50 and climbed into a share of fifth with Ammar. With the final week of Bracket 1 to come, second to the two teams sharing fifth are separated by just 21 points, and there is everything left to play for."
+      },
+      "verdict": "Faaiz’s Rudoni scored nine against released Henderson’s zero, topping the transfer comparisons. Pedro Porro’s one against Palestra’s six was the lowest. Business Class’s 50 still makes for a strong weekly return, and the tie on 401 means the final bracket week will settle a few outstanding arguments."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 10,
+      "sourceKey": "d20f3ea4",
+      "reports": {
+        "Kumail": {
+          "headline": "Lulli XI close the first chapter with 500 on the board",
+          "description": "Dewsbury-Hall’s nine, Konsa’s eight and Bogle’s seven were part of six five-point returns. Kumail finished the opening bracket 30 points clear and takes its $60 winner’s prize."
+        },
+        "Noman": {
+          "headline": "Barry supplies the decisive 16 as Business Class books a runner-up finish",
+          "description": "Barry scored twice and assisted for 16, Wirtz supplied 13 and Evanilson nine. Noman’s league-best 69 took him up three places to 470, earning $30 as bracket runner-up by three points."
+        },
+        "Babar": {
+          "headline": "Mazak finish three points shy of a bracket payout",
+          "description": "Ødegaard’s 11, Groß’s ten and Justin’s nine led Babar’s 53. His cumulative 467 was enough for third but not to hold off Noman’s 69-point final-week intervention."
+        },
+        "Ammar": {
+          "headline": "A defensive masterclass leaves Yurr seven points from the runner-up prize",
+          "description": "Vuskovic’s 12 with an assist, Muharemović and Trafford’s ten apiece gave Ammar a 62-point week. He climbed into fourth on 463, seven short of the bracket’s second-place finish."
+        },
+        "Sheheryar": {
+          "headline": "Araujo’s seven is the lone bright spot in Rice’s costly finale",
+          "description": "Araujo beat Botman by seven in the transfer comparison, yet he was the only player in Sheheryar’s XI to reach five points. A 26-point finish sent Rice down three places to fifth."
+        },
+        "Feroze": {
+          "headline": "Jackson and Roefs cannot prevent Burp Cloth slipping out of fourth",
+          "description": "Jackson provided 11 from a goal and assist, Roefs nine and De Cuyper six. Feroze’s 43 took him to 446, just two behind Sheheryar and 24 short of second."
+        },
+        "Danial": {
+          "headline": "Gomez and Gabriel supply the closing-week resistance",
+          "description": "Gomez scored for nine and Gabriel added eight to Danial’s 32-point total. Seventh on 428 is the end of the first chapter, with the forthcoming bracket giving him a clean starting line."
+        },
+        "Faaiz": {
+          "headline": "McGinn offers the final flourish as Tension look to the next bracket",
+          "description": "McGinn’s goal and assist brought ten, while Barcola and Boscagli each contributed five. Faaiz closes Bracket 1 on 408, 20 behind Danial, and gets his next opportunity in GW11."
+        }
+      },
+      "lead": {
+        "headline": "Kumail collects the first bracket crown as Barry powers Noman’s late raid on second",
+        "description": "Lulli XI’s balanced 53-point week took Kumail to exactly 500 and wrapped up the first bracket, 30 points clear at the summit. But the big last-minute drama was Business Class. Barry’s brace and assist yielded 16, Wirtz supplied 13 and Evanilson nine. Noman’s 69 carried him from joint fifth to second on 470, three ahead of Babar and seven clear of Ammar. Kumail earns $60 and Noman $30 from Bracket 1."
+      },
+      "verdict": "The transfer tables tell two further stories: Sheheryar’s Araujo scored seven against Botman’s zero, yet Rice dropped from second to fifth after a 26-point week. Feroze’s Welbeck returned one against Delap’s 13. A fresh bracket opens next, giving everyone another shot at the prize."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 11,
+      "sourceKey": "209d1a47",
+      "reports": {
+        "Kumail": {
+          "headline": "Strand Larsen keeps Lulli XI moving at the top",
+          "description": "Strand Larsen scored and assisted for ten, Szoboszlai supplied nine and Silva eight. Kumail’s 51 takes him to 551 and preserves a 24-point overall lead."
+        },
+        "Babar": {
+          "headline": "Lewis-Potter’s brace puts Mazak in charge of the new bracket",
+          "description": "Lewis-Potter scored twice for 16 and Rudoni’s ten beat Bruno G. by eight. Six contributors reached five points in Babar’s 60-point week, taking him into second overall."
+        },
+        "Noman": {
+          "headline": "Wirtz delivers 14 as Business Class gives up second",
+          "description": "Wirtz scored and assisted for 14, Pedro Porro contributed eleven and Madueke eight. Noman’s 46 left him third, eleven points behind Babar."
+        },
+        "Sheheryar": {
+          "headline": "Calvert-Lewin and Kluivert guide Rice back into fourth",
+          "description": "The pair each supplied nine and Barnes added seven. Seven players reached five points as Sheheryar scored 51 and moved up one place to 499."
+        },
+        "Feroze": {
+          "headline": "Burp Cloth climb despite a modest 32-point return",
+          "description": "Van Hecke led with six, Havertz and Rogers added five each. Feroze moved into fifth because Ammar scored 12, and now sits three points ahead of Yurr."
+        },
+        "Ammar": {
+          "headline": "A brutal twelve-point week sends Yurr down two places",
+          "description": "Rice’s three was the highest individual return in Ammar’s starting XI. His total of 12 leaves him sixth on 475, three points behind Feroze."
+        },
+        "Danial": {
+          "headline": "Solanke’s seven softens a difficult week for dazzoomzzoom",
+          "description": "Tavernier led with eight, Alisson and Solanke added seven each. Solanke beat Ekitiké by seven in the transfer comparison. Danial remains seventh on 460."
+        },
+        "Faaiz": {
+          "headline": "Hill and Mukiele lift Tension within eight points of seventh",
+          "description": "Hill’s 14 and Mukiele’s eight led Faaiz to 44. He remains eighth but narrowed Danial’s lead from 20 points to eight."
+        }
+      },
+      "lead": {
+        "headline": "Lewis-Potter lights up the opening week of the new bracket",
+        "description": "Babar started the second bracket with a statement. Lewis-Potter scored twice for 16, Rudoni added ten and Mazak United collected a league-best 60. Babar moved up to second overall, 24 behind Kumail, whose 51 kept him in front. Sheheryar matched that 51 and climbed to fourth, while Ammar endured a 12-point week that cost him two places. The new bracket has a leader and the season table has a reshuffled chasing pack."
+      },
+      "verdict": "Danial’s Janelt and Babar’s Rudoni each beat their outgoing players by eight in the next-week comparison. Noman’s Mykolenko returned one against Pedro Porro’s eleven. A new bracket has brought fresh opportunity and some immediate transfer receipts."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 12,
+      "sourceKey": "ce3c9a29",
+      "reports": {
+        "Kumail": {
+          "headline": "Seven contributors make Lulli XI hard to catch",
+          "description": "Szoboszlai scored for ten, Haaland for nine and Alysson for seven. Kumail’s 58 takes him to 609 and increases his lead over Babar to 29."
+        },
+        "Babar": {
+          "headline": "McBurnie and Hall keep Mazak in second",
+          "description": "McBurnie’s goal and assist earned 12, Hall added ten and Neto nine. Babar collected 53 and holds second, seven points ahead of Noman."
+        },
+        "Noman": {
+          "headline": "Emegha’s brace puts Business Class within seven of second",
+          "description": "Emegha delivered 12 from two goals, Gudmundsson supplied eleven and Manzambi nine. Noman’s 57 takes him to 573, seven behind Babar."
+        },
+        "Sheheryar": {
+          "headline": "O. Dango creates three as Rice stays fourth",
+          "description": "Three assists brought O. Dango 14 points, with Barnes and Kayode contributing nine each. Sheheryar’s 51 puts him on 550, 23 behind Noman."
+        },
+        "Feroze": {
+          "headline": "Gibbs-White’s double cannot conceal the transfer regrets",
+          "description": "Gibbs-White scored twice for 13, Havertz added eight and Van Hecke seven. Feroze earned 43, but two outgoing players each beat their replacements by ten in the comparison."
+        },
+        "Ammar": {
+          "headline": "Muharemović and Trafford keep Yurr ahead of Danial",
+          "description": "Muharemović’s eight and Trafford’s seven headed a 36-point week. Ammar holds sixth on 511, sixteen points ahead of Danial."
+        },
+        "Danial": {
+          "headline": "Tavernier leads dazzoomzzoom through a quiet week",
+          "description": "Tavernier’s goal earned ten and Enciso provided six. Danial’s 35 keeps him seventh on 495, 21 points clear of Faaiz."
+        },
+        "Faaiz": {
+          "headline": "Four-point returns lead a lean week for Tension",
+          "description": "Delap, Hill and Virgil each scored four, but none of Faaiz’s players reached five. A 22-point total leaves him eighth on 474."
+        }
+      },
+      "lead": {
+        "headline": "Lulli XI stretch their lead as every manager holds position",
+        "description": "Kumail’s 58-point week widened his overall advantage to 29 points, helped by seven players delivering at least five. Szoboszlai led with ten and Haaland added nine. Noman’s 57 and Babar’s 53 kept the nearest challengers engaged, but the entire table stayed in the same order. Elsewhere O. Dango produced three assists for Sheheryar, and Feroze found two painful ten-point transfer comparisons."
+      },
+      "verdict": "Burp Cloth’s Henderson and O’Reilly each scored one while their outgoing counterparts Horníček and Gudmundsson scored eleven. Faaiz’s Delap-for-Thomas-Asante move led the positive comparisons by three. The table may have stood still, but the waiver wire had plenty to say."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 13,
+      "sourceKey": "4c484870",
+      "reports": {
+        "Kumail": {
+          "headline": "Silva and Haaland keep Lulli XI ahead despite a quiet week",
+          "description": "Silva’s nine and Haaland’s eight were the only returns above three. Kumail scored 29 and remains first, 20 points ahead of Babar."
+        },
+        "Babar": {
+          "headline": "Rudoni helps Mazak trim the gap to the summit",
+          "description": "Rudoni’s ten and McBurnie’s six led Babar’s 38-point score. Mazak remain second but made up nine points on Kumail."
+        },
+        "Noman": {
+          "headline": "Wirtz provides ten while Business Class holds third",
+          "description": "Wirtz scored for ten and Barry added five. Noman’s 33 takes him to 606, twelve behind Babar and twelve ahead of Sheheryar."
+        },
+        "Sheheryar": {
+          "headline": "Barnes scores twice to give Rice a share of top honours",
+          "description": "Barnes supplied 15 and O. Dango ten in a 44-point effort. Sheheryar matched Faaiz for the week’s best total and narrowed Noman’s advantage to twelve."
+        },
+        "Feroze": {
+          "headline": "Gibbs-White and Gvardiol share the lead for Burp Cloth",
+          "description": "Both players returned eight and De Cuyper added five. Feroze’s 33 leaves him fifth on 554, fourteen ahead of Ammar."
+        },
+        "Ammar": {
+          "headline": "Marmoush and Vuskovic lead a 29-point week",
+          "description": "Each supplied five, with Mbeumo contributing four. Ammar holds sixth on 540, 21 points ahead of Danial."
+        },
+        "Danial": {
+          "headline": "Ajayi and Murillo top a difficult week for dazzoomzzoom",
+          "description": "Ajayi and Murillo each scored four and nobody reached five. Danial’s 24 leaves him seventh, but Faaiz is now just one point behind."
+        },
+        "Faaiz": {
+          "headline": "Guéhi, Hill and Barcola bring Tension to within one of seventh",
+          "description": "Guéhi’s nine, Hill’s eight and Barcola’s seven helped Faaiz match the week’s best score of 44. He remains eighth on 518, just behind Danial’s 519."
+        }
+      },
+      "lead": {
+        "headline": "Barnes and Faaiz share the weekly honours as the table stands still",
+        "description": "A second successive week without a positional change still had plenty of individual drama. Barnes scored twice for 15 as Sheheryar reached 44, and Faaiz matched that total through a more distributed effort led by Guéhi’s nine. Kumail’s 29 kept him first, but Babar’s 38 trimmed the lead from 29 to 20. Danial and Faaiz ended the week just one point apart in seventh and eighth."
+      },
+      "verdict": "Kumail’s Muniz scored nine against Awoniyi’s zero, the week’s best comparison. Another Lulli XI move swung the other way as Kerkez managed one against Guéhi’s nine. With Danial only a point ahead of Faaiz, every decision at the foot of the table has a useful receipt."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 14,
+      "sourceKey": "5a2fce05",
+      "reports": {
+        "Kumail": {
+          "headline": "Dewsbury-Hall helps Lulli XI stretch their lead to 24",
+          "description": "Dewsbury-Hall scored for ten, Elvedi added eight and Haaland six. Kumail’s 39 takes him to 677, 24 clear of Babar."
+        },
+        "Babar": {
+          "headline": "Rudoni scores as Mazak remain the nearest challengers",
+          "description": "Rudoni’s eight, Neto’s seven and Martinez’s five led a 35-point week. Babar holds second on 653, fifteen points ahead of Noman."
+        },
+        "Noman": {
+          "headline": "Barry and Struijk keep Business Class on the podium by two",
+          "description": "Barry scored for eight, Struijk added six and Palmer five. Noman’s 32 keeps him third on 638, though Sheheryar has narrowed the gap to two."
+        },
+        "Sheheryar": {
+          "headline": "Calvert-Lewin scores twice and brings Rice within touching distance",
+          "description": "Calvert-Lewin’s brace earned 13, Verbruggen added nine and Belloumi seven. Sheheryar’s 42 takes him to 636, just two behind Noman."
+        },
+        "Feroze": {
+          "headline": "Fernandes produces 16 as Burp Cloth hold fifth",
+          "description": "A goal and two assists brought B. Fernandes 16 points, with De Cuyper adding six. Feroze scored 39 and remains fifth on 593."
+        },
+        "Danial": {
+          "headline": "Mateta’s brace turns up the speed for dazzoomzzoom",
+          "description": "Mateta’s 13, Gabriel’s ten and Thiago’s nine led five players to returns of at least five. Danial’s 54 was the best weekly total and lifted him from seventh to sixth."
+        },
+        "Ammar": {
+          "headline": "Vuskovic leads as Yurr slips behind Danial",
+          "description": "Vuskovic supplied nine and Muñoz six in a 28-point week. Danial’s 54 was enough to move past Ammar, who now sits seventh on 568."
+        },
+        "Faaiz": {
+          "headline": "Schlager offers the high point in a 19-point week",
+          "description": "Schlager returned five and was the only player in Faaiz’s lineup to reach that mark. Tension remain eighth on 537, 31 points behind Ammar."
+        }
+      },
+      "lead": {
+        "headline": "Mateta and Gabriel fire Danial into sixth while the lead stays with Kumail",
+        "description": "Danial’s highest weekly score of 54 changed the lower half of the table. Mateta scored twice for 13, Gabriel brought ten and Thiago nine, pushing dazzoomzzoom past Ammar into sixth. Kumail’s 39 edged four points further clear of Babar at the top. Sheheryar’s 42 narrowed Noman’s hold on third to just two points, setting up a remarkably close battle for the overall podium."
+      },
+      "verdict": "Palestra for Gudmundsson and Schlager for Ngumoha each gained four in the next-week transfer comparisons. Business Class’s White-for-Elvedi move went eight the other way. Danial’s 54 and Faaiz’s 19 created the week’s widest scoring contrast."
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
       "gw": 15,
       "sourceKey": "8bec7663",
       "lead": {
