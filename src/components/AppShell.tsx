@@ -32,7 +32,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     media.addEventListener("change",revealCurrentPage);
     return () => media.removeEventListener("change",revealCurrentPage);
   },[pathname]);
-  const current = [...primary, ...analysis, { href: "/admin", label: "Admin" }].find(link => link.href === pathname);
+  const current = [...primary, ...analysis, { href: "/standings", label: "Overall standings" }, { href: "/admin", label: "Admin" }].find(link => link.href === pathname);
   const navLink = (link: { href: string; label: string; icon: string }) => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className={pathname === link.href ? "nav-link active" : "nav-link"}><span aria-hidden="true">{link.icon}</span>{link.label}</Link>;
   const week = config?.datasetSeason?.currentGameweek;
   const finished = week && (config?.datasetSeason?.lastFinishedGw ?? 0) >= week;
