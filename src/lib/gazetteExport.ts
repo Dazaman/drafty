@@ -17,6 +17,7 @@ export type GazetteExport = {
   verdict: string;
   recaps: GazetteRecap[];
   url: string;
+  aiEditorial?: boolean;
 };
 
 const WIDTH = 1240;
@@ -89,7 +90,8 @@ function header(ctx: Context, data: GazetteExport, crest: HTMLImageElement, page
   text(ctx, `GW ${data.gw} • ${data.season}`, WIDTH - MARGIN - 210, 74, 210, {size: 20, bold: true, color: INK});
   text(ctx, page, WIDTH - MARGIN - 210, 110, 210, {size: 15, color: GOLD, bold: true});
   line(ctx, MARGIN, 169, INNER, INK, 3);
-  text(ctx, BRAND.signature, MARGIN, 183, INNER, {size: 17, family: SERIF, italic: true});
+  text(ctx, BRAND.signature, MARGIN, 183, INNER - 300, {size: 17, family: SERIF, italic: true});
+  if (data.aiEditorial) text(ctx, "AI-WRITTEN EDITORIAL", WIDTH - MARGIN - 242, 184, 242, {size: 15, color: GOLD, bold: true});
   line(ctx, MARGIN, 213, INNER);
   return 239;
 }

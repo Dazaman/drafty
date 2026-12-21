@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "editions": [
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 15,
+      "sourceKey": "8bec7663",
+      "lead": {
+        "headline": "Mazak’s magnificent seven turn the Funding Scheme upside down",
+        "description": "The league has a new chairman. Babar arrived at GW15 trailing Kumail by 24 points and left with a 20-point advantage after a 76–32 swing in their weekly scores. Ødegaard’s two-goal, 15-point contribution grabbed the headlines, but Groß, Hall and Lewis-Potter made sure this was a collective heist. Seven Mazak United players delivered at least five points. The funding scheme suddenly looks a little less predictable."
+      },
+      "verdict": "Danial somehow won and lost the transfer window on the same weekend. Mateta’s 13-point return beat Solanke by 11; the Matheus N. for Maatsen swap went eight points the other way. Kumail’s Okafor gamble also cost eight in the next-week comparison. The group chat may need two separate verdicts on dazzoomzzoom’s recruitment department.",
+      "reports": {
+        "Babar": {
+          "headline": "The Mazak boardroom has a new ceiling after Ødegaard leads the takeover",
+          "description": "Ødegaard supplied 15, Groß added 10 and both Hall and Lewis-Potter chipped in with nine. Babar’s 76 took him to 729 overall and first place. Seven five-point contributors made the difference; there was no need to rely on a single superstar."
+        },
+        "Kumail": {
+          "headline": "Lulli XI discover how quickly a 24-point cushion can disappear",
+          "description": "Anderson’s eight points led a subdued 32-point week, with Haaland managing six and Calafiori five. Kumail’s standings total of 709 still keeps him firmly in the hunt, but Babar has seized first place and opened a 20-point gap."
+        },
+        "Sheheryar": {
+          "headline": "Rice on the rise as Tzolis helps Sheheryar pinch third",
+          "description": "Two assists and nine points from Tzolis headed a 48-point effort, with Araujo and Thiaw each supplying eight. That five-point advantage over Noman was enough to reverse a two-point deficit. Sheheryar now holds third by three points, hardly enough room to get comfortable."
+        },
+        "Noman": {
+          "headline": "Business Class loses its upgrade despite Manzambi and Burn delivering",
+          "description": "Manzambi’s goal and assist brought 11 points, while Burn’s seven rewarded the previous week’s swap for Tsimikas, who scored zero. Business Class finished on 43. Sheheryar’s 48 sends Noman down to fourth, with only three cumulative points between them."
+        },
+        "Feroze": {
+          "headline": "Jackson’s hat-trick makes Burp Cloth United the week's box-office attraction",
+          "description": "Three goals, an assist and 20 fantasy points from N. Jackson made him the week's standout player. Rogers and Tzolakis added 10 apiece to Feroze's total of 57, the second-highest team score of GW15. Fifth place remains his for now."
+        },
+        "Danial": {
+          "headline": "Mateta makes the transfer committee look inspired; Maatsen has other ideas",
+          "description": "Mateta scored twice for 13 points, eleven more than Solanke, while Gomez added 11 with two assists. Danial’s 55 was the third-best weekly total, but sixth place stays put. The Maatsen departure’s eight-point comparison loss provides plenty of ammunition for the critics."
+        },
+        "Ammar": {
+          "headline": "Trafford keeps Yurr's score respectable as the chasing pack closes in",
+          "description": "Trafford’s 11 and Muharemović’s eight supplied 19 of Ammar’s 36 points. Seventh place survives, though Faaiz outscored him by 11 this week and reduced the gap to 20. The race near the foot of the table is getting interesting."
+        },
+        "Faaiz": {
+          "headline": "Delap gives Tension nae leni FC reasons to relax, even in eighth",
+          "description": "A goal and assist from Delap brought 11 points, with Hill and Kostoulas adding eight each. Faaiz's 47 trimmed 11 points off Ammar's advantage. He remains eighth on 584, but the gap to seventh is now just 20 points."
+        }
+      }
+    }
+  ]
+}
