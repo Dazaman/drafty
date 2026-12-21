@@ -30,8 +30,8 @@ const BODY = "#463e3a";
 const GOLD = "#80622f";
 const RULE = "#bcb09b";
 const LIGHT = "#e7dcc8";
-const SERIF = "Georgia, 'Times New Roman', serif";
-const SANS = "Arial, sans-serif";
+const SERIF = '"Plus Jakarta Sans", Arial, sans-serif';
+const SANS = SERIF;
 
 type Context = CanvasRenderingContext2D;
 type TextStyle = { size: number; family?: string; bold?: boolean; color?: string; line?: number; italic?: boolean };
@@ -218,6 +218,7 @@ function saveBlob(blob: Blob, filename: string) {
 }
 
 export async function downloadGazette(data: GazetteExport, format: "image" | "pdf") {
+  await Promise.all([document.fonts.load('400 24px "Plus Jakarta Sans"'), document.fonts.load('700 24px "Plus Jakarta Sans"')]);
   const crest = await loadCrest();
   const filename = `funding-scheme-gazette-${data.season.replace(/[^\d-]+/g, "-")}-gw-${String(data.gw).padStart(2, "0")}`;
   const frontPage = makePage(ctx => front(ctx, data, crest), data.url, format === "image" ? "FRONT PAGE" : "PAGE 1");

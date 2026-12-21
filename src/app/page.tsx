@@ -8,15 +8,13 @@ import TransferSpotlight from "@/components/TransferSpotlight";
 import { useLeagueData } from "@/hooks/useLeagueData";
 import { useJsonData } from "@/hooks/useData";
 import type { JourneyFacts } from "@/lib/journey";
-import { BRAND } from "@/lib/brand";
-import { JOURNEY_COLORS } from "@/lib/journey";
 
 export default function Dashboard() {
   const league=useLeagueData();
   const facts=useJsonData<JourneyFacts>("/data/journey.json");
   const { config,standings,points,periods,currentGw }=league;
   const unavailable=league.loading || Boolean(league.error) || !standings.length || !config;
-  return <PageFrame className="overview-page" eyebrow={config?.leagueName ?? BRAND.name} title="Another week. Same suspects." description={config ? `${config.participantCount} managers. ${config.season.totalGameweeks} gameweeks. Every decision up for discussion.` : "Football. Friendship. Questionable decisions."} action={config?.managers?.length ? <a className="members-strip" href="#league-table"><span>THE USUAL SUSPECTS</span><div>{config.managers.map(manager=><span role="img" aria-label={`${manager.fullName} · ${manager.teamName}`} title={`${manager.fullName} · ${manager.teamName}`} key={manager.id} style={{color:JOURNEY_COLORS[[...new Set(standings.map(row=>row.name))].indexOf(manager.name)%JOURNEY_COLORS.length]}}>{manager.fullName.split(" ").map(word=>word[0]).slice(0,2).join("")}</span>)}</div></a> : undefined}>
+  return <PageFrame className="overview-page" hideIntro eyebrow="The Funding Scheme" title="League overview" description="">
     <DataState loading={league.loading} error={league.error} empty={!standings.length}/>
     {!unavailable && config && <>
       <StandingsTimeline compact autoPlay facts={facts.data} factsLoading={facts.loading} data={standings} points={points} brackets={config.brackets} season={config.datasetSeason?.label ?? config.season.label}/>

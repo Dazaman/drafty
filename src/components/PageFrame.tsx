@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export default function PageFrame({ eyebrow, title, description, children, action, className="" }: {
-  eyebrow: string; title: string; description: string; children: ReactNode; action?: ReactNode; className?: string;
+export default function PageFrame({ eyebrow, title, description, children, action, className="", hideIntro = false }: {
+  eyebrow: string; title: string; description: string; children: ReactNode; action?: ReactNode; className?: string; hideIntro?: boolean;
 }) {
   return <div className={`min-h-screen ${className}`}><div className="mx-auto max-w-4xl">
-    <div className="page-intro"><div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p></div>{action}</div>
+    {hideIntro ? <h1 className="sr-only">{title}</h1> : <div className="page-intro"><div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p></div>{action}</div>}
     {children}
   </div></div>;
 }

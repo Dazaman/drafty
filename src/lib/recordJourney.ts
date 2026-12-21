@@ -18,15 +18,15 @@ export function recordJourney(data: StandingsEntry[], season: string, onProgress
     if (!ctx) return;
     const week = Math.floor(progress+0.00001);
     ctx.fillStyle="#17151e"; ctx.fillRect(0,0,1280,720);
-    ctx.fillStyle="#e9c77c"; ctx.font="bold 24px Arial"; ctx.fillText(`${BRAND.name}  /  ${season}`,50,55);
-    ctx.fillStyle="#f3eee5"; ctx.font="bold 36px Arial"; ctx.fillText(`Gameweek ${week}`,50,116);
-    ctx.fillStyle="#ada7b5"; ctx.font="20px Arial"; const story=performanceStory(data,week,first,facts,selected);
+    ctx.fillStyle="#e9c77c"; ctx.font='bold 24px "Plus Jakarta Sans"'; ctx.fillText(`${BRAND.name}  /  ${season}`,50,55);
+    ctx.fillStyle="#f3eee5"; ctx.font='bold 36px "Plus Jakarta Sans"'; ctx.fillText(`Gameweek ${week}`,50,116);
+    ctx.fillStyle="#ada7b5"; ctx.font='20px "Plus Jakarta Sans"'; const story=performanceStory(data,week,first,facts,selected);
     ctx.fillText(story.headline,50,158,1160);
-    ctx.font="16px Arial";
+    ctx.font='16px "Plus Jakarta Sans"';
     const words=story.description.split(' ');let text='',line=0;
     for(const word of words){const next=text ? `${text} ${word}` : word;if(ctx.measureText(next).width>1160 && text){ctx.fillText(text,50,188+line*21);line++;text=word;}else text=next;}
     ctx.fillText(text,50,188+line*21,1160);
-    for(let rank=1;rank<=teams.length;rank++) { ctx.strokeStyle="#ffffff12";ctx.beginPath();ctx.moveTo(70,y(rank));ctx.lineTo(940,y(rank));ctx.stroke();ctx.fillStyle="#ada7b5";ctx.font="16px Arial";ctx.fillText(String(rank),38,y(rank)+5); }
+    for(let rank=1;rank<=teams.length;rank++) { ctx.strokeStyle="#ffffff12";ctx.beginPath();ctx.moveTo(70,y(rank));ctx.lineTo(940,y(rank));ctx.stroke();ctx.fillStyle="#ada7b5";ctx.font='16px "Plus Jakarta Sans"';ctx.fillText(String(rank),38,y(rank)+5); }
     teams.forEach((name,index)=>{
       const rows=data.filter(d=>d.name===name && d.gw<=progress).sort((a,b)=>a.gw-b.gw);
       const position=positionAt(data,name,progress);
@@ -35,8 +35,8 @@ export function recordJourney(data: StandingsEntry[], season: string, onProgress
       if(position!==undefined && rows.length)ctx.lineTo(x(progress),y(position)); ctx.stroke();
       if(position!==undefined){ctx.fillStyle=JOURNEY_COLORS[index%JOURNEY_COLORS.length];ctx.beginPath();ctx.arc(x(progress),y(position),5,0,Math.PI*2);ctx.fill();}
     });
-    weekSnapshot(data,week).forEach((row,index)=>{ctx.fillStyle=JOURNEY_COLORS[teams.indexOf(row.name)%JOURNEY_COLORS.length];ctx.font="20px Arial";ctx.fillText(`${row.position}  ${row.name}`,1000,245+index*44,235);});
-    ctx.fillStyle="#ada7b5";ctx.font="16px Arial";
+    weekSnapshot(data,week).forEach((row,index)=>{ctx.fillStyle=JOURNEY_COLORS[teams.indexOf(row.name)%JOURNEY_COLORS.length];ctx.font='20px "Plus Jakarta Sans"';ctx.fillText(`${row.position}  ${row.name}`,1000,245+index*44,235);});
+    ctx.fillStyle="#ada7b5";ctx.font='16px "Plus Jakarta Sans"';
     [...new Set([first,...d3.ticks(first,last,8).filter(Number.isInteger),last])].forEach(week=>ctx.fillText(String(week),x(week)-7,625));
     ctx.fillText("GAMEWEEK",70,658);ctx.fillText("League position · 1st at the top",920,680);
   }

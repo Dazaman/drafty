@@ -26,7 +26,7 @@ export default function BracketStandings({ period, config, currentGw, loading, e
         <h2>{period ? `Bracket ${period.number} standings` : "Bracket standings"}</h2>
         {subtitle && <p>{subtitle}</p>}
       </div>
-      {period && <span className={`period-status ${period.status}`}>{period.status === "completed" ? "Complete" : period.status === "live" ? "In progress" : "Upcoming"}</span>}
+      <div className="bracket-heading-actions"><Link href="/competition/#brackets">All brackets ↗</Link>{period && <span className={`period-status ${period.status}`}>{period.status === "completed" ? "Complete" : period.status === "live" ? "In progress" : "Upcoming"}</span>}</div>
     </div>
     {loading ? <p className="empty-state" role="status">Loading bracket standings…</p> :
       error || !period || (period.status !== "upcoming" && !period.available) ?
@@ -50,6 +50,6 @@ export default function BracketStandings({ period, config, currentGw, loading, e
       </table>
       <p className="table-note">{period.status === "live" ? "* Projected prizes; standings and awards can change. " : "Awards shown for completed bracket results. "}<Link href={`/competition/#bracket-${period.number}`}>Full bracket results →</Link></p>
     </>}
-    <div className="bracket-secondary-links"><Link href="/competition/">All brackets & winnings ↗</Link><Link href="/standings/">Overall season standings ↗</Link></div>
+    <div className="bracket-secondary-links"><Link href="/competition/#winnings">Prize rules & winnings ↗</Link><Link href="/standings/">Overall season standings ↗</Link></div>
   </section>;
 }

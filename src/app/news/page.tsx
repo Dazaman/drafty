@@ -10,21 +10,22 @@ import { useLocationHash } from "@/hooks/useLocationHash";
 import { performanceStory, type JourneyFacts } from "@/lib/journey";
 import { completedEditions, editionManagers, weeklyNews } from "@/lib/news";
 import { editorialSourceKey, selectEditorial } from "@/lib/editorial";
+import { identifyTeams, teamLabel } from "@/lib/identity";
 import { mapTransfer } from "@/lib/transfers";
-import type { Transfer } from "@/lib/types";
+import type { ManagerIdentity, Transfer } from "@/lib/types";
 import type { GazetteAward, GazetteExport } from "@/lib/gazetteExport";
 
 const names = (rows: { name: string }[]) => rows.map(row => row.name).join(" & ");
 const signed = (value: number) => value > 0 ? `+${value}` : String(value);
 
-function TransferReport({ title, rows, empty, loading }: { title: string; rows: Transfer[]; empty: string; loading: boolean }) {
+function TransferReport({ title, rows, empty, loading, managers }: { title: string; rows: Transfer[]; empty: string; loading: boolean; managers?: ManagerIdentity[] }) {
   return <div className="gazette-transfer">
     <h3>{title}</h3>
     {loading ? <p>Checking the waiver wire…</p> : rows.length ? rows.map((row, index) =>
       <div className="gazette-deal" key={index}>
         <strong>{row.playerIn} for {row.playerOut}</strong>
         <span className={row.netPts > 0 ? "gazette-positive" : "gazette-negative"}>{signed(row.netPts)} pts</span>
-        <p>{row.team} · {row.playerInPts} in / {row.playerOutPts} out</p>
+        <p>{teamLabel(row.team, managers)} · {row.playerInPts} in / {row.playerOutPts} out</p>
       </div>
     ) : <p>{empty}</p>}
   </div>;
@@ -56,7 +57,7 @@ export default function NewsPage() {
   const bothExtremes = [...new Set(news.best.map(row => row.team))].filter(team => news.worst.some(row => row.team === team));
   const weeklySpread = news.high.length && news.low.length ? news.high[0].points! - news.low[0].points! : 0;
   const defaultVerdict = bothExtremes.length
-    ? `${bothExtremes.join(" & ")} ${bothExtremes.length === 1 ? "gets" : "get"} both ends of the waiver wire this week. Both a transfer masterstroke and a transfer regret. Plenty for the group chat to discuss.`
+    ? `${bothExtremes.map(team => teamLabel(team, league.config?.managers)).join(" & ")} ${bothExtremes.length === 1 ? "gets" : "get"} both ends of the waiver wire this week. Both a transfer masterstroke and a transfer regret. Plenty for the group chat to discuss.`
     : weeklySpread > 0
       ? `${names(news.high)} ${news.high.length === 1 ? "has" : "have"} bragging rights for the week, with ${weeklySpread} points between the highest and lowest scores. ${names(news.low)} ${news.low.length === 1 ? "gets" : "get"} another chance next time.`
       : "The next gameweek offers another chance to claim the bragging rights.";
@@ -83,15 +84,16 @@ export default function NewsPage() {
   const scoredTransfers = gw > 1 ? (transfers.data ?? []).filter(row => row.nextGw === gw) : [];
   const editorial = selectEditorial(editorials.data, season ?? "", league.config?.leagueCode ?? 0, gw,
     editorialSourceKey(managers, scoredTransfers, bracket), managers.map(manager => manager.name));
-  const story = editorial?.lead ?? defaultStory;
-  const chatVerdict = editorial?.verdict ?? defaultVerdict;
+  const rawStory = editorial?.lead ?? defaultStory;
+  const story = { ...rawStory, headline: identifyTeams(rawStory.headline, league.config?.managers), description: identifyTeams(rawStory.description, league.config?.managers) };
+  const chatVerdict = identifyTeams(editorial?.verdict ?? defaultVerdict, league.config?.managers);
   const recaps = managers.map(manager => {
     const report = editorial?.reports[manager.name] ?? performanceStory(league.standings, gw, first, facts.data, manager.name);
-    return { manager, headline: report.headline, description: report.description };
+    return { manager, headline: identifyTeams(report.headline, league.config?.managers), description: identifyTeams(report.description, league.config?.managers) };
   });
 
   const transferEmpty = gw <= 1 ? "The waiver wire had yet to be scored." : transfers.error ? "Transfer results are unavailable for this edition." : null;
-  const moveLine = (rows: Transfer[]) => rows.map(row => `${row.team}: ${row.playerIn} for ${row.playerOut} (${signed(row.netPts)})`).join("; ");
+  const moveLine = (rows: Transfer[]) => rows.map(row => `${teamLabel(row.team, league.config?.managers)}: ${row.playerIn} for ${row.playerOut} (${signed(row.netPts)})`).join("; ");
   const transferReports = [
     {title: "Transfer genius", rows: news.best, empty: transferEmpty ?? "No positive next-week transfer swings."},
     {title: "One that got away", rows: news.worst, empty: transferEmpty ?? "No negative next-week transfer swings."},
@@ -105,7 +107,7 @@ export default function NewsPage() {
       url.hash = `gw-${gw}`;
       const edition: GazetteExport = {
         gw, season: season ?? "", headline: story.headline, description: story.description,
-        race, managers, awards, bracket, transfers: transferReports, verdict: chatVerdict, recaps,
+        race, managers, awards, bracket, transfers: transferReports.map(report => ({...report, rows: report.rows.map(row => ({...row, team: teamLabel(row.team, league.config?.managers)}))})), verdict: chatVerdict, recaps,
         aiEditorial: Boolean(editorial),
         url: url.href,
       };
@@ -186,7 +188,7 @@ export default function NewsPage() {
         <section className="gazette-section">
           <div className="gazette-section-title"><h2>The waiver wire</h2><Link href="/transfers/">All transfers ↗</Link></div>
           <div className="gazette-transfers">
-            {transferReports.map(report => <TransferReport key={report.title} {...report} loading={transferLoading}/>)}
+            {transferReports.map(report => <TransferReport key={report.title} {...report} loading={transferLoading} managers={league.config?.managers}/>)}
           </div>
           <aside className="gazette-verdict"><span className="gazette-kicker">THE GROUP CHAT VERDICT</span><p>{transferLoading ? "The waiver wire is still loading…" : chatVerdict}</p></aside>
           <p className="gazette-footnote">GW {gw} player scores compared with players released the previous week. These are transfer comparisons, irrespective of starting XI selection.</p>
