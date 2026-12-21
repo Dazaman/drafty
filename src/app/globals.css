@@ -686,3 +686,29 @@ body { background-image: radial-gradient(ellipse at 95% 0%,#6852730a,transparent
   .journey-story-card .journey-card-footer .journey-gazette-link { font-size: 10px; }
   .journey-progress input { margin: 5px 0; }
 }
+
+/* Align the scale with the progress track and keep week labels out of the story. */
+.journey-progress-ticks { padding: 0 6px; margin-top: -5px; }
+.journey-progress-ticks > div { position: relative; height: 24px; }
+.journey-progress-ticks span { position: absolute; top: 0; transform: translateX(-50%); color: #b9afbf; font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.journey-progress-ticks span.first { transform: none; }
+.journey-progress-ticks span.last { transform: translateX(-100%); }
+.journey-progress-ticks i { display: block; width: 1px; height: 5px; margin: 0 auto 3px; background: #a69aae; }
+.journey-progress-ticks .first i { margin-left: 0; }
+.journey-progress-ticks .last i { margin-right: 0; }
+.journey-progress-tools { margin-top: 4px; }
+
+/* Net points and the two gameweeks answer different questions at a glance. */
+.spotlight-slide.gain .spotlight-score strong { color: #91d9aa; }
+.spotlight-slide.loss .spotlight-score strong { color: #f19c9c; }
+.spotlight-score strong { font-size: clamp(42px,4vw,52px); font-weight: 700; }
+.spotlight-score small { display: block; margin: 5px 0 0; color: #c5baca; font-size: 10px; font-weight: 500; }
+.spotlight-team { font-weight: 600; }
+.spotlight-weeks { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 6px 0; color: #bcb2c3; font-size: 10px; letter-spacing: .04em; }
+.spotlight-weeks span { display: inline-flex; align-items: baseline; gap: 5px; }
+.spotlight-weeks strong { color: #f1eee5; font-size: 14px; letter-spacing: 0; }
+@media(max-width:760px) {
+  .journey-progress-ticks span { font-size: 9px; }
+  .spotlight-score strong { font-size: 40px; }
+  .spotlight-weeks { gap: 7px; }
+}
