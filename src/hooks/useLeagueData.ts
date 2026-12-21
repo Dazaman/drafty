@@ -16,6 +16,7 @@ export function useLeagueData() {
     loading: config.loading || standings.loading,
     error: config.error || standings.error,
     pointsError: points.error,
+    pointsLoading: points.loading,
     bracketsLoading: brackets.loading,
     bracketsError: brackets.error,
   };

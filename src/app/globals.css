@@ -557,3 +557,13 @@ body { background-image: radial-gradient(ellipse at 95% 0%,#6852730a,transparent
   .gazette-toolbar select { padding: 10px 7px; font-size: 11px; }
   .gazette-toolbar .action-button { padding: 10px 9px; font-size: 10px; }
 }
+
+.gazette-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.gazette-actions button { white-space: nowrap; }
+.gazette-export-button { color: #e9c77c; border: 1px solid #e9c77c45; border-radius: 6px; padding: 10px 12px; font-size: 12px; }
+.gazette-export-button:hover:not(:disabled) { background: #e9c77c15; border-color: #e9c77c; }
+@media(max-width:760px) {
+  .gazette-actions { width: 100%; }
+  .gazette-actions .gazette-export-button { flex: 1 1 auto; font-size: 10px; padding: 10px 8px; }
+  .gazette-actions .action-button { flex: 1 1 100%; }
+}
