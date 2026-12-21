@@ -51,7 +51,7 @@ class ExportFrontendTests(unittest.TestCase):
                                 "player_last_name": "Manager",
                                 "entry_name": "Example FC",
                             }
-                        ]
+                        ],
                     }
                 )
             )
