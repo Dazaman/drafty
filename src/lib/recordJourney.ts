@@ -3,7 +3,7 @@ import { BRAND } from "@/lib/brand";
 import type { StandingsEntry } from "@/lib/types";
 import { JOURNEY_COLORS, positionAt, weekSnapshot, performanceStory, type JourneyFacts } from "@/lib/journey";
 export type JourneyRecording = { cancel: () => void; done: Promise<void> };
-export function recordJourney(data: StandingsEntry[], season: string, onProgress: (value: number) => void, facts?: JourneyFacts | null, selected?: string | null): JourneyRecording {
+export function recordJourney(data: StandingsEntry[], season: string, onProgress: (value: number) => void, facts?: JourneyFacts | null, selected?: string | null, stories?: Map<number, {title: string; description: string}>): JourneyRecording {
   const type = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm", "video/mp4"].find(value=>MediaRecorder.isTypeSupported(value));
   if (!type) throw new Error("This browser cannot record a supported video format. Use Play season to watch the journey here.");
   const canvas = document.createElement("canvas"); canvas.width=1280; canvas.height=720;
@@ -20,8 +20,8 @@ export function recordJourney(data: StandingsEntry[], season: string, onProgress
     ctx.fillStyle="#17151e"; ctx.fillRect(0,0,1280,720);
     ctx.fillStyle="#e9c77c"; ctx.font='bold 24px "Plus Jakarta Sans"'; ctx.fillText(`${BRAND.name}  /  ${season}`,50,55);
     ctx.fillStyle="#f3eee5"; ctx.font='bold 36px "Plus Jakarta Sans"'; ctx.fillText(`Gameweek ${week}`,50,116);
-    ctx.fillStyle="#ada7b5"; ctx.font='20px "Plus Jakarta Sans"'; const story=performanceStory(data,week,first,facts,selected);
-    ctx.fillText(story.headline,50,158,1160);
+    ctx.fillStyle="#ada7b5"; ctx.font='20px "Plus Jakarta Sans"'; const fallback=performanceStory(data,week,first,facts,selected); const story=stories?.get(week) ?? {title:fallback.headline,description:fallback.description};
+    ctx.fillText(story.title,50,158,1160);
     ctx.font='16px "Plus Jakarta Sans"';
     const words=story.description.split(' ');let text='',line=0;
     for(const word of words){const next=text ? `${text} ${word}` : word;if(ctx.measureText(next).width>1160 && text){ctx.fillText(text,50,188+line*21);line++;text=word;}else text=next;}

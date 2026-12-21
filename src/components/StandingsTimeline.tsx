@@ -4,8 +4,11 @@ import Link from "next/link";
 import { useLeagueConfig } from "@/components/LeagueProvider";
 import * as d3 from "d3";
 import type { BracketConfig, StandingsEntry } from "@/lib/types";
-import { JOURNEY_COLORS as colors, positionAt, weekSnapshot, performanceStory, type JourneyFacts } from "@/lib/journey";
-import { identifyTeams, splitJourneyHeadline, teamLabel } from "@/lib/identity";
+import { JOURNEY_COLORS as colors, positionAt, weekSnapshot, type JourneyFacts } from "@/lib/journey";
+import { identifyTeams, teamLabel } from "@/lib/identity";
+import { useCsvData, useJsonData } from "@/hooks/useData";
+import { mapTransfer } from "@/lib/transfers";
+import { journeyEditorialStory } from "@/lib/journeyEditorial";
 import { recordJourney, type JourneyRecording } from "@/lib/recordJourney";
 
 type Props = { autoPlay?: boolean; compact?: boolean; facts?: JourneyFacts | null; factsLoading?: boolean; data: StandingsEntry[]; points: { name: string; gw: number; points: number }[]; brackets: BracketConfig[]; season: string };
@@ -28,6 +31,9 @@ export default function StandingsTimeline({ data, points, brackets, season, fact
   const [narrow,setNarrow]=useState(false);
   const value=progress ?? last;
   const gw=Math.min(last,Math.max(first,Math.floor(value+0.00001)));
+  const archive=useJsonData<unknown>("/editorials.json");
+  const bracketData=useJsonData<Record<string, Record<string, string>[]>>("/data/brackets.json");
+  const transfers=useCsvData(`/data/blunders_${Math.max(1,gw-1)}.csv`,mapTransfer);
   useEffect(()=>{
     const media=window.matchMedia("(prefers-reduced-motion: reduce)");
     const update=()=>{setReducedMotion(media.matches);if(media.matches)setPlaying(false);};update();media.addEventListener("change",update);
@@ -64,8 +70,8 @@ export default function StandingsTimeline({ data, points, brackets, season, fact
   const x=d3.scaleLinear().domain([first,Math.max(first+1,last)]).range([36,chartRight]);
   const y=d3.scaleLinear().domain([1,Math.max(2,teams.length)]).range([28,chartHeight-44]);
   const line=d3.line<StandingsEntry>().x(row=>x(row.gw)).y(row=>y(row.position));
-  const story=performanceStory(data,gw,first,facts,selected);
-  const headline=splitJourneyHeadline(identifyTeams(story.headline, config?.managers));
+  const story=journeyEditorialStory({data,points,facts,config,brackets:bracketData.data,archive:archive.data,transfers:transfers.data,gw,first,selected});
+  const headline={title:identifyTeams(story.title, config?.managers), deck:identifyTeams(story.deck, config?.managers)};
   const snapshot=weekSnapshot(data,gw);
   const previous=weekSnapshot(data,gw-1);
   const milestones=weeks.filter((week,index)=>index===0 || weekSnapshot(data,week).filter(row=>row.position===1).map(row=>row.name).join("|")!==weekSnapshot(data,week-1).filter(row=>row.position===1).map(row=>row.name).join("|"));
@@ -78,7 +84,19 @@ export default function StandingsTimeline({ data, points, brackets, season, fact
       if(typeof MediaRecorder==="undefined")throw new Error("Video export isn’t supported in this browser. You can still play and scrub through the season.");
       await Promise.all([document.fonts.load('400 24px "Plus Jakarta Sans"'), document.fonts.load('700 24px "Plus Jakarta Sans"')]);
       setRecording(true);setRecordPercent(0);
-      const result=recordJourney(data,season,setRecordPercent,facts,selected);recordingRef.current=result;await result.done;
+      const scoredByWeek = await Promise.all(weeks.map(async week => {
+        if (week === 1) return [];
+        try {
+          const response = await fetch(`/data/blunders_${week-1}.csv`);
+          if (!response.ok) return null;
+          return d3.csvParse(await response.text()).map(row => mapTransfer(row as Record<string,string>));
+        } catch { return null; }
+      }));
+      const stories = new Map(weeks.map((week,index) => {
+        const article = journeyEditorialStory({data,points,facts,config,brackets:bracketData.data,archive:archive.data,transfers:scoredByWeek[index],gw:week,first,selected});
+        return [week,{title:article.title,description:article.description}];
+      }));
+      const result=recordJourney(data,season,setRecordPercent,facts,selected,stories);recordingRef.current=result;await result.done;
     } catch(error){setRecordError(error instanceof Error ? error.message : "Could not record the journey");}
     finally{setRecording(false);recordingRef.current=null;}
   }

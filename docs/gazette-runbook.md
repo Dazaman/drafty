@@ -42,9 +42,12 @@ Create a temporary UTF-8 JSON file with this shape. Copy the exact `season`, `le
   "verdict": "Group-chat verdict",
   "reports": {
     "MANAGER_NAME": {"headline": "Headline", "description": "Manager report"}
-  }
+  },
+  "journeyLead": {"manager": "MANAGER_NAME", "headline": "MANAGER_NAME in a concise, fact-checked journey headline"}
 }
 ```
+
+The optional `journeyLead` gives the season journey a short, original headline for its featured manager. Include the manager’s exact name in the headline and use the same featured manager as the data-derived journey story; otherwise the journey uses the appropriate manager report headline. The journey uses the report and its evidence fingerprint only while the published source data matches.
 
 Headlines must be 1–160 characters, descriptions 1–700 characters and the verdict 1–440 characters. The validator requires exactly the managers in the edition. It checks structure and fingerprint; it does **not** fact-check the prose.
 
