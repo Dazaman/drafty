@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 
 const primary = [
   { href: "/", label: "Overview", icon: "◈" },
+  { href: "/news", label: "The Gazette", icon: "▤" },
   { href: "/journey", label: "Season journey", icon: "⌁" },
   { href: "/competition", label: "Brackets & winnings", icon: "◇" },
 ];

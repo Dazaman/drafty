@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useLeagueConfig } from "@/components/LeagueProvider";
 import * as d3 from "d3";
 import type { BracketConfig, StandingsEntry } from "@/lib/types";
 import { JOURNEY_COLORS as colors, positionAt, weekSnapshot, performanceStory, type JourneyFacts } from "@/lib/journey";
@@ -8,6 +9,7 @@ import { recordJourney, type JourneyRecording } from "@/lib/recordJourney";
 
 type Props = { autoPlay?: boolean; compact?: boolean; facts?: JourneyFacts | null; factsLoading?: boolean; data: StandingsEntry[]; points: { name: string; gw: number; points: number }[]; brackets: BracketConfig[]; season: string };
 export default function StandingsTimeline({ data, points, brackets, season, facts, factsLoading, autoPlay=false, compact=false }: Props) {
+  const {data: config} = useLeagueConfig();
   const teams = useMemo(()=>[...new Set(data.map(row=>row.name))],[data]);
   const weeks = useMemo(()=>[...new Set(data.map(row=>row.gw))].sort((a,b)=>a-b),[data]);
   const first=weeks[0] ?? 1, last=weeks.at(-1) ?? 1;
@@ -78,7 +80,7 @@ export default function StandingsTimeline({ data, points, brackets, season, fact
     finally{setRecording(false);recordingRef.current=null;}
   }
   return <div ref={panelRef} className={`panel journey-panel${compact ? " journey-hero" : ""}`}><div className="section-heading"><div><span className="eyebrow">THE SEASON CHRONICLE</span><h2 className="mt-2">The group chat, in graph form.</h2>{!compact && <p>Replay the weeks, watch the lead change, and follow your manager.</p>}</div>{compact ? <Link className="journey-detail-link" href="/journey/">Explore & download ↗</Link> : <button className="text-mint text-xs" disabled={recording || !data.length} onClick={download}>{recording ? `Recording ${recordPercent}%…` : "↓ Download season video"}</button>}</div>
-    <div className="journey-story"><div><span className="eyebrow">{season} · GAMEWEEK {gw} / {last}</span><h3 aria-live={activePlaying ? "off" : "polite"}>{story.headline}</h3><span className="story-kind">{factsLoading ? "Loading the week’s story…" : story.kind}</span><p className="story-description">{factsLoading ? "Checking scoring lineups and next-week transfer returns." : story.description}</p></div><div className="journey-stats"><span><strong>{Math.max(0,milestones.length-1)}</strong> lead changes</span><span><strong>{longest?.[0] ?? "—"}</strong> most weeks at the top{longest ? ` · ${longest[1]}` : ""}</span></div></div>
+    <div className="journey-story"><div><span className="eyebrow">{season} · GAMEWEEK {gw} / {last}</span><h3 aria-live={activePlaying ? "off" : "polite"}>{story.headline}</h3><span className="story-kind">{factsLoading ? "Loading the week’s story…" : story.kind}</span><p className="story-description">{factsLoading ? "Checking scoring lineups and next-week transfer returns." : story.description}</p>{gw <= (config?.datasetSeason?.lastFinishedGw ?? 0) && <Link className="journey-gazette-link" href={`/news/#gw-${gw}`}>Read the GW {gw} Gazette ↗</Link>}</div><div className="journey-stats"><span><strong>{Math.max(0,milestones.length-1)}</strong> lead changes</span><span><strong>{longest?.[0] ?? "—"}</strong> most weeks at the top{longest ? ` · ${longest[1]}` : ""}</span></div></div>
     {story.performance && !compact && <details className="journey-evidence"><summary>Who delivered? · {story.performance.teamName} · {story.performance.points} pts</summary><p>Scoring XI including automatic substitutions, reconciled to the official weekly total. Transfer comparisons use next-gameweek points.</p><div>{story.performance.players.map(player=><span key={player.id}>{player.name}<strong>{player.points} pts</strong></span>)}</div></details>}
     <div className="journey-controls"><button className="action-button" disabled={reducedMotion || last===first} onClick={()=>{if(activePlaying)setPlaying(false);else{if(value>=last)setProgress(first);setPlaying(true);}}}>{activePlaying ? "Ⅱ Pause" : value>=last ? "▶ Play season" : "▶ Continue"}</button><button onClick={()=>seek(first)} aria-label="Restart journey" title="Restart">↺</button><button onClick={()=>seek(gw-1)} disabled={gw<=first} aria-label="Previous gameweek">←</button><button onClick={()=>seek(gw+1)} disabled={gw>=last} aria-label="Next gameweek">→</button><label className="journey-scrubber">Gameweek {gw}<input aria-label="Journey gameweek" type="range" min={first} max={last} value={gw} step="1" onChange={event=>seek(Number(event.target.value))}/></label><label className="text-xs">Speed<select aria-label="Playback speed" value={speed} onChange={event=>setSpeed(Number(event.target.value))}><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label></div>
     {reducedMotion && <p className="text-xs mt-3">Reduced motion is enabled. Use the slider and week buttons to explore at your own pace.</p>}

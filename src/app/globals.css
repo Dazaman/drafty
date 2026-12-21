@@ -461,3 +461,99 @@ body { background-image: radial-gradient(ellipse at 95% 0%,#6852730a,transparent
   #league-table { scroll-margin-top: 125px; }
 }
 @media(min-width:761px) { .sidebar { overflow-y: auto; scrollbar-width: thin; } }
+
+/* A warm newspaper page within the Funding Scheme identity. */
+.journey-gazette-link { display: inline-block; color: #e9c77c; margin-top: 8px; font-size: 11px; text-decoration: underline; text-underline-offset: 4px; }
+.gazette-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.gazette-toolbar label { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.gazette-toolbar select { background: #24212b; color: #f3eee5; border: 1px solid #ffffff20; border-radius: 6px; padding: 10px 12px; }
+.gazette-copy-status { flex-basis: 100%; color: #e9c77c; font-size: 12px; }
+.gazette-paper { background: #f2eadc; color: #463e3a; padding: clamp(20px, 3vw, 38px); border-radius: 3px; box-shadow: 0 14px 38px #0004; --paper-rule: #bcb09b; --paper-ink: #251e2c; }
+.gazette-paper h2, .gazette-paper h3, .gazette-paper strong { color: var(--paper-ink); font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+.gazette-paper a { color: #79551a; text-decoration: underline; text-underline-offset: 3px; font-size: 12px; }
+.gazette-paper :focus-visible { outline-color: #79551a; }
+.gazette-masthead { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 3px double var(--paper-ink); border-bottom: 3px double var(--paper-ink); }
+.gazette-masthead > div:nth-child(2) { text-align: center; }
+.gazette-masthead > div:nth-child(2) > span { display: block; color: #7d6541; font-size: 9px; letter-spacing: 2px; }
+.gazette-masthead strong { display: block; font-size: clamp(28px,5vw,59px); line-height: 1.05; letter-spacing: -2px; }
+.gazette-issue { text-align: right; color: #625644; }
+.gazette-issue b, .gazette-issue span { display: block; }
+.gazette-issue span { font-size: 9px; margin-top: 4px; }
+.gazette-dateline { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--paper-rule); font-size: 10px; }
+.gazette-dateline span:first-child { font-family: Georgia,serif; font-style: italic; font-size: 12px; }
+.gazette-front { display: grid; grid-template-columns: minmax(0,1.9fr) minmax(0,1fr); gap: 26px; padding: 28px 0; }
+.gazette-kicker { display: block; font-size: 9px; font-weight: bold; color: #80622f; letter-spacing: 1.4px; }
+.gazette-lead h2 { font-size: clamp(27px,3.5vw,43px); line-height: 1.1; letter-spacing: -.85px; margin: 12px 0 16px; }
+.gazette-lead p { font-size: 14px; line-height: 1.8; margin-bottom: 14px; }
+.gazette-lead .gazette-lead-copy { font-family: Georgia,serif; font-size: 19px; line-height: 1.5; }
+.gazette-scoreboard { background: #e7dcc8; padding: 18px; border-top: 3px solid #9e8150; align-self: start; }
+.gazette-scoreboard h3 { font-size: 21px; }
+.gazette-scoreboard > p { font-size: 10px; margin: 4px 0 10px; }
+.gazette-scoreboard li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #cabcaa; padding: 9px 0; font-size: 13px; }
+.gazette-scoreboard li small { display: block; color: #725f52; font-size: 10px; margin-top: 2px; }
+.gazette-scoreboard li b { color: #2f262b; font-size: 20px; font-family: Georgia,serif; }
+.gazette-bracket { border-top: 1px solid var(--paper-rule); border-bottom: 1px solid var(--paper-rule); padding: 15px 0; margin-top: 20px; }
+.gazette-bracket h3 { font-size: 20px; margin: 6px 0; }
+.gazette-section { border-top: 2px solid var(--paper-ink); padding: 18px 0 25px; }
+.gazette-section-title { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 18px; }
+.gazette-section-title h2 { font-size: 25px; letter-spacing: -.4px; }
+.gazette-section-title > span { font-size: 11px; font-style: italic; text-align: right; }
+.gazette-awards { display: grid; grid-template-columns: repeat(auto-fit,minmax(139px,1fr)); gap: 14px; }
+.gazette-awards article { padding: 13px 11px; border: 1px solid #d1c2ad; }
+.gazette-awards article strong { display: block; font-size: 20px; margin: 10px 0; line-height: 1.2; }
+.gazette-awards article b { font: 30px Georgia,serif; color: #6e5024; }
+.gazette-awards article b small { font: 11px Arial,sans-serif; }
+.gazette-awards article p { font-size: 11px; line-height: 1.6; margin-top: 8px; }
+.gazette-transfers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.gazette-transfer { border: 1px solid #d1c2ad; padding: 14px; }
+.gazette-transfer h3 { font-size: 20px; margin-bottom: 12px; }
+.gazette-deal { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; margin: 8px 0; align-items: baseline; }
+.gazette-deal strong { font-size: 17px; line-height: 1.3; }
+.gazette-deal > span { font-weight: bold; font-size: 13px; white-space: nowrap; }
+.gazette-deal p { grid-column: span 2; }
+.gazette-transfer p,.gazette-footnote { font-size: 11px; line-height: 1.7; margin-top: 7px; }
+.gazette-positive { color: #416748; }.gazette-negative { color: #9b4935; }
+.gazette-recaps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+.gazette-recaps article { border-top: 1px solid var(--paper-rule); padding-top: 13px; }
+.gazette-recap-label { display: flex; justify-content: space-between; gap: 10px; font-size: 10px; color: #80622f; font-weight: 600; }
+.gazette-recaps h3 { font-size: 21px; line-height: 1.25; margin: 10px 0; }
+.gazette-recaps article p { font-size: 12px; line-height: 1.8; }
+.gazette-recaps details { margin-top: 12px; font-size: 11px; }
+.gazette-recaps summary { cursor: pointer; color: #79551a; }
+.gazette-recaps details > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px 14px; margin-top: 10px; }
+.gazette-recaps details > div > span { display: flex; gap: 6px; justify-content: space-between; min-width: 0; overflow-wrap: anywhere; }
+.gazette-end { display: flex; justify-content: space-between; gap: 15px; border-top: 3px double var(--paper-ink); padding: 15px 0 0; font-size: 11px; }
+.gazette-end a { flex-shrink: 0; }
+.gazette-archive { margin: 20px 0 0; }
+.gazette-archive h2 { font: 23px Georgia,serif; color: #f3eee5; margin-bottom: 13px; }
+.gazette-archive > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.gazette-archive a { padding: 9px 12px; font-size: 12px; border: 1px solid #ffffff18; border-radius: 5px; }
+.gazette-archive a[aria-current=page] { background: #e9c77c18; color: #e9c77c; border-color: #e9c77c70; }
+@media(max-width: 760px) {
+  .gazette-paper { padding: 17px; }
+  .gazette-masthead { gap: 8px; }
+  .gazette-masthead .club-crest { width: 29px; height: 34px; }
+  .gazette-masthead strong { font-size: 26px; letter-spacing: -.8px; }
+  .gazette-masthead > div:nth-child(2) > span { font-size: 7px; letter-spacing: .8px; }
+  .gazette-issue { font-size: 10px; }
+  .gazette-issue span { font-size: 8px; }
+  .gazette-dateline { font-size: 8px; align-items: center; }
+  .gazette-dateline span:first-child { font-size: 10px; }
+  .gazette-front, .gazette-recaps, .gazette-transfers { grid-template-columns: 1fr; }
+  .gazette-awards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .gazette-section-title h2 { font-size: 23px; }
+  .gazette-section-title > span { max-width: 105px; }
+  .gazette-end { flex-direction: column; }
+  .gazette-toolbar .action-button { font-size: 11px; padding: 10px 11px; }
+}
+.gazette-verdict { margin-top: 14px; padding: 12px 15px; background: #e7dcc8; border-left: 3px solid #9e8150; }
+.gazette-verdict p { font: italic 16px/1.55 Georgia,serif; margin-top: 6px; color: #493c2d; }
+/* The printed masthead carries the visual title; retain the page h1 for navigation. */
+.gazette-page .page-intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.gazette-toolbar label { white-space: nowrap; }
+@media(max-width:760px) {
+  .gazette-toolbar { gap: 8px; }
+  .gazette-toolbar label { font-size: 10px; gap: 6px; }
+  .gazette-toolbar select { padding: 10px 7px; font-size: 11px; }
+  .gazette-toolbar .action-button { padding: 10px 9px; font-size: 10px; }
+}
