@@ -6,6 +6,7 @@ import { csvParse } from "d3";
 import { editionManagers, completedEditions, weeklyNews } from "../src/lib/news.ts";
 import { mapTransfer } from "../src/lib/transfers.ts";
 import { mapPoints, mapStandings, buildBrackets } from "../src/lib/league.ts";
+import { prepareJourneyLead } from "../src/lib/journeyEditorial.ts";
 import { editorialSourceKey, validEditorial } from "../src/lib/editorial.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -49,11 +50,12 @@ if (command==="list") {
   const c=context(Number(week));
   const editorial=JSON.parse(fs.readFileSync(input,"utf8"));
   if (!validEditorial(editorial,c.season,c.leagueCode,c.gw,c.sourceKey,c.managers.map(m=>m.name))) throw new Error("Editorial metadata, evidence fingerprint, article lengths or manager coverage do not match the published edition.");
+  editorial.journeyLead=prepareJourneyLead(standings,facts,c.gw,editorial.journeyLead);
   archive.editions=archive.editions.filter(e=>!(e.season===c.season&&e.leagueCode===c.leagueCode&&e.gw===c.gw));
   archive.editions.push(editorial);
   archive.editions.sort((a,b)=>a.season.localeCompare(b.season)||a.leagueCode-b.leagueCode||a.gw-b.gw);
   const temp=archivePath+".tmp";
   fs.writeFileSync(temp,JSON.stringify(archive,null,2)+"\n");
   fs.renameSync(temp,archivePath);
-  console.log(`Validated and saved GW ${c.gw} editorial to public/editorials.json.`);
+  console.log(`Validated and saved GW ${c.gw} editorial and journey headline to public/editorials.json.`);
 } else throw new Error("Usage: node scripts/gazette-editorial.mjs list | context [GW] | publish GW JSON_FILE");

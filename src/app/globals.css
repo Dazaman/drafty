@@ -649,3 +649,12 @@ body { background-image: radial-gradient(ellipse at 95% 0%,#6852730a,transparent
 .page-intro h1, .journey-story h3, .spotlight-heading h2, .spotlight-deal h3 { font-weight: 700; }
 .journey-hero .section-heading h2 { font-style: normal; font-weight: 600; }
 .gazette-paper h2, .gazette-paper h3, .gazette-paper strong { font-weight: 700; }
+
+/* Keep the changing article on its own stable surface, separate from the graph. */
+.journey-story-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; padding: 19px 22px; border: 1px solid #ffffff12; border-radius: 8px; background: #17151e66; overflow: hidden; }
+.journey-story-card .story-kind, .journey-hero .journey-story-card .story-kind { display: inline-block; margin: 0 0 9px; }
+.journey-story-card .journey-gazette-link { align-self: flex-start; margin-top: 16px; }
+.journey-story-slide { animation: journey-card-enter .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes journey-card-enter { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+@media(max-width:760px) { .journey-story-card { min-height: 330px; padding: 17px; } }
+@media(prefers-reduced-motion:reduce) { .journey-story-slide { animation: none; } }

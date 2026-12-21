@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { csvParse } from 'd3';
 import { mapPoints, mapStandings } from '../src/lib/league.ts';
 import { mapTransfer } from '../src/lib/transfers.ts';
-import { journeyEditorialStory } from '../src/lib/journeyEditorial.ts';
+import { journeyEditorialStory, prepareJourneyLead } from '../src/lib/journeyEditorial.ts';
 
 const json = name => JSON.parse(fs.readFileSync(`public/${name}`, 'utf8'));
 const csv = (name, map) => csvParse(fs.readFileSync(`public/data/${name}`, 'utf8'), map);
@@ -31,4 +31,20 @@ test('a selected manager gets their report and corrected data invalidates the ar
   const stale = journeyEditorialStory({...input, points:corrected, selected:'Babar'});
   assert.equal(stale.editorial, false);
   assert.ok(stale.title.includes('Babar'));
+});
+
+
+test('publishing generates a featured headline, preserves a valid custom lead, and rejects invalid leads', () => {
+  for (let gw = 1; gw <= 15; gw++) {
+    const generated = prepareJourneyLead(data, facts, gw);
+    assert.ok(generated.headline.includes(generated.manager), `GW ${gw}`);
+    assert.ok(generated.headline.length <= 160, `GW ${gw}`);
+    const custom = archive.editions.find(item => item.gw === gw).journeyLead;
+    assert.deepEqual(prepareJourneyLead(data, facts, gw, custom), custom);
+  }
+  assert.throws(() => prepareJourneyLead(data, facts, 1, {manager:'Kumail', headline:'A headline without the manager'}));
+  assert.throws(() => prepareJourneyLead(data, facts, 1, {manager:'Babar', headline:'Babar in the headlines'}));
+  const withoutLineup = prepareJourneyLead(data, null, 1);
+  assert.equal(withoutLineup.manager, 'Kumail');
+  assert.ok(withoutLineup.headline.includes('Kumail'));
 });

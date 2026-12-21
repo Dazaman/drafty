@@ -7,7 +7,7 @@ The Gazette turns published FPL Draft scores into an edition for each completed 
 - GitHub Actions runs `Weekly Data Refresh` on Tuesdays at 00:00 UTC. Scheduled starts can be delayed. A successful refresh commits score exports to `main`, triggering the Vercel deployment.
 - The local Codex automation checks on Wednesday and Thursday at 09:00 in the device's local timezone. It writes missing or stale completed editions, publishes them and saves the image and PDF. The Mac and Codex must be available for a local run.
 - `public/data/config.json` identifies the league, dataset season and last finished gameweek. `public/data/journey.json` contains reconciled scoring XIs. Weekly transfer comparisons come from `public/data/blunders_<previous GW>.csv`.
-- `public/editorials.json` stores the articles. Each edition includes a fingerprint of its source data. If relevant scores change, the website falls back to its data-derived text until an updated editorial is published.
+- `public/editorials.json` stores the articles and journey headlines. Each edition includes a fingerprint of its source data. If relevant scores change, the website falls back to its data-derived text until an updated editorial is published.
 
 ## Prepare
 
@@ -47,7 +47,7 @@ Create a temporary UTF-8 JSON file with this shape. Copy the exact `season`, `le
 }
 ```
 
-The optional `journeyLead` gives the season journey a short, original headline for its featured manager. Include the manager’s exact name in the headline and use the same featured manager as the data-derived journey story; otherwise the journey uses the appropriate manager report headline. The journey uses the report and its evidence fingerprint only while the published source data matches.
+When `publish` saves an edition, it automatically creates `journeyLead` from the data-derived journey story if one was not supplied. You may supply a custom, fact-checked headline instead: it must name the featured manager chosen by the journey. The journey uses the report and its evidence fingerprint only while the published source data matches.
 
 Headlines must be 1–160 characters, descriptions 1–700 characters and the verdict 1–440 characters. The validator requires exactly the managers in the edition. It checks structure and fingerprint; it does **not** fact-check the prose.
 

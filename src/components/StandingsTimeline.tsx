@@ -3,10 +3,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useLeagueConfig } from "@/components/LeagueProvider";
 import * as d3 from "d3";
-import type { BracketConfig, StandingsEntry } from "@/lib/types";
+import type { BracketConfig, StandingsEntry, Transfer } from "@/lib/types";
 import { JOURNEY_COLORS as colors, positionAt, weekSnapshot, type JourneyFacts } from "@/lib/journey";
 import { identifyTeams, teamLabel } from "@/lib/identity";
-import { useCsvData, useJsonData } from "@/hooks/useData";
+import { useJsonData } from "@/hooks/useData";
 import { mapTransfer } from "@/lib/transfers";
 import { journeyEditorialStory } from "@/lib/journeyEditorial";
 import { recordJourney, type JourneyRecording } from "@/lib/recordJourney";
@@ -33,7 +33,23 @@ export default function StandingsTimeline({ data, points, brackets, season, fact
   const gw=Math.min(last,Math.max(first,Math.floor(value+0.00001)));
   const archive=useJsonData<unknown>("/editorials.json");
   const bracketData=useJsonData<Record<string, Record<string, string>[]>>("/data/brackets.json");
-  const transfers=useCsvData(`/data/blunders_${Math.max(1,gw-1)}.csv`,mapTransfer);
+  const [weeklyTransfers,setWeeklyTransfers]=useState<Map<number, Transfer[] | null> | null>(null);
+  useEffect(()=>{
+    const controller=new AbortController();
+    async function load() {
+      const entries=await Promise.all(weeks.map(async week => {
+        if (week===1) return [week, [] as Transfer[]] as const;
+        try {
+          const response=await fetch(`/data/blunders_${week-1}.csv`,{signal:controller.signal});
+          if (!response.ok) return [week, null] as const;
+          return [week,d3.csvParse(await response.text()).map(row=>mapTransfer(row as Record<string,string>))] as const;
+        } catch { return [week, null] as const; }
+      }));
+      if (!controller.signal.aborted) setWeeklyTransfers(new Map(entries));
+    }
+    setWeeklyTransfers(null);void load();
+    return ()=>controller.abort();
+  },[weeks]);
   useEffect(()=>{
     const media=window.matchMedia("(prefers-reduced-motion: reduce)");
     const update=()=>{setReducedMotion(media.matches);if(media.matches)setPlaying(false);};update();media.addEventListener("change",update);
@@ -70,13 +86,16 @@ export default function StandingsTimeline({ data, points, brackets, season, fact
   const x=d3.scaleLinear().domain([first,Math.max(first+1,last)]).range([36,chartRight]);
   const y=d3.scaleLinear().domain([1,Math.max(2,teams.length)]).range([28,chartHeight-44]);
   const line=d3.line<StandingsEntry>().x(row=>x(row.gw)).y(row=>y(row.position));
-  const story=journeyEditorialStory({data,points,facts,config,brackets:bracketData.data,archive:archive.data,transfers:transfers.data,gw,first,selected});
+  const story=useMemo(()=>journeyEditorialStory({data,points,facts,config,brackets:bracketData.data,archive:archive.data,transfers:weeklyTransfers?.get(gw) ?? (gw===1 ? [] : null),gw,first,selected}),[data,points,facts,config,bracketData.data,archive.data,weeklyTransfers,gw,first,selected]);
+  const storyLoading=Boolean(factsLoading || archive.loading || bracketData.loading || (gw>1 && !weeklyTransfers));
   const headline={title:identifyTeams(story.title, config?.managers), deck:identifyTeams(story.deck, config?.managers)};
-  const snapshot=weekSnapshot(data,gw);
-  const previous=weekSnapshot(data,gw-1);
-  const milestones=weeks.filter((week,index)=>index===0 || weekSnapshot(data,week).filter(row=>row.position===1).map(row=>row.name).join("|")!==weekSnapshot(data,week-1).filter(row=>row.position===1).map(row=>row.name).join("|"));
-  const counts=new Map<string,number>();weeks.forEach(week=>weekSnapshot(data,week).filter(row=>row.position===1).forEach(row=>counts.set(row.name,(counts.get(row.name)??0)+1)));
-  const longest=[...counts].sort((a,b)=>b[1]-a[1])[0];
+  const snapshot=useMemo(()=>weekSnapshot(data,gw),[data,gw]);
+  const previous=useMemo(()=>weekSnapshot(data,gw-1),[data,gw]);
+  const {milestones,longest}=useMemo(()=>{
+    const milestones=weeks.filter((week,index)=>index===0 || weekSnapshot(data,week).filter(row=>row.position===1).map(row=>row.name).join("|")!==weekSnapshot(data,week-1).filter(row=>row.position===1).map(row=>row.name).join("|"));
+    const counts=new Map<string,number>();weeks.forEach(week=>weekSnapshot(data,week).filter(row=>row.position===1).forEach(row=>counts.set(row.name,(counts.get(row.name)??0)+1)));
+    return {milestones,longest:[...counts].sort((a,b)=>b[1]-a[1])[0]};
+  },[data,weeks]);
   function seek(week:number){setPlaying(false);setProgress(Math.max(first,Math.min(last,week)));}
   async function download(){
     setRecordError("");setPlaying(false);
@@ -86,6 +105,7 @@ export default function StandingsTimeline({ data, points, brackets, season, fact
       setRecording(true);setRecordPercent(0);
       const scoredByWeek = await Promise.all(weeks.map(async week => {
         if (week === 1) return [];
+        if (weeklyTransfers?.has(week)) return weeklyTransfers.get(week) ?? null;
         try {
           const response = await fetch(`/data/blunders_${week-1}.csv`);
           if (!response.ok) return null;
@@ -101,7 +121,7 @@ export default function StandingsTimeline({ data, points, brackets, season, fact
     finally{setRecording(false);recordingRef.current=null;}
   }
   return <div ref={panelRef} className={`panel journey-panel${compact ? " journey-hero" : ""}`}><div className="section-heading"><div><span className="eyebrow">THE SEASON CHRONICLE</span><h2 className="mt-2">The group chat, in graph form.</h2>{!compact && <p>Replay the weeks, watch the lead change, and follow your manager.</p>}</div>{compact ? <Link className="journey-detail-link" href="/journey/">Explore & download ↗</Link> : <button className="text-mint text-xs" disabled={recording || !data.length} onClick={download}>{recording ? `Recording ${recordPercent}%…` : "↓ Download season video"}</button>}</div>
-    <div className="journey-story"><div><div className="journey-week"><strong>GW {gw}</strong><span>{season} season<br/>Week {gw} of {last} played</span></div><div key={`${gw}-${selected ?? "league"}`} className="journey-story-slide" aria-live={activePlaying ? "off" : "polite"}><span className="story-kind">{factsLoading ? "Loading the week’s story…" : story.kind}</span><h3>{headline.title}</h3>{headline.deck && <p className="journey-deck">{headline.deck}</p>}<p className="story-description">{factsLoading ? "Checking scoring lineups and next-week transfer returns." : identifyTeams(story.description, config?.managers)}</p></div>{gw <= (config?.datasetSeason?.lastFinishedGw ?? 0) && <Link className="journey-gazette-link" href={`/news/#gw-${gw}`}>Read the GW {gw} Gazette ↗</Link>}</div><div className="journey-stats"><span><strong>{Math.max(0,milestones.length-1)}</strong> lead changes</span><span><strong>{longest?.[0] ?? "—"}</strong> most weeks at the top{longest ? ` · ${longest[1]}` : ""}</span></div></div>
+    <div className="journey-story"><div><div className="journey-week"><strong>GW {gw}</strong><span>{season} season<br/>Week {gw} of {last} played</span></div><div className="journey-story-card"><div aria-live={activePlaying ? "off" : "polite"}><div key={`${gw}-${selected ?? "league"}`} className="journey-story-slide"><span className="story-kind">{storyLoading ? "Loading the week’s story…" : story.kind}</span><h3>{storyLoading ? "Finding the story…" : headline.title}</h3>{!storyLoading && headline.deck && <p className="journey-deck">{headline.deck}</p>}<p className="story-description">{storyLoading ? "Checking the published league results." : identifyTeams(story.description, config?.managers)}</p></div></div>{gw <= (config?.datasetSeason?.lastFinishedGw ?? 0) && <Link className="journey-gazette-link" href={`/news/#gw-${gw}`}>Read the GW {gw} Gazette ↗</Link>}</div></div><div className="journey-stats"><span><strong>{Math.max(0,milestones.length-1)}</strong> lead changes</span><span><strong>{longest?.[0] ?? "—"}</strong> most weeks at the top{longest ? ` · ${longest[1]}` : ""}</span></div></div>
     {story.performance && !compact && <details className="journey-evidence"><summary>Who delivered? · {teamLabel(story.performance.teamName, config?.managers)} · {story.performance.points} pts</summary><p>Scoring XI including automatic substitutions, reconciled to the official weekly total. Transfer comparisons use next-gameweek points.</p><div>{story.performance.players.map(player=><span key={player.id}>{player.name}<strong>{player.points} pts</strong></span>)}</div></details>}
     <div className="journey-controls"><button className="action-button" disabled={reducedMotion || last===first} onClick={()=>{if(activePlaying)setPlaying(false);else{if(value>=last)setProgress(first);setPlaying(true);}}}>{activePlaying ? "Ⅱ Pause" : value>=last ? "▶ Play season" : "▶ Continue"}</button><button onClick={()=>seek(first)} aria-label="Restart journey" title="Restart">↺</button><button onClick={()=>seek(gw-1)} disabled={gw<=first} aria-label="Previous gameweek">←</button><button onClick={()=>seek(gw+1)} disabled={gw>=last} aria-label="Next gameweek">→</button><label className="journey-scrubber">Gameweek {gw}<input aria-label="Journey gameweek" type="range" min={first} max={last} value={gw} step="1" onChange={event=>seek(Number(event.target.value))}/></label><label className="text-xs">Speed<select aria-label="Playback speed" value={speed} onChange={event=>setSpeed(Number(event.target.value))}><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label></div>
     {reducedMotion && <p className="text-xs mt-3">Reduced motion is enabled. Use the slider and week buttons to explore at your own pace.</p>}

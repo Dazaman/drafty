@@ -28,12 +28,17 @@ export type JourneyPerformance = {
   transfers: { playerIn: string; playerOut: string; playerInPts: number; playerOutPts: number; netPts: number; transactionGw: number }[];
 };
 export type JourneyFacts = { version: number; performances: JourneyPerformance[] };
-export function performanceStory(data: StandingsEntry[], gw: number, firstGw: number, facts?: JourneyFacts | null, selected?: string | null) {
+export function journeyFocus(data: StandingsEntry[], gw: number, firstGw: number, selected?: string | null) {
   const current=weekSnapshot(data,gw), previous=weekSnapshot(data,gw-1);
   const leaders=current.filter(row=>row.position===1);
   const changed=leaders.map(row=>row.name).join('|')!==previous.filter(row=>row.position===1).map(row=>row.name).join('|');
   const movers=current.map(row=>({...row,change:(previous.find(p=>p.name===row.name)?.position ?? row.position)-row.position})).sort((a,b)=>b.change-a.change);
-  const focus=selected ?? ((changed || gw===firstGw) ? leaders[0]?.name : movers[0]?.change>0 ? movers[0].name : leaders[0]?.name);
+  return selected ?? ((changed || gw===firstGw) ? leaders[0]?.name : movers[0]?.change>0 ? movers[0].name : leaders[0]?.name);
+}
+export function performanceStory(data: StandingsEntry[], gw: number, firstGw: number, facts?: JourneyFacts | null, selected?: string | null) {
+  const current=weekSnapshot(data,gw), previous=weekSnapshot(data,gw-1);
+  const leaders=current.filter(row=>row.position===1);
+  const focus=journeyFocus(data,gw,firstGw,selected);
   const row=current.find(row=>row.name===focus);
   const performance=facts?.performances.find(p=>p.name===focus && p.gw===gw);
   const position=row?.position ?? 0;
