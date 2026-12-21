@@ -29,7 +29,8 @@ export default function StandingsTimeline({ data, points, brackets, season, fact
   const recordingRef=useRef<JourneyRecording | null>(null);
   const panelRef=useRef<HTMLDivElement>(null);
   const [visible,setVisible]=useState(true);
-  const [narrow,setNarrow]=useState(false);
+  const chartRef=useRef<HTMLDivElement>(null);
+  const [measuredWidth,setMeasuredWidth]=useState(0);
   const value=progress ?? last;
   const gw=Math.min(last,Math.max(first,Math.floor(value+0.00001)));
   const archive=useJsonData<unknown>("/editorials.json");
@@ -76,14 +77,15 @@ export default function StandingsTimeline({ data, points, brackets, season, fact
     return ()=>{observer.disconnect();document.removeEventListener("visibilitychange",update);};
   },[]);
   useEffect(()=>{
-    if(!compact || !panelRef.current)return;
-    const observer=new ResizeObserver(([entry])=>setNarrow(entry.contentRect.width<540));
-    observer.observe(panelRef.current);return ()=>observer.disconnect();
-  },[compact]);
+    if(!chartRef.current)return;
+    const observer=new ResizeObserver(([entry])=>setMeasuredWidth(Math.round(entry.contentRect.width)));
+    observer.observe(chartRef.current);return ()=>observer.disconnect();
+  },[]);
   useEffect(()=>()=>recordingRef.current?.cancel(),[]);
   const activePlaying=playing && (value<last || autoPlay) && !reducedMotion;
-  const chartWidth=compact && narrow ? 420 : 860, chartHeight=compact && narrow ? 270 : 318;
-  const chartRight=chartWidth-130;
+  const chartWidth=Math.max(280,measuredWidth || 860), chartHeight=318;
+  const narrow=chartWidth<540;
+  const chartRight=chartWidth-(narrow ? 100 : 130);
   const x=d3.scaleLinear().domain([first,Math.max(first+1,last)]).range([36,chartRight]);
   const y=d3.scaleLinear().domain([1,Math.max(2,teams.length)]).range([28,chartHeight-44]);
   const line=d3.line<StandingsEntry>().x(row=>x(row.gw)).y(row=>y(row.position));
@@ -126,17 +128,17 @@ export default function StandingsTimeline({ data, points, brackets, season, fact
     {story.performance && !compact && <details className="journey-evidence"><summary>Who delivered? · {teamLabel(story.performance.teamName, config?.managers)} · {story.performance.points} pts</summary><p>Scoring XI including automatic substitutions, reconciled to the official weekly total. Transfer comparisons use next-gameweek points.</p><div>{story.performance.players.map(player=><span key={player.id}>{player.name}<strong>{player.points} pts</strong></span>)}</div></details>}
 
     {reducedMotion && <p className="text-xs mt-3">Reduced motion is enabled. Use the slider and week buttons to explore at your own pace.</p>}
-    <div className="journey-grid"><div className="min-w-0"><div className="overflow-x-auto"><svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="w-full min-w-[520px]" role="img" aria-label={`Standings journey through gameweek ${gw}. Use playback controls or the gameweek slider to explore.`}>
+    <div className="journey-grid"><div ref={chartRef} className="min-w-0"><div className="journey-chart"><svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} role="img" aria-label={`Standings journey through gameweek ${gw}. Use playback controls or the gameweek slider to explore.`}>
       {brackets.map((bracket,index)=><g key={index}>{bracket.startGw>=first && bracket.startGw<=last && <><rect x={x(bracket.startGw)} y="14" width={Math.max(0,x(Math.min(last,bracket.endGw))-x(bracket.startGw))} height={chartHeight-42} fill={index%2===0 ? "#ffffff03" : "transparent"}/><text x={x(bracket.startGw)+5} y="12" fill="#77897e" fontSize="9">BRACKET {index+1}</text></>}</g>)}
       {teams.map((_,index)=><g key={index}><line x1="36" x2={chartRight} y1={y(index+1)} y2={y(index+1)} stroke="#ffffff0c"/><text x="12" y={y(index+1)+4} fill="#a1afa6" fontSize="11">{index+1}</text></g>)}
-      {[...new Set([first,...d3.ticks(first,last,8).filter(Number.isInteger),last])].map(week=><text key={week} x={x(week)} y={chartHeight-10} textAnchor="middle" fill="#a1afa6" fontSize="10">{week}</text>)}
+      {[...new Set([first,...d3.ticks(first,last,narrow ? 4 : 8).filter(Number.isInteger),last])].map(week=><text key={week} x={x(week)} y={chartHeight-10} textAnchor="middle" fill="#a1afa6" fontSize="10">{week}</text>)}
       <line x1={x(value)} x2={x(value)} y1="22" y2={chartHeight-34} stroke="#e9c77c40" strokeDasharray="3 5"/>
       {teams.map((name,index)=>{
         const rows=data.filter(row=>row.name===name && row.gw<=value).sort((a,b)=>a.gw-b.gw);
         const pos=positionAt(data,name,value);
         const pathRows=pos!==undefined && value%1!==0 ? [...rows,{name,gw:value,position:pos}] : rows;
         const color=colors[index%colors.length];
-        return <g key={name} opacity={selected && selected!==name ? .12 : 1}><path d={line(pathRows)??""} fill="none" stroke={color} strokeWidth={selected===name ? 3.5 : 2} strokeLinejoin="round"/>{pos!==undefined && <><circle cx={x(value)} cy={y(pos)} r={selected===name ? 5 : 3.5} fill={color}/><text x={x(value)+9} y={y(pos)+4} fill={color} fontSize={compact && narrow ? 13 : 10}>{name}</text></>}</g>;
+        return <g key={name} opacity={selected && selected!==name ? .12 : 1}><path d={line(pathRows)??""} fill="none" stroke={color} strokeWidth={selected===name ? 3.5 : 2} strokeLinejoin="round"/>{pos!==undefined && <><circle cx={x(value)} cy={y(pos)} r={selected===name ? 5 : 3.5} fill={color}/><text x={x(value)+9} y={y(pos)+4} fill={color} fontSize={narrow ? 10 : 11}>{name}</text></>}</g>;
       })}
     </svg></div></div><div className="journey-leaderboard"><span className="eyebrow">THE TABLE · GW {gw}</span>{snapshot.map(row=>{const movement=(previous.find(p=>p.name===row.name)?.position ?? row.position)-row.position;return <button key={row.name} aria-pressed={selected===row.name} onClick={()=>setSelected(selected===row.name ? null : row.name)}><span style={{color:colors[teams.indexOf(row.name)%colors.length]}}>{row.position}</span><strong>{row.name}<small>{points.find(p=>p.name===row.name && p.gw===gw)?.points.toLocaleString() ?? "—"} pts</small></strong><span className={movement>0 ? "standings-movement-up" : movement<0 ? "standings-movement-down" : ""}>{movement>0 ? `↑${movement}` : movement<0 ? `↓${Math.abs(movement)}` : "—"}</span></button>;})}</div></div>
     {compact && <label className="hero-manager">Follow a manager<select aria-label="Follow a manager" value={selected ?? ""} onChange={event=>setSelected(event.target.value || null)}><option value="">The whole league</option>{teams.map(name=><option key={name}>{name}</option>)}</select></label>}

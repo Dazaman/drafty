@@ -712,3 +712,28 @@ body { background-image: radial-gradient(ellipse at 95% 0%,#6852730a,transparent
   .spotlight-score strong { font-size: 40px; }
   .spotlight-weeks { gap: 7px; }
 }
+
+/* Size the plot to its own container, rather than scaling down a fixed SVG. */
+.journey-grid .journey-chart svg, .journey-hero .journey-grid .journey-chart svg { display: block; width: 100%; height: auto; min-width: 0; max-height: none; }
+.journey-chart { width: 100%; overflow: hidden; }
+
+/* The owner, comparison weeks and net points lead each transfer story. */
+.spotlight-slide { display: grid; grid-template-columns: minmax(180px,1fr) auto auto auto; align-items: center; gap: 24px; }
+.spotlight-deal h3 { margin: 0; font-size: 24px; line-height: 1.2; }
+.spotlight-deal .spotlight-team { margin-top: 3px; color: #bdb2bf; font-size: 11px; }
+.spotlight-deal .spotlight-players { margin-top: 9px; font-size: 13px; color: #c7bbc6; }
+.spotlight-players strong { color: #f1eee5; font-weight: 600; }
+.spotlight-deal .spotlight-player-points { font-size: 10px; color: #a99fad; }
+.spotlight-weeks { gap: 10px; margin: 0; }
+.spotlight-weeks span:not([aria-hidden]) { display: flex; flex-direction: column; gap: 4px; }
+.spotlight-weeks small { color: #b7aabd; font-size: 9px; }
+.spotlight-weeks strong { font-size: 18px; white-space: nowrap; }
+.spotlight-score { min-width: 100px; padding: 0 0 0 20px; border-right: 0; border-left: 1px solid #ffffff14; }
+.spotlight-score strong { margin: 0; }
+@media(max-width:760px) {
+  .spotlight-slide { grid-template-columns: minmax(0,1fr) auto; gap: 15px 10px; min-height: 235px; }
+  .spotlight-deal { grid-column: 1 / -1; }
+  .spotlight-deal h3 { font-size: 22px; }
+  .spotlight-score { display: block; min-width: 80px; padding-left: 16px; }
+  .spotlight-weeks strong { font-size: 16px; }
+}
