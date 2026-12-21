@@ -11,6 +11,7 @@ import { performanceStory, type JourneyFacts } from "@/lib/journey";
 import { completedEditions, editionManagers, weeklyNews } from "@/lib/news";
 import { mapTransfer } from "@/lib/transfers";
 import type { Transfer } from "@/lib/types";
+import type { GazetteAward, GazetteExport } from "@/lib/gazetteExport";
 
 const names = (rows: { name: string }[]) => rows.map(row => row.name).join(" & ");
 const signed = (value: number) => value > 0 ? `+${value}` : String(value);
@@ -36,6 +37,7 @@ export default function NewsPage() {
   const requested = Number(hash.match(/^#gw-(\d+)$/)?.[1]);
   const gw = editions.includes(requested) ? requested : editions[0] ?? 0;
   const transfers = useCsvData(`/data/blunders_${Math.max(1, gw - 1)}.csv`, mapTransfer);
+  const [exporting, setExporting] = useState<"image" | "pdf" | null>(null);
   const [copyState, setCopyState] = useState<{ gw: number; message: string } | null>(null);
   const ready = !league.loading && !league.error && gw > 0;
   const managers = editionManagers(league.standings, league.points, facts.data, gw);
@@ -57,8 +59,57 @@ export default function NewsPage() {
       ? `${names(news.high)} ${news.high.length === 1 ? "has" : "have"} bragging rights for the week, with ${weeklySpread} points between the highest and lowest scores. ${names(news.low)} ${news.low.length === 1 ? "gets" : "get"} another chance next time.`
       : "The next gameweek offers another chance to claim the bragging rights.";
 
+  const race = [
+    leader.length ? `${names(leader)} ${leader.length > 1 ? "share the lead" : "leads the season"}${gap !== null ? ` by ${gap} points` : ""} after GW ${gw}.` : "Standings are unavailable.",
+    news.high.length ? `${names(news.high)} ${news.high.length > 1 ? "share" : "takes"} the weekly scoring honours with ${news.high[0].points} points.` : "",
+  ].filter(Boolean).join(" ");
+  const awards: GazetteAward[] = [];
+  if (news.high.length) awards.push({label: "MANAGER OF THE WEEK", name: names(news.high), value: `${news.high[0].points} pts`, detail: `Highest ${managers.every(row => row.points !== null) ? "weekly team score" : "available weekly team score"}.`});
+  if (news.stars.length) {
+    const star = news.stars[0];
+    const stats = news.stars.length === 1 && (star.goals || star.assists) ? ` ${star.goals} ${star.goals === 1 ? "goal" : "goals"} · ${star.assists} ${star.assists === 1 ? "assist" : "assists"}.` : "";
+    awards.push({label: "PLAYER OF THE WEEK", name: news.stars.map(row => row.name).join(" & "), value: `${star.points} pts`, detail: `For ${news.stars.map(row => row.manager).join(" & ")} in the scoring XI.${stats}`});
+  }
+  if (news.risers.length) awards.push({label: "ON THE RISE", name: names(news.risers), value: `↑${news.risers[0].movement} ${news.risers[0].movement === 1 ? "place" : "places"}`, detail: "Biggest climb in the season table."});
+  if (news.low.length && news.low[0].points !== news.high[0]?.points) awards.push({label: "A WEEK TO FORGET", name: names(news.low), value: `${news.low[0].points} pts`, detail: "The lowest weekly total. There’s always next week."});
+  if (news.fallers.length) awards.push({label: "UNDER PRESSURE", name: names(news.fallers), value: `↓${Math.abs(news.fallers[0].movement!)} ${news.fallers[0].movement === -1 ? "place" : "places"}`, detail: "Biggest drop in the season table."});
+  const recaps = managers.map(manager => {
+    const report = performanceStory(league.standings, gw, first, facts.data, manager.name);
+    return { manager, headline: report.headline, description: report.description };
+  });
+  const bracket = podium.length === 2 ? {
+    label: `BRACKET ${period!.number} FINAL`,
+    headline: `${podium[0].fullName || podium[0].name} takes the honours`,
+    detail: `${podium[0].points} pts · Runner-up ${podium[1].fullName || podium[1].name}, ${podium[1].points} pts.`,
+  } : undefined;
+
   const transferEmpty = gw <= 1 ? "The waiver wire had yet to be scored." : transfers.error ? "Transfer results are unavailable for this edition." : null;
   const moveLine = (rows: Transfer[]) => rows.map(row => `${row.team}: ${row.playerIn} for ${row.playerOut} (${signed(row.netPts)})`).join("; ");
+  const transferReports = [
+    {title: "Transfer genius", rows: news.best, empty: transferEmpty ?? "No positive next-week transfer swings."},
+    {title: "One that got away", rows: news.worst, empty: transferEmpty ?? "No negative next-week transfer swings."},
+  ];
+  const exportUnavailable = facts.loading || transferLoading || league.bracketsLoading || league.pointsLoading;
+  async function exportEdition(format: "image" | "pdf") {
+    setExporting(format);
+    setCopyState(null);
+    try {
+      const url = new URL("/news/", window.location.origin);
+      url.hash = `gw-${gw}`;
+      const edition: GazetteExport = {
+        gw, season: season ?? "", headline: story.headline, description: story.description,
+        race, managers, awards, bracket, transfers: transferReports, verdict: chatVerdict, recaps,
+        url: url.href,
+      };
+      const { downloadGazette } = await import("@/lib/gazetteExport");
+      await downloadGazette(edition, format);
+      setCopyState({gw, message: `${format === "image" ? "Front page image" : "Full edition PDF"} downloaded.`});
+    } catch (error) {
+      setCopyState({gw, message: error instanceof Error ? error.message : "Couldn’t download the edition. Please try again."});
+    } finally {
+      setExporting(null);
+    }
+  }
   async function copyEdition() {
     const url = new URL("/news/", window.location.origin);
     url.hash = `gw-${gw}`;
@@ -86,10 +137,14 @@ export default function NewsPage() {
     {!league.loading && !league.error && !gw && <div className="panel empty-state"><strong>Waiting for the first edition.</strong><p>The Gazette opens after the first completed gameweek is published.</p></div>}
     {ready && <>
       <div className="gazette-toolbar">
-        <label>Edition <select aria-label="Select Gazette edition" value={gw} onChange={event => { window.location.hash = `gw-${event.target.value}`; setCopyState(null); }}>
+        <label>Edition <select aria-label="Select Gazette edition" value={gw} disabled={exporting !== null} onChange={event => { window.location.hash = `gw-${event.target.value}`; setCopyState(null); }}>
           {editions.map(week => <option key={week} value={week}>GW {week}{week === editions[0] ? " · Latest" : ""}</option>)}
         </select></label>
-        <button className="action-button" onClick={copyEdition} disabled={facts.loading || transferLoading || league.bracketsLoading}>Copy group chat recap ↗</button>
+        <div className="gazette-actions">
+          <button className="gazette-export-button" onClick={() => exportEdition("image")} disabled={exportUnavailable || exporting !== null}>{exporting === "image" ? "Creating image…" : "↓ Front page image"}</button>
+          <button className="gazette-export-button" onClick={() => exportEdition("pdf")} disabled={exportUnavailable || exporting !== null}>{exporting === "pdf" ? "Creating PDF…" : "↓ Full edition PDF"}</button>
+          <button className="action-button" onClick={copyEdition} disabled={exportUnavailable || exporting !== null}>Copy group chat recap ↗</button>
+        </div>
         {copyState?.gw === gw && <p className="gazette-copy-status" role="status">{copyState.message}</p>}
       </div>
       <div className="gazette-paper">
@@ -103,9 +158,8 @@ export default function NewsPage() {
             <span className="gazette-kicker">THE TITLE RACE</span>
             <h2>{story.headline}</h2>
             <p className="gazette-lead-copy">{facts.loading ? "Checking the scoring lineups…" : story.description}</p>
-            <p>{leader.length ? <>{names(leader)} {leader.length > 1 ? "share the lead" : "leads the season"}{gap !== null ? ` by ${gap} points` : ""} after GW {gw}.</> : "Standings are unavailable."}
-              {news.high.length > 0 && <> {names(news.high)} {news.high.length > 1 ? "share" : "takes"} the weekly scoring honours with {news.high[0].points} points.</>}</p>
-            {podium.length === 2 && <aside className="gazette-bracket"><span className="gazette-kicker">BRACKET {period!.number} FINAL</span><h3>{podium[0].fullName || podium[0].name} takes the honours</h3><p>{podium[0].points} pts · Runner-up {podium[1].fullName || podium[1].name}, {podium[1].points} pts.</p><Link href={`/competition/#bracket-${period!.number}`}>Full bracket results →</Link></aside>}
+            <p>{race}</p>
+            {bracket && <aside className="gazette-bracket"><span className="gazette-kicker">{bracket.label}</span><h3>{bracket.headline}</h3><p>{bracket.detail}</p><Link href={`/competition/#bracket-${period!.number}`}>Full bracket results →</Link></aside>}
           </article>
           <aside className="gazette-scoreboard">
             <h3>The week in numbers</h3><p>Gameweek points · season position</p>
@@ -117,27 +171,22 @@ export default function NewsPage() {
         <section className="gazette-section">
           <div className="gazette-section-title"><h2>The weekly honours</h2><span>All the glory. All the grief.</span></div>
           <div className="gazette-awards">
-            {news.high.length > 0 && <article><span className="gazette-kicker">MANAGER OF THE WEEK</span><strong>{names(news.high)}</strong><b>{news.high[0].points} <small>pts</small></b><p>Highest {managers.every(row => row.points !== null) ? "weekly team score" : "available weekly team score"}.</p></article>}
-            {news.stars.length > 0 && <article><span className="gazette-kicker">PLAYER OF THE WEEK</span><strong>{news.stars.map(row => row.name).join(" & ")}</strong><b>{news.stars[0].points} <small>pts</small></b><p>For {news.stars.map(row => row.manager).join(" & ")} in the scoring XI.{news.stars.length === 1 && (news.stars[0].goals || news.stars[0].assists) ? ` ${news.stars[0].goals} ${news.stars[0].goals === 1 ? "goal" : "goals"} · ${news.stars[0].assists} ${news.stars[0].assists === 1 ? "assist" : "assists"}.` : ""}</p></article>}
-            {news.risers.length > 0 && <article><span className="gazette-kicker">ON THE RISE</span><strong>{names(news.risers)}</strong><b>↑{news.risers[0].movement} <small>{news.risers[0].movement === 1 ? "place" : "places"}</small></b><p>Biggest climb in the season table.</p></article>}
-            {news.low.length > 0 && news.low[0].points !== news.high[0]?.points && <article><span className="gazette-kicker">A WEEK TO FORGET</span><strong>{names(news.low)}</strong><b>{news.low[0].points} <small>pts</small></b><p>The lowest weekly total. There’s always next week.</p></article>}
-            {news.fallers.length > 0 && <article><span className="gazette-kicker">UNDER PRESSURE</span><strong>{names(news.fallers)}</strong><b>↓{Math.abs(news.fallers[0].movement!)} <small>{news.fallers[0].movement === -1 ? "place" : "places"}</small></b><p>Biggest drop in the season table.</p></article>}
+            {awards.map(award => <article key={award.label}><span className="gazette-kicker">{award.label}</span><strong>{award.name}</strong><b>{award.value.split(" ")[0]} <small>{award.value.split(" ").slice(1).join(" ")}</small></b><p>{award.detail}</p></article>)}
             {!news.high.length && <p>Weekly scoring data is unavailable.</p>}
           </div>
         </section>
         <section className="gazette-section">
           <div className="gazette-section-title"><h2>The waiver wire</h2><Link href="/transfers/">All transfers ↗</Link></div>
           <div className="gazette-transfers">
-            <TransferReport title="Transfer genius" rows={news.best} empty={transferEmpty ?? "No positive next-week transfer swings."} loading={transferLoading}/>
-            <TransferReport title="One that got away" rows={news.worst} empty={transferEmpty ?? "No negative next-week transfer swings."} loading={transferLoading}/>
+            {transferReports.map(report => <TransferReport key={report.title} {...report} loading={transferLoading}/>)}
           </div>
           <aside className="gazette-verdict"><span className="gazette-kicker">THE GROUP CHAT VERDICT</span><p>{transferLoading ? "The waiver wire is still loading…" : chatVerdict}</p></aside>
           <p className="gazette-footnote">GW {gw} player scores compared with players released the previous week. These are transfer comparisons, irrespective of starting XI selection.</p>
         </section>
         <section className="gazette-section">
           <div className="gazette-section-title"><h2>From every dressing room</h2><span>{managers.length} managers, one table</span></div>
-          <div className="gazette-recaps">{managers.map(row => {
-            const report = performanceStory(league.standings, gw, first, facts.data, row.name);
+          <div className="gazette-recaps">{recaps.map(report => {
+            const row = report.manager;
             return <article key={row.name}>
               <div className="gazette-recap-label"><span>{row.name}</span><span>{row.points === null ? "—" : `${row.points} pts`} · #{row.position}</span></div>
               <h3>{report.headline}</h3><p>{facts.loading ? "Checking the lineup…" : report.description}</p>
