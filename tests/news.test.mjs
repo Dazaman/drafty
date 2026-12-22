@@ -28,11 +28,13 @@ test("transfer awards include only moves effective in the scoring gameweek and p
   const move = {team:"A",waiverGw:2,scoredGw:2,playerInPts:10,playerOutPts:0,netPts:10};
   const news = weeklyNews([], [
     move, {...move,team:"B"}, {...move,scoredGw:3,netPts:50},
-    {...move,playerInPts:0,playerOutPts:8,netPts:-8},
+    {...move,team:"C",playerInPts:0,playerOutPts:8,netPts:-8},
+    {...move,team:"D",waiverOrFree:"f",playerInPts:1,playerOutPts:9,netPts:-8},
     {...move,playerInPts:NaN,netPts:-20}, {...move,netPts:0}
   ], 2);
   assert.deepEqual(news.best.map(row=>row.team), ["A","B"]);
-  assert.equal(news.worst[0].netPts, -8);
+  assert.deepEqual(news.worst.map(row=>row.team), ["C","D"]);
+  assert.ok(news.worst.every(row=>row.netPts === -8));
   assert.equal(weeklyNews([], [move], 3).best.length, 0);
 });
 
@@ -61,13 +63,15 @@ test("bracket table uses edition-week totals, weekly contributions and bracket m
   assert.equal(editionBracketStandings(week,rows.filter(row=>!(row.name==="Bea" && row.gw===2)),bracket,4),null);
 });
 
-test("GW16 transfer awards include Alysson for Enciso in the effective week", async () => {
+test("GW16 snapshot awards Alysson for Enciso and Elvedi for White", async () => {
   const fs = await import('node:fs');
   const {csvParse} = await import('d3');
   const {mapTransfer} = await import('../src/lib/transfers.ts');
-  const moves = csvParse(fs.readFileSync('public/data/blunders_16.csv','utf8'),mapTransfer);
+  const moves = csvParse(fs.readFileSync('tests/fixtures/gw16-transfers.csv','utf8'),mapTransfer);
   const news = weeklyNews([],moves,16);
   assert.equal(news.best.length,1);
   assert.deepEqual([news.best[0].team,news.best[0].playerIn,news.best[0].playerOut,news.best[0].playerInPts,news.best[0].playerOutPts,news.best[0].netPts],['dazzoomzzoom','Alysson','Enciso',15,2,13]);
-  assert.equal(news.worst[0].netPts,-3);
+  assert.equal(news.worst.length,1);
+  assert.deepEqual([news.worst[0].team,news.worst[0].playerIn,news.worst[0].playerOut,news.worst[0].playerInPts,news.worst[0].playerOutPts,news.worst[0].netPts],['Burp Cloth United','Elvedi','White',5,8,-3]);
+  assert.equal(moves.length,17);
 });

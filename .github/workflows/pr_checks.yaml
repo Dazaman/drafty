@@ -3,6 +3,18 @@ name: run-python-linting
 on: pull_request
 
 jobs:
+  test-transfer-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: python3 -m unittest discover -s tests -p 'test_transfer_integrity.py'
+
   lint-python:
     runs-on: ubuntu-latest
     steps:
