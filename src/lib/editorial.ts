@@ -1,4 +1,4 @@
-import type { WeeklyManager } from "./news";
+import type { GazetteBracketTable, WeeklyManager } from "./news";
 import type { Transfer } from "./types";
 
 type Article = { headline: string; description: string };
@@ -7,6 +7,8 @@ export type Editorial = {
   leagueCode: number;
   gw: number;
   sourceKey: string;
+  provisional?: boolean;
+  bracketEvidence?: GazetteBracketTable | null;
   lead: Article;
   verdict: string;
   reports: Record<string, Article>;
@@ -57,9 +59,9 @@ export function validEditorial(value: unknown, season: string, leagueCode: numbe
     Object.keys(editorial.reports).length === managers.length && managers.every(name => Object.hasOwn(editorial.reports,name) && isArticle(editorial.reports[name]));
 }
 
-export function selectEditorial(file: unknown, season: string, leagueCode: number, gw: number, sourceKey: string, managers: string[]) {
+export function selectEditorial(file: unknown, season: string, leagueCode: number, gw: number, sourceKey: string, managers: string[], bracketEvidence?: GazetteBracketTable | null) {
   if (!file || typeof file !== "object") return null;
   const archive = file as {version?: number; editions?: unknown[]};
   if (archive.version !== 1 || !Array.isArray(archive.editions)) return null;
-  return archive.editions.find((entry): entry is Editorial => validEditorial(entry,season,leagueCode,gw,sourceKey,managers)) ?? null;
+  return archive.editions.find((entry): entry is Editorial => validEditorial(entry,season,leagueCode,gw,sourceKey,managers) && (entry.bracketEvidence === undefined || JSON.stringify(entry.bracketEvidence) === JSON.stringify(bracketEvidence))) ?? null;
 }

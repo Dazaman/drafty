@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { completedEditions, editionManagers, weeklyNews } from "../src/lib/news.ts";
+import { completedEditions, editionBracketStandings, editionManagers, weeklyNews } from "../src/lib/news.ts";
 
 const standings = [
   {name:"Ali",gw:1,position:1}, {name:"Danial",gw:1,position:2},
@@ -34,4 +34,29 @@ test("transfer awards include only scored moves from the previous gameweek and p
   assert.deepEqual(news.best.map(row=>row.team), ["A","B"]);
   assert.equal(news.worst[0].netPts, -8);
   assert.equal(weeklyNews([], [move], 3).best.length, 0);
+});
+
+
+test("bracket table uses edition-week totals, weekly contributions and bracket movement", () => {
+  const rows = [
+    {name:"Ali",gw:2,points:100}, {name:"Danial",gw:2,points:90}, {name:"Bea",gw:2,points:90},
+    {name:"Ali",gw:3,points:130}, {name:"Danial",gw:3,points:140}, {name:"Bea",gw:3,points:130},
+    {name:"Ali",gw:4,points:180}, {name:"Danial",gw:4,points:170}, {name:"Bea",gw:4,points:180},
+    {name:"Ali",gw:5,points:999}, {name:"Danial",gw:5,points:999}, {name:"Bea",gw:5,points:999},
+  ];
+  const week = ["Ali", "Danial", "Bea"].flatMap(name=>[{name,gw:3,position:1},{name,gw:4,position:1}]);
+  const bracket = [{startGw:3,endGw:5,label:"GW 3–5"}];
+  const opening = editionBracketStandings(week,rows,bracket,3);
+  assert.deepEqual(opening.rows.map(({name,rank,total,weeklyPoints,movement})=>({name,rank,total,weeklyPoints,movement})), [
+    {name:"Danial",rank:1,total:50,weeklyPoints:50,movement:null},
+    {name:"Bea",rank:2,total:40,weeklyPoints:40,movement:null},
+    {name:"Ali",rank:3,total:30,weeklyPoints:30,movement:null},
+  ]);
+  const next = editionBracketStandings(week,rows,bracket,4);
+  assert.deepEqual(next.rows.map(({name,rank,total,weeklyPoints,movement})=>({name,rank,total,weeklyPoints,movement})), [
+    {name:"Bea",rank:1,total:90,weeklyPoints:50,movement:1},
+    {name:"Ali",rank:2,total:80,weeklyPoints:50,movement:1},
+    {name:"Danial",rank:2,total:80,weeklyPoints:30,movement:-1},
+  ]);
+  assert.equal(editionBracketStandings(week,rows.filter(row=>!(row.name==="Bea" && row.gw===2)),bracket,4),null);
 });

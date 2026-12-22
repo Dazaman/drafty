@@ -1,12 +1,13 @@
 # Funding Scheme Gazette runbook
 
-The Gazette turns published FPL Draft scores into an edition for each completed gameweek. Its website, downloadable image and PDF use the same editorial. The local Codex automation writes new articles and publishes them; no GitHub-hosted LLM or API key is required.
+The Gazette turns published FPL Draft scores into editions. When an unfinished current gameweek has published scores, it can also show a clearly marked provisional edition. Its website, downloadable image and PDF use the same editorial. The local Codex automation writes new articles and publishes them; no GitHub-hosted LLM or API key is required.
 
 ## Schedule and data flow
 
 - GitHub Actions runs `Weekly Data Refresh` on Tuesdays at 00:00 UTC. Scheduled starts can be delayed. A successful refresh commits score exports to `main`, triggering the Vercel deployment.
 - The local Codex automation checks on Wednesday and Thursday at 09:00 in the device's local timezone. It writes missing or stale completed editions, publishes them and saves the image and PDF. The Mac and Codex must be available for a local run.
 - `public/data/config.json` identifies the league, dataset season and last finished gameweek. `public/data/journey.json` contains reconciled scoring XIs. Weekly transfer comparisons come from `public/data/blunders_<previous GW>.csv`.
+- The Gazette reconstructs each edition’s bracket table from cumulative points, showing that gameweek’s contribution and change in bracket rank. Ties share the same rank; the first bracket week has no prior bracket rank.
 - `public/editorials.json` stores the articles and journey headlines. Each edition includes a fingerprint of its source data. If relevant scores change, the website falls back to its data-derived text until an updated editorial is published.
 
 ## Prepare
@@ -28,7 +29,7 @@ node scripts/gazette-editorial.mjs list
 node scripts/gazette-editorial.mjs context 15 > /tmp/gazette-gw15-context.json
 ```
 
-Replace `15` with the completed gameweek. The context includes the season, league ID, source key, standings, weekly points, reconciled player scores and goals/assists, transfers, bracket result and computed awards. Use these facts to write a newspaper lead, a group-chat verdict and one headline and report for each manager. Check every claim against the context. A transfer comparison uses the incoming and outgoing players' next-week scores, which may differ from points counted in a manager's scoring XI. Preserve ties and avoid invented events or quotes.
+Replace `15` with the desired gameweek. Check `provisional` in the context. For an unfinished week, include `"provisional": true` in the editorial and describe only the published snapshot; mark every export as provisional. When the API marks it finished, obtain new context and write a final edition without the flag. The context includes the season, league ID, source key, standings, weekly points, reconciled player scores and goals/assists, transfers, bracket result and computed awards. Use these facts to write a newspaper lead, a group-chat verdict and one headline and report for each manager. Check every claim against the context. A transfer comparison uses the incoming and outgoing players' next-week scores, which may differ from points counted in a manager's scoring XI. Preserve ties and avoid invented events or quotes.
 
 Create a temporary UTF-8 JSON file with this shape. Copy the exact `season`, `leagueCode`, `gw` and `sourceKey` from the context. Include every manager under their exact `name`.
 
@@ -38,6 +39,7 @@ Create a temporary UTF-8 JSON file with this shape. Copy the exact `season`, `le
   "leagueCode": 25129,
   "gw": 15,
   "sourceKey": "COPY_FROM_CONTEXT",
+  "provisional": false,
   "lead": {"headline": "Headline", "description": "Front-page story"},
   "verdict": "Group-chat verdict",
   "reports": {
@@ -49,7 +51,7 @@ Create a temporary UTF-8 JSON file with this shape. Copy the exact `season`, `le
 
 When `publish` saves an edition, it automatically creates `journeyLead` from the data-derived journey story if one was not supplied. You may supply a custom, fact-checked headline instead: it must name the featured manager chosen by the journey. The journey uses the report and its evidence fingerprint only while the published source data matches.
 
-Headlines must be 1–160 characters, descriptions 1–700 characters and the verdict 1–440 characters. The validator requires exactly the managers in the edition. It checks structure and fingerprint; it does **not** fact-check the prose.
+Headlines must be 1–160 characters, descriptions 1–700 characters and the verdict 1–440 characters. The validator requires exactly the managers in the edition. Publishing records the bracket snapshot; changes to its totals or ranks invalidate that editorial until it is reviewed. It checks structure and fingerprint; it does **not** fact-check the prose.
 
 ```sh
 node scripts/gazette-editorial.mjs publish 15 /tmp/gazette-gw15-editorial.json

@@ -1,5 +1,5 @@
 import type { Transfer } from "./types";
-import type { WeeklyManager } from "./news";
+import type { GazetteBracketTable, WeeklyManager } from "./news";
 import { BRAND } from "./brand";
 
 export type GazetteAward = { label: string; name: string; value: string; detail: string };
@@ -13,11 +13,14 @@ export type GazetteExport = {
   managers: WeeklyManager[];
   awards: GazetteAward[];
   bracket?: { label: string; headline: string; detail: string };
+  bracketTable: GazetteBracketTable | null;
   transfers: { title: string; rows: Transfer[]; empty: string }[];
   verdict: string;
   recaps: GazetteRecap[];
   url: string;
   aiEditorial?: boolean;
+  provisional?: boolean;
+  snapshotAt?: string;
 };
 
 const WIDTH = 1240;
@@ -89,11 +92,13 @@ function header(ctx: Context, data: GazetteExport, crest: HTMLImageElement, page
   text(ctx, "THE GAZETTE", MARGIN + 100, 88, 800, {size: 68, family: SERIF, color: INK, bold: true, line: 77});
   text(ctx, `GW ${data.gw} • ${data.season}`, WIDTH - MARGIN - 210, 74, 210, {size: 20, bold: true, color: INK});
   text(ctx, page, WIDTH - MARGIN - 210, 110, 210, {size: 15, color: GOLD, bold: true});
+  if (data.provisional) text(ctx, "PROVISIONAL", WIDTH - MARGIN - 210, 135, 210, {size: 15, color: "#9b4935", bold: true});
   line(ctx, MARGIN, 169, INNER, INK, 3);
-  text(ctx, BRAND.signature, MARGIN, 183, INNER - 300, {size: 17, family: SERIF, italic: true});
+  text(ctx, data.provisional ? "GW IN PROGRESS · SCORES AND STANDINGS MAY CHANGE" : BRAND.signature, MARGIN, 183, INNER - 300, {size: data.provisional ? 15 : 17, family: SERIF, italic: !data.provisional, bold: data.provisional});
   if (data.aiEditorial) text(ctx, "AI-WRITTEN EDITORIAL", WIDTH - MARGIN - 242, 184, 242, {size: 15, color: GOLD, bold: true});
-  line(ctx, MARGIN, 213, INNER);
-  return 239;
+  if (data.provisional && data.snapshotAt) text(ctx, `Snapshot: ${data.snapshotAt}`, MARGIN, 203, INNER - 300, {size: 12, color: GOLD});
+  line(ctx, MARGIN, 221, INNER);
+  return 247;
 }
 
 function section(ctx: Context, y: number, title: string) {
@@ -106,19 +111,26 @@ function front(ctx: Context, data: GazetteExport, crest: HTMLImageElement) {
   const sidebarWidth = 330;
   const leadWidth = INNER - sidebarWidth - 32;
   const sideX = MARGIN + leadWidth + 32;
-  const scoreRows = [...data.managers].sort((a, b) => (b.points ?? -Infinity) - (a.points ?? -Infinity));
-  rect(ctx, sideX, y, sidebarWidth, 80 + 43 * scoreRows.length, LIGHT);
+  const rows = data.bracketTable?.rows ?? [];
+  const sidebarHeight = rows.length ? 100 + 49 * rows.length : 145;
+  rect(ctx, sideX, y, sidebarWidth, sidebarHeight, LIGHT);
   line(ctx, sideX, y, sidebarWidth, GOLD, 4);
-  text(ctx, "The week in numbers", sideX + 18, y + 16, sidebarWidth - 36, {size: 24, family: SERIF, color: INK, bold: true});
-  text(ctx, "GW points · season position", sideX + 18, y + 50, sidebarWidth - 36, {size: 15, color: GOLD});
-  scoreRows.forEach((row, index) => {
-    const top = y + 80 + index * 43;
+  text(ctx, data.bracketTable ? `Bracket ${data.bracketTable.number} standings` : "Bracket standings", sideX + 18, y + 15, sidebarWidth - 36, {size: 23, family: SERIF, color: INK, bold: true});
+  text(ctx, data.bracketTable ? `${data.bracketTable.label} · ${data.provisional ? "during" : "after"} GW ${data.gw}` : "Standings unavailable", sideX + 18, y + 47, sidebarWidth - 36, {size: 14, color: GOLD});
+  if (rows.length) {
+    text(ctx, `GW ${data.gw}`, sideX + 195, y + 71, 58, {size: 12, color: GOLD, bold: true});
+    text(ctx, "TOTAL", sideX + 255, y + 71, 60, {size: 12, color: GOLD, bold: true});
+  }
+  rows.forEach((row, index) => {
+    const top = y + 99 + index * 49;
     line(ctx, sideX + 18, top, sidebarWidth - 36);
-    text(ctx, row.name, sideX + 18, top + 9, sidebarWidth - 112, {size: 19, bold: true, color: INK, line: 20});
-    text(ctx, `#${row.position}${row.movement ? ` · ${row.movement > 0 ? "↑" : "↓"}${Math.abs(row.movement)}` : ""}`, sideX + 18, top + 28, 170, {size: 12});
-    text(ctx, String(row.points ?? "—"), sideX + sidebarWidth - 63, top + 10, 54, {size: 23, family: SERIF, bold: true, color: INK});
+    text(ctx, `${row.rank}. ${row.name}`, sideX + 18, top + 6, 170, {size: 17, bold: true, color: INK, line: 19});
+    const movement = row.movement === null ? "Opening week" : row.movement === 0 ? "No change" : `${row.movement > 0 ? "↑" : "↓"}${Math.abs(row.movement)} ${Math.abs(row.movement) === 1 ? "place" : "places"}`;
+    text(ctx, movement, sideX + 18, top + 27, 150, {size: 12});
+    text(ctx, `${row.weeklyPoints > 0 ? "+" : ""}${row.weeklyPoints}`, sideX + 198, top + 12, 50, {size: 16, color: BODY, bold: true});
+    text(ctx, String(row.total), sideX + 255, top + 9, 58, {size: 21, family: SERIF, bold: true, color: INK});
   });
-  let bodyY = text(ctx, "THE TITLE RACE", MARGIN, y + 3, leadWidth, {size: 17, color: GOLD, bold: true}) + 12;
+  let bodyY = text(ctx, "THE LEAGUE STORY", MARGIN, y + 3, leadWidth, {size: 17, color: GOLD, bold: true}) + 12;
   bodyY = text(ctx, data.headline, MARGIN, bodyY, leadWidth, {size: 43, family: SERIF, bold: true, color: INK, line: 49}) + 17;
   bodyY = text(ctx, data.description, MARGIN, bodyY, leadWidth, {size: 24, family: SERIF, line: 32}) + 14;
   bodyY = text(ctx, data.race, MARGIN, bodyY, leadWidth, {size: 20, line: 27}) + 14;
@@ -128,8 +140,8 @@ function front(ctx: Context, data: GazetteExport, crest: HTMLImageElement) {
     bodyY = text(ctx, data.bracket.headline, MARGIN, bodyY, leadWidth, {size: 24, family: SERIF, bold: true, color: INK}) + 4;
     bodyY = text(ctx, data.bracket.detail, MARGIN, bodyY, leadWidth, {size: 18});
   }
-  y = Math.max(bodyY, y + 80 + 43 * scoreRows.length) + 28;
-  y = section(ctx, y, "The weekly honours");
+  y = Math.max(bodyY, y + sidebarHeight) + 28;
+  y = section(ctx, y, data.provisional ? "The weekly honours so far" : "The weekly honours");
   const gap = 15;
   if (!data.awards.length) y = text(ctx, "Weekly awards are unavailable.", MARGIN, y, INNER, {size: 20}) + 15;
   for (let index = 0; index < data.awards.length; index += 3) {
@@ -186,7 +198,7 @@ function reports(ctx: Context, data: GazetteExport, crest: HTMLImageElement, rec
     });
     y = Math.max(...ends) + 30;
   }
-  return text(ctx, `Reports ${start + 1}–${start + recaps.length} of ${data.recaps.length} · Published league points and reconciled scoring XIs.`, MARGIN, y, INNER, {size: 16}) + 10;
+  return text(ctx, `Reports ${start + 1}–${start + recaps.length} of ${data.recaps.length} · ${data.provisional ? "Provisional lineups and scores may change." : "Published league points and reconciled scoring XIs."}`, MARGIN, y, INNER, {size: 16}) + 10;
 }
 
 function makePage(draw: (ctx: Context) => number, footer: string, page: string) {
@@ -220,7 +232,7 @@ function saveBlob(blob: Blob, filename: string) {
 export async function downloadGazette(data: GazetteExport, format: "image" | "pdf") {
   await Promise.all([document.fonts.load('400 24px "Plus Jakarta Sans"'), document.fonts.load('700 24px "Plus Jakarta Sans"')]);
   const crest = await loadCrest();
-  const filename = `funding-scheme-gazette-${data.season.replace(/[^\d-]+/g, "-")}-gw-${String(data.gw).padStart(2, "0")}`;
+  const filename = `funding-scheme-gazette-${data.season.replace(/[^\d-]+/g, "-")}-gw-${String(data.gw).padStart(2, "0")}${data.provisional ? "-provisional" : ""}`;
   const frontPage = makePage(ctx => front(ctx, data, crest), data.url, format === "image" ? "FRONT PAGE" : "PAGE 1");
   if (format === "image") {
     const blob = await new Promise<Blob | null>(resolve => frontPage.toBlob(resolve, "image/jpeg", 0.94));

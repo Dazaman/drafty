@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { csvParse } from "d3";
-import { editionManagers, completedEditions, weeklyNews } from "../src/lib/news.ts";
+import { editionManagers, editionBracketStandings, completedEditions, weeklyNews } from "../src/lib/news.ts";
 import { mapTransfer } from "../src/lib/transfers.ts";
 import { mapPoints, mapStandings, buildBrackets } from "../src/lib/league.ts";
 import { prepareJourneyLead } from "../src/lib/journeyEditorial.ts";
@@ -18,11 +18,14 @@ const config = readJson("config.json");
 const standings = readCsv("standings_ts.csv",mapStandings);
 const points = readCsv("cumm_points.csv",mapPoints);
 const facts = readJson("journey.json");
-const editions = completedEditions(standings,config.datasetSeason?.lastFinishedGw ?? 0);
+const completed = completedEditions(standings,config.datasetSeason?.lastFinishedGw ?? 0);
+const liveGw = config.datasetSeason?.currentGameweek;
+const provisionalGw = liveGw > (config.datasetSeason?.lastFinishedGw ?? 0) && standings.some(row => row.gw === liveGw) ? liveGw : null;
+const editions = provisionalGw ? [provisionalGw, ...completed] : completed;
 const periods = buildBrackets(config,readJson("brackets.json"),Math.max(...standings.map(row=>row.gw)));
 const archive = fs.existsSync(archivePath) ? JSON.parse(fs.readFileSync(archivePath,"utf8")) : {version:1,editions:[]};
 function context(gw) {
-  if (!editions.includes(gw)) throw new Error(`GW ${gw} is not a completed published edition.`);
+  if (!editions.includes(gw)) throw new Error(`GW ${gw} has no published gameweek scores.`);
   const managers = editionManagers(standings,points,facts,gw);
   let transfers = [];
   if (gw > 1) {
@@ -36,20 +39,23 @@ function context(gw) {
     headline:`${teams[0].fullName || teams[0].name} takes the honours`,
     detail:`${teams[0].points} pts · Runner-up ${teams[1].fullName || teams[1].name}, ${teams[1].points} pts.`,
   } : undefined;
-  return {season:config.datasetSeason.label, leagueCode:config.leagueCode, gw, sourceKey:editorialSourceKey(managers,transfers,bracket), managers, transfers, bracket, awards:weeklyNews(managers,transfers,gw)};
+  return {season:config.datasetSeason.label, leagueCode:config.leagueCode, gw, provisional:gw === provisionalGw, sourceKey:editorialSourceKey(managers,transfers,bracket), managers, transfers, bracket, bracketTable:editionBracketStandings(standings,points,config.brackets,gw), awards:weeklyNews(managers,transfers,gw)};
 }
 const [command="context", week, input] = process.argv.slice(2);
 if (command==="list") {
   console.log(JSON.stringify(editions.map(gw=>{
     const c=context(gw);
-    return {gw,season:c.season,status:archive.editions.some(e=>validEditorial(e,c.season,c.leagueCode,gw,c.sourceKey,c.managers.map(m=>m.name)))?"published":"missing-or-stale"};
+    return {gw,season:c.season,status:archive.editions.some(e=>Boolean(e.provisional)===c.provisional && validEditorial(e,c.season,c.leagueCode,gw,c.sourceKey,c.managers.map(m=>m.name)) && (e.bracketEvidence === undefined || JSON.stringify(e.bracketEvidence) === JSON.stringify(c.bracketTable)))?"published":"missing-or-stale"};
   }),null,2));
 } else if (command==="context") {
   console.log(JSON.stringify(context(Number(week ?? editions[0])),null,2));
 } else if (command==="publish") {
   const c=context(Number(week));
   const editorial=JSON.parse(fs.readFileSync(input,"utf8"));
+  if (Boolean(editorial.provisional)!==c.provisional) throw new Error(c.provisional ? "This gameweek is unfinished: editorial must include provisional: true." : "Gameweek is complete: remove provisional flag and review the final scores.");
   if (!validEditorial(editorial,c.season,c.leagueCode,c.gw,c.sourceKey,c.managers.map(m=>m.name))) throw new Error("Editorial metadata, evidence fingerprint, article lengths or manager coverage do not match the published edition.");
+  if (editorial.bracketEvidence !== undefined && JSON.stringify(editorial.bracketEvidence)!==JSON.stringify(c.bracketTable)) throw new Error("Bracket standings have changed; refresh the context and review the article.");
+  editorial.bracketEvidence=c.bracketTable;
   editorial.journeyLead=prepareJourneyLead(standings,facts,c.gw,editorial.journeyLead);
   archive.editions=archive.editions.filter(e=>!(e.season===c.season&&e.leagueCode===c.leagueCode&&e.gw===c.gw));
   archive.editions.push(editorial);

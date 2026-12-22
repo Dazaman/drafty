@@ -1,6 +1,6 @@
 import { editorialSourceKey, selectEditorial, type Editorial } from "./editorial.ts";
 import { buildBrackets, type PointsEntry } from "./league.ts";
-import { editionManagers } from "./news.ts";
+import { editionBracketStandings, editionManagers } from "./news.ts";
 import { journeyFocus, performanceStory, type JourneyFacts } from "./journey.ts";
 import { splitJourneyHeadline } from "./identity.ts";
 import type { AppConfig, StandingsEntry, Transfer } from "./types";
@@ -42,8 +42,8 @@ export function journeyEditorialStory({data, points, facts, config, brackets, ar
     } : undefined;
     const scored = gw === 1 ? [] : (transfers ?? []).filter(row => row.nextGw === gw);
     const editorial = selectEditorial(archive, config.datasetSeason?.label ?? config.season.label, config.leagueCode, gw,
-      editorialSourceKey(managers, scored, bracket), managers.map(row => row.name)) as (Editorial & {journeyLead?: JourneyLead}) | null;
-    const report = editorial?.reports[manager];
+      editorialSourceKey(managers, scored, bracket), managers.map(row => row.name), editionBracketStandings(data, points, config.brackets, gw)) as (Editorial & {journeyLead?: JourneyLead}) | null;
+    const report = editorial?.provisional ? undefined : editorial?.reports[manager];
     if (report) {
       const lead = editorial?.journeyLead;
       const authored = lead?.manager === manager && typeof lead.headline === "string" && lead.headline.length <= 160 && lead.headline.includes(manager) ? lead.headline : report.headline;

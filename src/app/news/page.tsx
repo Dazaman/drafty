@@ -8,7 +8,7 @@ import { useCsvData, useJsonData } from "@/hooks/useData";
 import { useLeagueData } from "@/hooks/useLeagueData";
 import { useLocationHash } from "@/hooks/useLocationHash";
 import { performanceStory, type JourneyFacts } from "@/lib/journey";
-import { completedEditions, editionManagers, weeklyNews } from "@/lib/news";
+import { completedEditions, editionBracketStandings, editionManagers, weeklyNews } from "@/lib/news";
 import { editorialSourceKey, selectEditorial } from "@/lib/editorial";
 import { identifyTeams, teamLabel } from "@/lib/identity";
 import { mapTransfer } from "@/lib/transfers";
@@ -36,15 +36,23 @@ export default function NewsPage() {
   const facts = useJsonData<JourneyFacts>("/data/journey.json");
   const editorials = useJsonData<unknown>("/editorials.json");
   const hash = useLocationHash();
-  const editions = completedEditions(league.standings, league.config?.datasetSeason?.lastFinishedGw ?? 0);
+  const lastFinished = league.config?.datasetSeason?.lastFinishedGw ?? 0;
+  const completed = completedEditions(league.standings, lastFinished);
+  const current = league.config?.datasetSeason?.currentGameweek ?? 0;
+  const provisionalGw = current > lastFinished && league.standings.some(row => row.gw === current) ? current : null;
+  const editions = provisionalGw ? [provisionalGw, ...completed] : completed;
   const requested = Number(hash.match(/^#gw-(\d+)$/)?.[1]);
   const gw = editions.includes(requested) ? requested : editions[0] ?? 0;
+  const provisional = gw === provisionalGw;
+  const updatedAt = league.config?.updatedAt;
+  const snapshotAt = updatedAt && Number.isFinite(Date.parse(updatedAt)) ? `${new Intl.DateTimeFormat("en-GB", {timeZone: "UTC", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false}).format(new Date(updatedAt))} UTC` : null;
   const transfers = useCsvData(`/data/blunders_${Math.max(1, gw - 1)}.csv`, mapTransfer);
   const [exporting, setExporting] = useState<"image" | "pdf" | null>(null);
   const [copyState, setCopyState] = useState<{ gw: number; message: string } | null>(null);
   const ready = !league.loading && !league.error && gw > 0;
   const managers = editionManagers(league.standings, league.points, facts.data, gw);
   const news = weeklyNews(managers, gw > 1 ? transfers.data ?? [] : [], gw);
+  const bracketTable = editionBracketStandings(league.standings, league.points, league.config?.brackets ?? [], gw);
   const first = Math.min(...league.standings.map(row => row.gw));
   const defaultStory = performanceStory(league.standings, gw, first, facts.data);
   const leader = managers.filter(row => row.position === 1);
@@ -63,8 +71,8 @@ export default function NewsPage() {
       : "The next gameweek offers another chance to claim the bragging rights.";
 
   const race = [
-    leader.length ? `${names(leader)} ${leader.length > 1 ? "share the lead" : "leads the season"}${gap !== null ? ` by ${gap} points` : ""} after GW ${gw}.` : "Standings are unavailable.",
-    news.high.length ? `${names(news.high)} ${news.high.length > 1 ? "share" : "takes"} the weekly scoring honours with ${news.high[0].points} points.` : "",
+    leader.length ? `${names(leader)} ${leader.length > 1 ? "share the lead" : "leads the season"}${gap !== null ? ` by ${gap} points` : ""} ${provisional ? "during" : "after"} GW ${gw}.` : "Standings are unavailable.",
+    news.high.length ? `${names(news.high)} ${news.high.length > 1 ? "share" : provisional ? "has" : "takes"} ${provisional ? "the highest weekly score so far" : "the weekly scoring honours"} with ${news.high[0].points} points.` : "",
   ].filter(Boolean).join(" ");
   const awards: GazetteAward[] = [];
   if (news.high.length) awards.push({label: "MANAGER OF THE WEEK", name: names(news.high), value: `${news.high[0].points} pts`, detail: `Highest ${managers.every(row => row.points !== null) ? "weekly team score" : "available weekly team score"}.`});
@@ -82,8 +90,9 @@ export default function NewsPage() {
     detail: `${podium[0].points} pts · Runner-up ${podium[1].fullName || podium[1].name}, ${podium[1].points} pts.`,
   } : undefined;
   const scoredTransfers = gw > 1 ? (transfers.data ?? []).filter(row => row.nextGw === gw) : [];
-  const editorial = selectEditorial(editorials.data, season ?? "", league.config?.leagueCode ?? 0, gw,
-    editorialSourceKey(managers, scoredTransfers, bracket), managers.map(manager => manager.name));
+  const match = selectEditorial(editorials.data, season ?? "", league.config?.leagueCode ?? 0, gw,
+    editorialSourceKey(managers, scoredTransfers, bracket), managers.map(manager => manager.name), bracketTable);
+  const editorial = match && Boolean(match.provisional) === provisional ? match : null;
   const rawStory = editorial?.lead ?? defaultStory;
   const story = { ...rawStory, headline: identifyTeams(rawStory.headline, league.config?.managers), description: identifyTeams(rawStory.description, league.config?.managers) };
   const chatVerdict = identifyTeams(editorial?.verdict ?? defaultVerdict, league.config?.managers);
@@ -107,8 +116,8 @@ export default function NewsPage() {
       url.hash = `gw-${gw}`;
       const edition: GazetteExport = {
         gw, season: season ?? "", headline: story.headline, description: story.description,
-        race, managers, awards, bracket, transfers: transferReports.map(report => ({...report, rows: report.rows.map(row => ({...row, team: teamLabel(row.team, league.config?.managers)}))})), verdict: chatVerdict, recaps,
-        aiEditorial: Boolean(editorial),
+        race, managers, awards, bracket, bracketTable, transfers: transferReports.map(report => ({...report, rows: report.rows.map(row => ({...row, team: teamLabel(row.team, league.config?.managers)}))})), verdict: chatVerdict, recaps,
+        aiEditorial: Boolean(editorial), provisional, snapshotAt: snapshotAt ?? undefined,
         url: url.href,
       };
       const { downloadGazette } = await import("@/lib/gazetteExport");
@@ -124,9 +133,10 @@ export default function NewsPage() {
     const url = new URL("/news/", window.location.origin);
     url.hash = `gw-${gw}`;
     const copy = [
-      `📰 THE FUNDING SCHEME GAZETTE | GW ${gw} · ${season}`,
+      `📰 THE FUNDING SCHEME GAZETTE | GW ${gw} · ${season}${provisional ? " · PROVISIONAL: scores may change" : ""}`,
       story.headline, story.description,
       leader.length ? `Title race: ${names(leader)} ${leader.length > 1 ? "share the lead" : "leads"}${gap !== null ? ` by ${gap} points` : ""}.` : "",
+      bracketTable ? `Bracket ${bracketTable.number} standings (${provisional ? "during" : "after"} GW ${gw}):\n${bracketTable.rows.map(row => `${row.rank}. ${row.name} — ${row.total} pts (${row.weeklyPoints >= 0 ? "+" : ""}${row.weeklyPoints} this week${row.movement === null ? "; opening week" : row.movement === 0 ? "; no change" : `; ${row.movement > 0 ? "up" : "down"} ${Math.abs(row.movement)}`})`).join("\n")}` : "",
       news.high.length ? `Manager of the week: ${names(news.high)} (${news.high[0].points} pts).` : "",
       news.stars.length ? `Player of the week: ${news.stars.map(row => `${row.name} (${row.manager})`).join(", ")} · ${news.stars[0].points} pts.` : "",
       news.best.length ? `Transfer genius: ${moveLine(news.best)}.` : "",
@@ -148,7 +158,7 @@ export default function NewsPage() {
     {ready && <>
       <div className="gazette-toolbar">
         <label>Edition <select aria-label="Select Gazette edition" value={gw} disabled={exporting !== null} onChange={event => { window.location.hash = `gw-${event.target.value}`; setCopyState(null); }}>
-          {editions.map(week => <option key={week} value={week}>GW {week}{week === editions[0] ? " · Latest" : ""}</option>)}
+          {editions.map(week => <option key={week} value={week}>GW {week}{week === provisionalGw ? " · In progress" : week === editions[0] ? " · Latest" : ""}</option>)}
         </select></label>
         <div className="gazette-actions">
           <button className="gazette-export-button" onClick={() => exportEdition("image")} disabled={exportUnavailable || exporting !== null}>{exporting === "image" ? "Creating image…" : "↓ Front page image"}</button>
@@ -158,6 +168,7 @@ export default function NewsPage() {
         {copyState?.gw === gw && <p className="gazette-copy-status" role="status">{copyState.message}</p>}
       </div>
       <div className="gazette-paper">
+        {provisional && <div className="gazette-provisional" role="status"><strong>GW {gw} in progress · Provisional edition</strong><span>{snapshotAt ? `Snapshot: ${snapshotAt}. ` : "Latest published snapshot. "}Scores, standings and awards can change.</span></div>}
         <header className="gazette-masthead">
           <BrandMark size={42}/><div><span>THE FUNDING SCHEME</span><strong>THE GAZETTE</strong></div>
           <div className="gazette-issue"><b>GW {gw}</b><span>{season} season</span></div>
@@ -165,21 +176,21 @@ export default function NewsPage() {
         <div className="gazette-dateline"><span>Football. Friendship. Questionable decisions.</span><span>EDITION {String(gw).padStart(2, "0")}{editorial && " · AI-WRITTEN EDITORIAL"}</span></div>
         <div className="gazette-front">
           <article className="gazette-lead">
-            <span className="gazette-kicker">THE TITLE RACE</span>
+            <span className="gazette-kicker">THE LEAGUE STORY</span>
             <h2>{story.headline}</h2>
             <p className="gazette-lead-copy">{facts.loading ? "Checking the scoring lineups…" : story.description}</p>
             <p>{race}</p>
             {bracket && <aside className="gazette-bracket"><span className="gazette-kicker">{bracket.label}</span><h3>{bracket.headline}</h3><p>{bracket.detail}</p><Link href={`/competition/#bracket-${period!.number}`}>Full bracket results →</Link></aside>}
           </article>
           <aside className="gazette-scoreboard">
-            <h3>The week in numbers</h3><p>Gameweek points · season position</p>
-            <ol>{[...managers].sort((a, b) => (b.points ?? -Infinity) - (a.points ?? -Infinity)).map(row => <li key={row.name}>
-              <span>{row.name}<small>#{row.position}{row.movement ? ` · ${row.movement > 0 ? "↑" : "↓"}${Math.abs(row.movement)}` : ""}</small></span><b>{row.points ?? "—"}</b>
-            </li>)}</ol>
+            <h3>{bracketTable ? `Bracket ${bracketTable.number} standings` : "Bracket standings"}</h3><p>{bracketTable ? `${bracketTable.label} · ${provisional ? "during" : "after"} GW ${gw}` : "Bracket standings are unavailable for this edition."}</p>
+            {bracketTable && <><div className="gazette-bracket-columns"><span>Manager · change</span><span>GW {gw}</span><span>Total</span></div><ol>{bracketTable.rows.map(row => <li className="gazette-bracket-row" key={row.name}>
+              <span><strong>{row.rank}. {row.name}</strong><small>{row.movement === null ? "Opening week" : row.movement === 0 ? "No change" : `${row.movement > 0 ? "↑" : "↓"}${Math.abs(row.movement)} ${Math.abs(row.movement) === 1 ? "place" : "places"}`}</small></span><span className="gazette-bracket-week">{row.weeklyPoints > 0 ? "+" : ""}{row.weeklyPoints}</span><b>{row.total}</b>
+            </li>)}</ol><p className="gazette-bracket-note">GW points added · movement since the previous week.</p></>}
           </aside>
         </div>
         <section className="gazette-section">
-          <div className="gazette-section-title"><h2>The weekly honours</h2><span>All the glory. All the grief.</span></div>
+          <div className="gazette-section-title"><h2>The weekly honours{provisional && " so far"}</h2><span>All the glory. All the grief.</span></div>
           <div className="gazette-awards">
             {awards.map(award => <article key={award.label}><span className="gazette-kicker">{award.label}</span><strong>{award.name}</strong><b>{award.value.split(" ")[0]} <small>{award.value.split(" ").slice(1).join(" ")}</small></b><p>{award.detail}</p></article>)}
             {!news.high.length && <p>Weekly scoring data is unavailable.</p>}
@@ -200,11 +211,11 @@ export default function NewsPage() {
             return <article key={row.name}>
               <div className="gazette-recap-label"><span>{row.name}</span><span>{row.points === null ? "—" : `${row.points} pts`} · #{row.position}</span></div>
               <h3>{report.headline}</h3><p>{facts.loading ? "Checking the lineup…" : report.description}</p>
-              {row.performance && <details><summary>Scoring XI</summary><div>{row.performance.players.map(player => <span key={player.id}>{player.name} <b>{player.points}</b></span>)}</div></details>}
+              {row.performance && <details><summary>{provisional ? "Reported lineup · provisional" : "Scoring XI"}</summary><div>{row.performance.players.map(player => <span key={player.id}>{player.name} <b>{player.points}</b></span>)}</div></details>}
             </article>;
           })}</div>
         </section>
-        <footer className="gazette-end"><span>Compiled from published league points and reconciled scoring XIs. Tied awards are shared.{managers.some(row => !row.performance) && " Some scoring lineups are unavailable."}</span><Link href="/journey/">Replay the season ↗</Link></footer>
+        <footer className="gazette-end"><span>{provisional ? "Provisional snapshot; lineups, scores and awards may change. " : "Compiled from published league points and reconciled scoring XIs. "}Tied awards are shared.{managers.some(row => !row.performance) && " Some scoring lineups are unavailable."}</span><Link href="/journey/">Replay the season ↗</Link></footer>
       </div>
       <nav className="gazette-archive" aria-label="Edition archive"><h2>Previous editions</h2><div>{editions.map(week => <a key={week} href={`#gw-${week}`} onClick={() => window.scrollTo({top:0, behavior:"instant"})} aria-current={week === gw ? "page" : undefined}>GW {week}</a>)}</div></nav>
     </>}

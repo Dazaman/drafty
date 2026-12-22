@@ -66,3 +66,44 @@ export function weeklyNews(managers: WeeklyManager[], transfers: Transfer[], gw:
     worst: extreme(scoredTransfers.filter(row => row.netPts < 0), row => row.netPts, -1),
   };
 }
+
+export type GazetteBracketRow = {
+  name: string;
+  rank: number;
+  movement: number | null;
+  weeklyPoints: number;
+  total: number;
+};
+export type GazetteBracketTable = {
+  number: number;
+  label: string;
+  startGw: number;
+  endGw: number;
+  gw: number;
+  rows: GazetteBracketRow[];
+};
+
+/** Reconstruct the bracket as it stood in the edition week, not today's bracket export. */
+export function editionBracketStandings(
+  standings: StandingsEntry[], points: PointsEntry[], brackets: {startGw: number; endGw: number; label: string}[], gw: number,
+): GazetteBracketTable | null {
+  const index = brackets.findIndex(bracket => gw >= bracket.startGw && gw <= bracket.endGw);
+  if (index < 0) return null;
+  const bracket = brackets[index];
+  const names = [...new Set(standings.filter(row => row.gw === gw).map(row => row.name))];
+  if (!names.length) return null;
+  const score = (name: string, week: number) => week === 0 ? 0 : points.find(row => row.name === name && row.gw === week)?.points;
+  const entries = names.map(name => {
+    const total = score(name, gw), base = score(name, bracket.startGw - 1), before = score(name, gw - 1);
+    return {name, total, base, before};
+  });
+  if (entries.some(row => !Number.isFinite(row.total) || !Number.isFinite(row.base) || !Number.isFinite(row.before))) return null;
+  const all = entries.map(row => ({name: row.name, total: row.total! - row.base!, previous: row.before! - row.base!, weeklyPoints: row.total! - row.before!}));
+  const rank = (value: number, field: 'total' | 'previous') => 1 + all.filter(row => row[field] > value).length;
+  const rows = all.map(row => {
+    const currentRank = rank(row.total, 'total');
+    return {name: row.name, total: row.total, weeklyPoints: row.weeklyPoints, rank: currentRank,
+      movement: gw === bracket.startGw ? null : rank(row.previous, 'previous') - currentRank};
+  }).sort((a,b) => a.rank - b.rank || a.name.localeCompare(b.name));
+  return {number: index + 1, label: bracket.label, startGw: bracket.startGw, endGw: bracket.endGw, gw, rows};
+}

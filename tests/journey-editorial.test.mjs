@@ -48,3 +48,10 @@ test('publishing generates a featured headline, preserves a valid custom lead, a
   assert.equal(withoutLineup.manager, 'Kumail');
   assert.ok(withoutLineup.headline.includes('Kumail'));
 });
+
+test('an unfinished editorial is not reused as a finished journey story', () => {
+  const input = options(16);
+  const finishedConfig = {...input.config, datasetSeason:{...input.config.datasetSeason, lastFinishedGw:16}};
+  const result = journeyEditorialStory({...input, config:finishedConfig});
+  assert.equal(result.editorial, false);
+});

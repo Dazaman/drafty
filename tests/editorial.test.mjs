@@ -27,3 +27,12 @@ test("corrected scores invalidate old copy while row order does not",()=>{
   assert.notEqual(editorialSourceKey(corrected,[]),edition.sourceKey);
   assert.equal(selectEditorial({version:1,editions:[edition]},"2026/2027",25129,2,editorialSourceKey(corrected,[]),["Ali","Danial"]),null);
 });
+
+test("bracket-dependent editorials are invalidated when bracket evidence changes",()=>{
+  const table={number:1,label:"GW 1–10",startGw:1,endGw:10,gw:2,rows:[{name:"Ali",rank:1,movement:1,weeklyPoints:55,total:99}]};
+  const tagged={...edition,bracketEvidence:table};
+  const archive={version:1,editions:[tagged]};
+  assert.equal(selectEditorial(archive,"2026/2027",25129,2,edition.sourceKey,["Ali","Danial"],table),tagged);
+  const corrected={...table,rows:[{...table.rows[0],total:100}]};
+  assert.equal(selectEditorial(archive,"2026/2027",25129,2,edition.sourceKey,["Ali","Danial"],corrected),null);
+});

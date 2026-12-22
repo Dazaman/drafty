@@ -737,3 +737,15 @@ body { background-image: radial-gradient(ellipse at 95% 0%,#6852730a,transparent
   .spotlight-score { display: block; min-width: 80px; padding-left: 16px; }
   .spotlight-weeks strong { font-size: 16px; }
 }
+
+/* The Gazette scoreboard follows the bracket race, including this week's contribution. */
+.gazette-bracket-columns, .gazette-scoreboard .gazette-bracket-row { display: grid; grid-template-columns: minmax(0,1fr) 42px 48px; align-items: center; gap: 5px; }
+.gazette-bracket-columns { color: #725f52; font-size: 9px; text-transform: uppercase; letter-spacing: .02em; padding: 5px 0; }
+.gazette-bracket-columns span:not(:first-child), .gazette-bracket-row > :not(:first-child) { text-align: right; }
+.gazette-scoreboard .gazette-bracket-row { font-size: 12px; }
+.gazette-bracket-row strong { font-size: 12px; }
+.gazette-bracket-row .gazette-bracket-week { font-size: 11px; font-variant-numeric: tabular-nums; }
+.gazette-scoreboard .gazette-bracket-row b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.gazette-scoreboard .gazette-bracket-note { line-height: 1.45; margin: 9px 0 0; }
+.gazette-provisional { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; padding: 11px 13px; margin-bottom: 12px; background: #ead9c0; border-left: 3px solid #9b4935; font-size: 11px; line-height: 1.5; }
+.gazette-provisional strong { color: #8d382d; }
