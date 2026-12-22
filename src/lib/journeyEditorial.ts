@@ -1,4 +1,4 @@
-import { editorialSourceKey, selectEditorial, type Editorial } from "./editorial.ts";
+import { editorialBenchEvidence, editorialSourceKey, selectEditorial, type Editorial } from "./editorial.ts";
 import { buildBrackets, type PointsEntry } from "./league.ts";
 import { editionBracketStandings, editionManagers } from "./news.ts";
 import { journeyFocus, performanceStory, type JourneyFacts } from "./journey.ts";
@@ -54,7 +54,7 @@ export function journeyEditorialStory({data, points, facts, config, brackets, ar
     } : undefined;
     const scored = (transfers ?? []).filter(row => row.scoredGw === gw);
     const editorial = selectEditorial(archive, config.datasetSeason?.label ?? config.season.label, config.leagueCode, gw,
-      editorialSourceKey(managers, scored, bracket), managers.map(row => row.name), editionBracketStandings(data, points, config.brackets, gw)) as (Editorial & {journeyLead?: JourneyLead}) | null;
+      editorialSourceKey(managers, scored, bracket), managers.map(row => row.name), editionBracketStandings(data, points, config.brackets, gw), editorialBenchEvidence(managers)) as (Editorial & {journeyLead?: JourneyLead}) | null;
     const report = editorial?.provisional ? undefined : editorial?.reports[manager];
     if (report) {
       const lead = editorial?.journeyLead;

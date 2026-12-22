@@ -9,7 +9,7 @@ import { useLeagueData } from "@/hooks/useLeagueData";
 import { useLocationHash } from "@/hooks/useLocationHash";
 import { performanceStory, type JourneyFacts } from "@/lib/journey";
 import { completedEditions, editionBracketStandings, editionManagers, weeklyNews } from "@/lib/news";
-import { editorialSourceKey, selectEditorial } from "@/lib/editorial";
+import { editorialBenchEvidence, editorialSourceKey, selectEditorial } from "@/lib/editorial";
 import { identifyTeams, teamLabel } from "@/lib/identity";
 import { mapTransfer } from "@/lib/transfers";
 import type { ManagerIdentity, Transfer } from "@/lib/types";
@@ -92,7 +92,7 @@ export default function NewsPage() {
   } : undefined;
   const scoredTransfers = (transfers.data ?? []).filter(row => row.scoredGw === gw);
   const match = selectEditorial(editorials.data, season ?? "", league.config?.leagueCode ?? 0, gw,
-    editorialSourceKey(managers, scoredTransfers, bracket), managers.map(manager => manager.name), bracketTable);
+    editorialSourceKey(managers, scoredTransfers, bracket), managers.map(manager => manager.name), bracketTable, editorialBenchEvidence(managers));
   const editorial = match && Boolean(match.provisional) === provisional ? match : null;
   const rawStory = editorial?.lead ?? defaultStory;
   const story = { ...rawStory, headline: identifyTeams(rawStory.headline, league.config?.managers), description: identifyTeams(rawStory.description, league.config?.managers) };

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { editorialSourceKey, selectEditorial } from "../src/lib/editorial.ts";
+import { editorialBenchEvidence, editorialSourceKey, selectEditorial } from "../src/lib/editorial.ts";
 
 const rows = [
   {name:"Ali",position:1,movement:1,total:99,points:55,performance:null},
@@ -35,4 +35,14 @@ test("bracket-dependent editorials are invalidated when bracket evidence changes
   assert.equal(selectEditorial(archive,"2026/2027",25129,2,edition.sourceKey,["Ali","Danial"],table),tagged);
   const corrected={...table,rows:[{...table.rows[0],total:100}]};
   assert.equal(selectEditorial(archive,"2026/2027",25129,2,edition.sourceKey,["Ali","Danial"],corrected),null);
+});
+test("reviewed bench evidence detects corrected player scores and preserves legacy editions",()=>{
+  const evidenceRows=[{...rows[0],performance:{bench:[{id:7,name:"Fernandes",points:15}]}},rows[1]];
+  const evidence=editorialBenchEvidence(evidenceRows);
+  const tagged={...edition,benchEvidence:evidence};
+  const args=["2026/2027",25129,2,edition.sourceKey,["Ali","Danial"],undefined];
+  assert.equal(selectEditorial({version:1,editions:[tagged]},...args,evidence),tagged);
+  const corrected=[{...evidenceRows[0],performance:{bench:[{id:7,name:"Fernandes",points:16}]}},rows[1]];
+  assert.equal(selectEditorial({version:1,editions:[tagged]},...args,editorialBenchEvidence(corrected)),null);
+  assert.equal(selectEditorial({version:1,editions:[edition]},...args,editorialBenchEvidence(corrected)),edition);
 });

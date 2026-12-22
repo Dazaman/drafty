@@ -7,7 +7,7 @@ import { editionManagers, editionBracketStandings, completedEditions, weeklyNews
 import { mapTransfer } from "../src/lib/transfers.ts";
 import { mapPoints, mapStandings, buildBrackets } from "../src/lib/league.ts";
 import { prepareJourneyLead } from "../src/lib/journeyEditorial.ts";
-import { editorialSourceKey, validEditorial } from "../src/lib/editorial.ts";
+import { editorialBenchEvidence, editorialSourceKey, validEditorial } from "../src/lib/editorial.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = path.join(root,"public/data");
@@ -45,7 +45,7 @@ const [command="context", week, input] = process.argv.slice(2);
 if (command==="list") {
   console.log(JSON.stringify(editions.map(gw=>{
     const c=context(gw);
-    return {gw,season:c.season,status:archive.editions.some(e=>Boolean(e.provisional)===c.provisional && validEditorial(e,c.season,c.leagueCode,gw,c.sourceKey,c.managers.map(m=>m.name)) && (e.bracketEvidence === undefined || JSON.stringify(e.bracketEvidence) === JSON.stringify(c.bracketTable)))?"published":"missing-or-stale"};
+    return {gw,season:c.season,status:archive.editions.some(e=>Boolean(e.provisional)===c.provisional && validEditorial(e,c.season,c.leagueCode,gw,c.sourceKey,c.managers.map(m=>m.name)) && (e.bracketEvidence === undefined || JSON.stringify(e.bracketEvidence) === JSON.stringify(c.bracketTable)) && (e.benchEvidence === undefined || e.benchEvidence === editorialBenchEvidence(c.managers)))?"published":"missing-or-stale"};
   }),null,2));
 } else if (command==="context") {
   console.log(JSON.stringify(context(Number(week ?? editions[0])),null,2));
@@ -55,7 +55,9 @@ if (command==="list") {
   if (Boolean(editorial.provisional)!==c.provisional) throw new Error(c.provisional ? "This gameweek is unfinished: editorial must include provisional: true." : "Gameweek is complete: remove provisional flag and review the final scores.");
   if (!validEditorial(editorial,c.season,c.leagueCode,c.gw,c.sourceKey,c.managers.map(m=>m.name))) throw new Error("Editorial metadata, evidence fingerprint, article lengths or manager coverage do not match the published edition.");
   if (editorial.bracketEvidence !== undefined && JSON.stringify(editorial.bracketEvidence)!==JSON.stringify(c.bracketTable)) throw new Error("Bracket standings have changed; refresh the context and review the article.");
+  if (editorial.benchEvidence !== undefined && editorial.benchEvidence !== editorialBenchEvidence(c.managers)) throw new Error("Bench scores have changed; refresh the context and review the article.");
   editorial.bracketEvidence=c.bracketTable;
+  editorial.benchEvidence=editorialBenchEvidence(c.managers);
   editorial.journeyLead=prepareJourneyLead(standings,facts,c.gw,editorial.journeyLead);
   archive.editions=archive.editions.filter(e=>!(e.season===c.season&&e.leagueCode===c.leagueCode&&e.gw===c.gw));
   archive.editions.push(editorial);
