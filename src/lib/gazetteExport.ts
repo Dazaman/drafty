@@ -119,7 +119,7 @@ function front(ctx: Context, data: GazetteExport, crest: HTMLImageElement) {
   text(ctx, data.bracketTable ? `${data.bracketTable.label} · ${data.provisional ? "during" : "after"} GW ${data.gw}` : "Standings unavailable", sideX + 18, y + 47, sidebarWidth - 36, {size: 14, color: GOLD});
   if (rows.length) {
     text(ctx, `GW ${data.gw}`, sideX + 195, y + 71, 58, {size: 12, color: GOLD, bold: true});
-    text(ctx, "TOTAL", sideX + 255, y + 71, 60, {size: 12, color: GOLD, bold: true});
+    text(ctx, "BRACKET", sideX + 255, y + 71, 65, {size: 12, color: GOLD, bold: true});
   }
   rows.forEach((row, index) => {
     const top = y + 99 + index * 49;
@@ -183,7 +183,7 @@ function reports(ctx: Context, data: GazetteExport, crest: HTMLImageElement, rec
     const ends = recaps.slice(index, index + 2).map((report, col) => {
       const row = report.manager, x = MARGIN + col * (column + gap);
       line(ctx, x, y, column, RULE, 2);
-      let top = text(ctx, `${row.name.toUpperCase()} · ${row.points ?? "—"} pts · #${row.position}`, x, y + 12, column, {size: 17, color: GOLD, bold: true}) + 10;
+      let top = text(ctx, `${row.name.toUpperCase()} · ${row.points ?? "—"} GW pts · #${row.position} overall`, x, y + 12, column, {size: 17, color: GOLD, bold: true}) + 10;
       top = text(ctx, report.headline, x, top, column, {size: 32, family: SERIF, bold: true, color: INK, line: 37}) + 12;
       top = text(ctx, report.description, x, top, column, {size: 23, line: 30}) + 18;
       if (row.performance?.players.length) {

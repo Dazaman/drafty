@@ -71,7 +71,7 @@ export default function NewsPage() {
       : "The next gameweek offers another chance to claim the bragging rights.";
 
   const race = [
-    leader.length ? `${names(leader)} ${leader.length > 1 ? "share the lead" : "leads the season"}${gap !== null ? ` by ${gap} points` : ""} ${provisional ? "during" : "after"} GW ${gw}.` : "Standings are unavailable.",
+    leader.length ? `${names(leader)} ${leader.length > 1 ? "share the overall standings lead" : "leads the overall standings"}${gap !== null ? ` by ${gap} points` : ""} ${provisional ? "during" : "after"} GW ${gw}.` : "Overall standings are unavailable.",
     news.high.length ? `${names(news.high)} ${news.high.length > 1 ? "share" : provisional ? "has" : "takes"} ${provisional ? "the highest weekly score so far" : "the weekly scoring honours"} with ${news.high[0].points} points.` : "",
   ].filter(Boolean).join(" ");
   const awards: GazetteAward[] = [];
@@ -135,7 +135,7 @@ export default function NewsPage() {
     const copy = [
       `📰 THE FUNDING SCHEME GAZETTE | GW ${gw} · ${season}${provisional ? " · PROVISIONAL: scores may change" : ""}`,
       story.headline, story.description,
-      leader.length ? `Title race: ${names(leader)} ${leader.length > 1 ? "share the lead" : "leads"}${gap !== null ? ` by ${gap} points` : ""}.` : "",
+      leader.length ? `Overall standings: ${names(leader)} ${leader.length > 1 ? "share the lead" : "leads"}${gap !== null ? ` by ${gap} points` : ""}.` : "",
       bracketTable ? `Bracket ${bracketTable.number} standings (${provisional ? "during" : "after"} GW ${gw}):\n${bracketTable.rows.map(row => `${row.rank}. ${row.name} — ${row.total} pts (${row.weeklyPoints >= 0 ? "+" : ""}${row.weeklyPoints} this week${row.movement === null ? "; opening week" : row.movement === 0 ? "; no change" : `; ${row.movement > 0 ? "up" : "down"} ${Math.abs(row.movement)}`})`).join("\n")}` : "",
       news.high.length ? `Manager of the week: ${names(news.high)} (${news.high[0].points} pts).` : "",
       news.stars.length ? `Player of the week: ${news.stars.map(row => `${row.name} (${row.manager})`).join(", ")} · ${news.stars[0].points} pts.` : "",
@@ -184,7 +184,7 @@ export default function NewsPage() {
           </article>
           <aside className="gazette-scoreboard">
             <h3>{bracketTable ? `Bracket ${bracketTable.number} standings` : "Bracket standings"}</h3><p>{bracketTable ? `${bracketTable.label} · ${provisional ? "during" : "after"} GW ${gw}` : "Bracket standings are unavailable for this edition."}</p>
-            {bracketTable && <><div className="gazette-bracket-columns"><span>Manager · change</span><span>GW {gw}</span><span>Total</span></div><ol>{bracketTable.rows.map(row => <li className="gazette-bracket-row" key={row.name}>
+            {bracketTable && <><div className="gazette-bracket-columns"><span>Manager · change</span><span>GW {gw}</span><span>Bracket</span></div><ol>{bracketTable.rows.map(row => <li className="gazette-bracket-row" key={row.name}>
               <span><strong>{row.rank}. {row.name}</strong><small>{row.movement === null ? "Opening week" : row.movement === 0 ? "No change" : `${row.movement > 0 ? "↑" : "↓"}${Math.abs(row.movement)} ${Math.abs(row.movement) === 1 ? "place" : "places"}`}</small></span><span className="gazette-bracket-week">{row.weeklyPoints > 0 ? "+" : ""}{row.weeklyPoints}</span><b>{row.total}</b>
             </li>)}</ol><p className="gazette-bracket-note">GW points added · movement since the previous week.</p></>}
           </aside>
@@ -209,7 +209,7 @@ export default function NewsPage() {
           <div className="gazette-recaps">{recaps.map(report => {
             const row = report.manager;
             return <article key={row.name}>
-              <div className="gazette-recap-label"><span>{row.name}</span><span>{row.points === null ? "—" : `${row.points} pts`} · #{row.position}</span></div>
+              <div className="gazette-recap-label"><span>{row.name}</span><span>{row.points === null ? "—" : `${row.points} GW pts`} · #{row.position} overall</span></div>
               <h3>{report.headline}</h3><p>{facts.loading ? "Checking the lineup…" : report.description}</p>
               {row.performance && <details><summary>{provisional ? "Reported lineup · provisional" : "Scoring XI"}</summary><div>{row.performance.players.map(player => <span key={player.id}>{player.name} <b>{player.points}</b></span>)}</div></details>}
             </article>;
