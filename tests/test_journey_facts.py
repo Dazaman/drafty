@@ -90,6 +90,9 @@ class JourneyFactsTests(unittest.TestCase):
             self.assertEqual({p["id"] for p in result["players"]}, set(range(2, 13)))
             self.assertEqual(len(result["transfers"]), 1)
             self.assertEqual(result["transfers"][0]["netPts"], 10)
+            self.assertEqual(
+                result["bench"], [{"id": 13, "name": "Player 13", "points": 100}]
+            )
 
     def test_unreconciled_or_missing_lineups_are_not_used_as_evidence(self):
         with tempfile.TemporaryDirectory() as directory:

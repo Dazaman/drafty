@@ -59,6 +59,24 @@ def build_journey_facts(source):
             )
         if sum(p["points"] for p in contributors) != points:
             continue
+        benched = [
+            int(p["element"])
+            for p in lineup["picks"]
+            if int(p["position"]) > 11 and int(p["element"]) not in active
+        ]
+        bench = None
+        if all((gw, element) in live and element in players for element in benched):
+            bench = sorted(
+                [
+                    {
+                        "id": element,
+                        "name": players[element],
+                        "points": int(live[(gw, element)]["total_points"]),
+                    }
+                    for element in benched
+                ],
+                key=lambda p: (-p["points"], p["name"]),
+            )
         moves = []
         for move in transactions:
             if (
@@ -99,6 +117,7 @@ def build_journey_facts(source):
                     contributors, key=lambda p: (-p["points"], p["name"])
                 ),
                 "transfers": sorted(moves, key=lambda m: -m["netPts"]),
+                "bench": bench,
             }
         )
     return {

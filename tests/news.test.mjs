@@ -11,6 +11,20 @@ test("only completed, published weeks receive editions", () => {
   assert.deepEqual(completedEditions(standings, 2), [2, 1]);
   assert.deepEqual(completedEditions(standings, 0), []);
 });
+test("missed opportunity honours the highest benched player and preserves ties", () => {
+  const managers = [
+    {name:"A", performance:{players:[], bench:[{name:"First",points:15}]}},
+    {name:"B", performance:{players:[], bench:[{name:"Second",points:15},{name:"Third",points:9}]}},
+    {name:"C", performance:null},
+  ];
+  assert.deepEqual(weeklyNews(managers,[],16).missed.map(p=>[p.name,p.manager,p.points]), [["First","A",15],["Second","B",15]]);
+});
+test("GW16 identifies Feroze's benched Fernandes", async () => {
+  const fs = await import('node:fs');
+  const facts = JSON.parse(fs.readFileSync('public/data/journey.json','utf8'));
+  const managers = facts.performances.filter(p=>p.gw===16).map(performance=>({name:performance.name,performance}));
+  assert.deepEqual(weeklyNews(managers,[],16).missed.map(({name,manager,points})=>({name,manager,points})), [{name:'B.Fernandes',manager:'Feroze',points:15}]);
+});
 test("weekly scoring uses the difference in cumulative points, with ties preserved", () => {
   const points = [
     {name:"Ali",gw:1,points:40}, {name:"Danial",gw:1,points:30},

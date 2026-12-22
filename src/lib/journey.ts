@@ -26,6 +26,7 @@ export type JourneyPerformance = {
   managerId: number; name: string; teamName: string; gw: number; points: number;
   players: { id: number; name: string; points: number; goals: number; assists: number }[];
   transfers: { playerIn: string; playerOut: string; playerInPts: number; playerOutPts: number; netPts: number; transactionGw: number }[];
+  bench?: { id: number; name: string; points: number }[] | null;
 };
 export type JourneyFacts = { version: number; performances: JourneyPerformance[] };
 export function journeyFocus(data: StandingsEntry[], gw: number, firstGw: number, selected?: string | null) {

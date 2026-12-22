@@ -81,6 +81,7 @@ export default function NewsPage() {
     const stats = news.stars.length === 1 && (star.goals || star.assists) ? ` ${star.goals} ${star.goals === 1 ? "goal" : "goals"} · ${star.assists} ${star.assists === 1 ? "assist" : "assists"}.` : "";
     awards.push({label: "PLAYER OF THE WEEK", name: news.stars.map(row => row.name).join(" & "), value: `${star.points} pts`, detail: `For ${news.stars.map(row => row.manager).join(" & ")} in the scoring XI.${stats}`});
   }
+  if (news.missed.length) awards.push({label: "MISSED OPPORTUNITY", name: news.missed.map(row => `${row.name} (${row.manager})`).join(" & "), value: `${news.missed[0].points} pts`, detail: "Highest individual score left on the bench after substitutions among available lineups. Not necessarily points lost versus the starting XI."});
   if (news.risers.length) awards.push({label: "ON THE RISE", name: names(news.risers), value: `↑${news.risers[0].movement} ${news.risers[0].movement === 1 ? "place" : "places"}`, detail: "Biggest climb in the season table."});
   if (news.low.length && news.low[0].points !== news.high[0]?.points) awards.push({label: "A WEEK TO FORGET", name: names(news.low), value: `${news.low[0].points} pts`, detail: "The lowest weekly total. There’s always next week."});
   if (news.fallers.length) awards.push({label: "UNDER PRESSURE", name: names(news.fallers), value: `↓${Math.abs(news.fallers[0].movement!)} ${news.fallers[0].movement === -1 ? "place" : "places"}`, detail: "Biggest drop in the season table."});
@@ -139,6 +140,7 @@ export default function NewsPage() {
       bracketTable ? `Bracket ${bracketTable.number} standings (${provisional ? "during" : "after"} GW ${gw}):\n${bracketTable.rows.map(row => `${row.rank}. ${row.name} — ${row.total} pts (${row.weeklyPoints >= 0 ? "+" : ""}${row.weeklyPoints} this week${row.movement === null ? "; opening week" : row.movement === 0 ? "; no change" : `; ${row.movement > 0 ? "up" : "down"} ${Math.abs(row.movement)}`})`).join("\n")}` : "",
       news.high.length ? `Manager of the week: ${names(news.high)} (${news.high[0].points} pts).` : "",
       news.stars.length ? `Player of the week: ${news.stars.map(row => `${row.name} (${row.manager})`).join(", ")} · ${news.stars[0].points} pts.` : "",
+      news.missed.length ? `Missed opportunity: ${news.missed.map(row => `${row.name} (${row.manager})`).join(", ")} · ${news.missed[0].points} pts left on the bench after substitutions.` : "",
       news.best.length ? `Transfer genius: ${moveLine(news.best)}.` : "",
       news.worst.length ? `Transfer regret: ${moveLine(news.worst)}.` : "",
       chatVerdict,

@@ -56,12 +56,14 @@ export function weeklyNews(managers: WeeklyManager[], transfers: Transfer[], gw:
     ...player, manager: row.name,
   })));
   const stars = extreme(players, row => row.points, 1);
+  const benched = managers.flatMap(row => (row.performance?.bench ?? []).map(player => ({...player, manager: row.name})));
+  const missed = extreme(benched.filter(player => player.points > 0), player => player.points, 1);
   const scoredTransfers = transfers.filter(row =>
     row.waiverGw === gw && row.scoredGw === gw && Number.isFinite(row.netPts) &&
     Number.isFinite(row.playerInPts) && Number.isFinite(row.playerOutPts),
   );
   return {
-    high, low, risers, fallers, stars,
+    high, low, risers, fallers, stars, missed,
     best: extreme(scoredTransfers.filter(row => row.netPts > 0), row => row.netPts, 1),
     worst: extreme(scoredTransfers.filter(row => row.netPts < 0), row => row.netPts, -1),
   };
