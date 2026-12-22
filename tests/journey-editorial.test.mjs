@@ -15,10 +15,10 @@ const archive = json('editorials.json'), brackets = json('data/brackets.json');
 const data = csv('standings_ts.csv', mapStandings), points = csv('cumm_points.csv', mapPoints);
 const options = gw => ({data, points, facts, config, brackets, archive, transfers: csv(`blunders_${gw}.csv`, mapTransfer), gw, first: 1});
 
-test('legacy article copy falls back while verified journey headlines remain', () => {
+test('reviewed archive articles and journey headlines match the current evidence', () => {
   for (let gw = 1; gw <= 15; gw++) {
     const story = journeyEditorialStory(options(gw));
-    assert.equal(story.editorial, false, `GW ${gw}`);
+    assert.equal(story.editorial, true, `GW ${gw}`);
     assert.ok(story.performance && story.title.includes(story.performance.name), `GW ${gw}: ${story.title}`);
     assert.equal(story.title,archive.editions.find(item => item.gw === gw).journeyLead.headline);
   }
