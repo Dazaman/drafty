@@ -22,6 +22,18 @@ export function prepareJourneyLead(data: StandingsEntry[], facts: JourneyFacts |
   return {manager, headline: title.includes(manager) ? title : `${manager} — ${title}`};
 }
 
+/** Fingerprint only the positions and scoring lineups behind a journey headline. */
+export function journeyLeadEvidence(data: StandingsEntry[], facts: JourneyFacts, gw: number): string {
+  const positions = data.filter(row => row.gw === gw || row.gw === gw - 1)
+    .map(row => [row.gw, row.name, row.position]).sort((a,b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+  const performances = facts.performances.filter(row => row.gw === gw)
+    .map(row => ({name:row.name, teamName:row.teamName, points:row.points, players:[...row.players].sort((a,b)=>a.id-b.id)}))
+    .sort((a,b)=>a.name.localeCompare(b.name));
+  let hash = 2166136261;
+  for (const char of JSON.stringify({positions,performances})) hash = Math.imul(hash ^ char.codePointAt(0)!, 16777619);
+  return (hash >>> 0).toString(16).padStart(8,"0");
+}
+
 /** Use an archived article only while its original source fingerprint remains valid. */
 export function journeyEditorialStory({data, points, facts, config, brackets, archive, transfers, gw, first, selected}: {
   data: StandingsEntry[]; points: PointsEntry[]; facts?: JourneyFacts | null; config?: AppConfig | null;
@@ -30,7 +42,7 @@ export function journeyEditorialStory({data, points, facts, config, brackets, ar
 }) {
   const fallback = performanceStory(data, gw, first, facts, selected);
   const manager = journeyFocus(data, gw, first, selected);
-  if (manager && config && facts && points.length && brackets && (gw === 1 || transfers) && gw <= (config.datasetSeason?.lastFinishedGw ?? 0)) {
+  if (manager && config && facts && points.length && brackets && transfers !== null && gw <= (config.datasetSeason?.lastFinishedGw ?? 0)) {
     const managers = editionManagers(data, points, facts, gw);
     const periods = buildBrackets(config, brackets, Math.max(...data.map(row => row.gw)));
     const period = periods.find(item => item.endGw === gw && item.status === "completed" && item.available);
@@ -40,7 +52,7 @@ export function journeyEditorialStory({data, points, facts, config, brackets, ar
       headline: `${podium[0].fullName || podium[0].name} takes the honours`,
       detail: `${podium[0].points} pts · Runner-up ${podium[1].fullName || podium[1].name}, ${podium[1].points} pts.`,
     } : undefined;
-    const scored = gw === 1 ? [] : (transfers ?? []).filter(row => row.nextGw === gw);
+    const scored = (transfers ?? []).filter(row => row.scoredGw === gw);
     const editorial = selectEditorial(archive, config.datasetSeason?.label ?? config.season.label, config.leagueCode, gw,
       editorialSourceKey(managers, scored, bracket), managers.map(row => row.name), editionBracketStandings(data, points, config.brackets, gw)) as (Editorial & {journeyLead?: JourneyLead}) | null;
     const report = editorial?.provisional ? undefined : editorial?.reports[manager];
@@ -49,6 +61,17 @@ export function journeyEditorialStory({data, points, facts, config, brackets, ar
       const authored = lead?.manager === manager && typeof lead.headline === "string" && lead.headline.length <= 160 && lead.headline.includes(manager) ? lead.headline : report.headline;
       const title = authored.includes(manager) ? authored : `${manager} — ${authored}`;
       return {...fallback, title, deck: "", description: report.description, editorial: true};
+    }
+  }
+  // Hand-reviewed journey headlines can survive a transfer-only correction, but
+  // their old article copy cannot. Require an independent lineup/rank fingerprint.
+  if (manager && config && facts && archive && typeof archive === "object") {
+    const collection = archive as {version?: number; editions?: Array<{season?: string; leagueCode?: number; gw?: number; journeyLead?: JourneyLead; journeyLeadEvidence?: string}>};
+    const entry = collection.version === 1 && Array.isArray(collection.editions) ? collection.editions.find(item =>
+      item.season === (config.datasetSeason?.label ?? config.season.label) && item.leagueCode === config.leagueCode && item.gw === gw) : undefined;
+    const lead = entry?.journeyLead;
+    if (lead?.manager === manager && typeof lead.headline === "string" && lead.headline.includes(manager) && lead.headline.length <= 160 && entry?.journeyLeadEvidence === journeyLeadEvidence(data,facts,gw)) {
+      return {...fallback,title:lead.headline,deck:"",editorial:false};
     }
   }
   const split = splitJourneyHeadline(fallback.headline);

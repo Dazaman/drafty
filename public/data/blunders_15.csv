@@ -1,17 +1,17 @@
-team,waiver_or_free,waiver_gw,next_gw,player_in,player_in_pts,player_out,player_out_pts,net_pts
-Lulli XI,w,15,16,Anderson,5,Alysson,15,-10
-Lulli XI,w,15,16,Murillo,0,Elvedi,5,-5
-Tension nae leni FC,w,15,16,Gomes,-2,McGinn,2,-4
-Tension nae leni FC,w,15,16,Roefs,1,Rushworth,4,-3
-Burp Cloth United,w,15,16,Tzolakis,0,Henderson,2,-2
-Burp Cloth United,w,15,16,White,8,Boscagli,9,-1
-Business Class,w,15,16,Pedro Porro,1,O'Brien,1,0
-dazzoomzzoom,f,15,16,O'Reilly,1,Matheus N.,1,0
-Burp Cloth United,w,15,16,Solanke,2,Thomas-Asante,2,0
-Lulli XI,w,15,16,Brobbey,0,Strand Larsen,0,0
-Tension nae leni FC,w,15,16,Cunha,1,Eze,1,0
-dazzoomzzoom,f,15,16,Chavarria,1,Ouattara,0,1
-Business Class,f,15,16,Kudus,4,Madueke,2,2
-Lulli XI,w,15,16,Yeremy,5,Kluivert,2,3
-Lulli XI,w,15,16,Caicedo,4,Okafor,0,4
-Tension nae leni FC,w,15,16,Hume,8,Mykolenko,1,7
+team,waiver_or_free,waiver_gw,scored_gw,player_in,player_in_pts,player_out,player_out_pts,net_pts
+Lulli XI,w,15,15,Murillo,0,Elvedi,6,-6
+Lulli XI,w,15,15,Anderson,8,Alysson,13,-5
+Lulli XI,w,15,15,Yeremy,3,Kluivert,5,-2
+Tension nae leni FC,w,15,15,Cunha,0,Eze,1,-1
+Burp Cloth United,w,15,15,Solanke,2,Thomas-Asante,2,0
+Burp Cloth United,w,15,15,White,2,Boscagli,2,0
+Business Class,f,15,15,Kudus,2,Madueke,2,0
+Business Class,w,15,15,Pedro Porro,0,O'Brien,0,0
+Tension nae leni FC,w,15,15,Gomes,6,McGinn,6,0
+dazzoomzzoom,f,15,15,Chavarria,0,Ouattara,0,0
+dazzoomzzoom,f,15,15,O'Reilly,0,Matheus N.,0,0
+Lulli XI,w,15,15,Brobbey,1,Strand Larsen,0,1
+Lulli XI,w,15,15,Caicedo,1,Okafor,0,1
+Tension nae leni FC,w,15,15,Roefs,1,Rushworth,-1,2
+Tension nae leni FC,w,15,15,Hume,4,Mykolenko,1,3
+Burp Cloth United,w,15,15,Tzolakis,10,Henderson,4,6

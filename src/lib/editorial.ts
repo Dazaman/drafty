@@ -31,8 +31,8 @@ export function editorialSourceKey(
         transfers: [...row.performance.transfers].sort((a,b)=>compare(a.playerIn,b.playerIn)),
       } : null,
     })),
-    transfers: transfers.filter(row => Number.isFinite(row.netPts) && Number.isFinite(row.nextGw))
-      .map(row => [row.team,row.waiverGw,row.nextGw,row.playerIn,row.playerOut,row.playerInPts,row.playerOutPts,row.netPts])
+    transfers: transfers.filter(row => Number.isFinite(row.netPts) && Number.isFinite(row.scoredGw))
+      .map(row => [row.team,row.waiverGw,row.scoredGw,row.playerIn,row.playerOut,row.playerInPts,row.playerOutPts,row.netPts])
       .sort((a,b)=>compare(JSON.stringify(a),JSON.stringify(b))),
     bracket: bracket ?? null,
   };

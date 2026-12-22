@@ -28,9 +28,9 @@ function context(gw) {
   if (!editions.includes(gw)) throw new Error(`GW ${gw} has no published gameweek scores.`);
   const managers = editionManagers(standings,points,facts,gw);
   let transfers = [];
-  if (gw > 1) {
-    const name = `blunders_${gw-1}.csv`;
-    if (fs.existsSync(path.join(dataDir,name))) transfers = readCsv(name,mapTransfer).filter(row=>row.nextGw===gw);
+  {
+    const name = `blunders_${gw}.csv`;
+    if (fs.existsSync(path.join(dataDir,name))) transfers = readCsv(name,mapTransfer).filter(row=>row.scoredGw===gw);
   }
   const podium = periods.find(period=>period.endGw===gw && period.status==="completed" && period.available);
   const teams = podium?.teams.slice(0,2) ?? [];

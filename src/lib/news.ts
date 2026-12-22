@@ -57,7 +57,7 @@ export function weeklyNews(managers: WeeklyManager[], transfers: Transfer[], gw:
   })));
   const stars = extreme(players, row => row.points, 1);
   const scoredTransfers = transfers.filter(row =>
-    row.waiverGw === gw - 1 && row.nextGw === gw && Number.isFinite(row.netPts) &&
+    row.waiverGw === gw && row.scoredGw === gw && Number.isFinite(row.netPts) &&
     Number.isFinite(row.playerInPts) && Number.isFinite(row.playerOutPts),
   );
   return {

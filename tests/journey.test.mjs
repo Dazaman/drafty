@@ -39,12 +39,12 @@ test('distributed returns earn a team-effort story',()=>{
   const story=performanceStory(data,2,1,facts([player('A',8),player('B',7),player('C',6),player('D',5),player('E',5)]),'Danial');
   assert.equal(story.kind,'A team effort');assert.match(story.description,/5 players returned/);
 });
-test('a strong next-week transfer return names the incoming and outgoing players',()=>{
-  const story=performanceStory(data,2,1,facts([player('Schade',14),player('Rice',10)],[{playerIn:'Schade',playerOut:'Tel',playerInPts:14,playerOutPts:0,netPts:14,transactionGw:1}]),'Danial');
+test('a strong same-gameweek transfer return names the incoming and outgoing players',()=>{
+  const story=performanceStory(data,2,1,facts([player('Schade',14),player('Rice',10)],[{playerIn:'Schade',playerOut:'Tel',playerInPts:14,playerOutPts:0,netPts:14,transactionGw:2}]),'Danial');
   assert.equal(story.kind,'A transfer that paid off');assert.match(story.headline,/Danial’s Schade call pays off.*\+14 transfer swing.*summit/);assert.match(story.description,/14 more than Tel scored in GW 2/);
 });
 test('small transfers do not become magical and missing evidence falls back honestly',()=>{
-  const story=performanceStory(data,2,1,facts([player('Schade',4),player('Rice',3)],[{playerIn:'Schade',playerOut:'Tel',playerInPts:4,playerOutPts:2,netPts:2,transactionGw:1}]),'Danial');
+  const story=performanceStory(data,2,1,facts([player('Schade',4),player('Rice',3)],[{playerIn:'Schade',playerOut:'Tel',playerInPts:4,playerOutPts:2,netPts:2,transactionGw:2}]),'Danial');
   assert.equal(story.kind,'The weekly performance');
   const missing=performanceStory(data,2,1,null,'Ali');assert.match(missing.headline,/Ali slips/);assert.match(missing.description,/isn’t available/);assert.equal(missing.performance,null);
 });
@@ -64,7 +64,7 @@ test('a strong individual week does not turn a falling manager into a climber',(
   assert.doesNotMatch(story.headline,/summit|surge|takes top/);
 });
 test('a profitable transfer does not imply an improvement in league position',()=>{
-  const f=facts([player('Schade',14),player('Rice',10)],[{playerIn:'Schade',playerOut:'Tel',playerInPts:14,playerOutPts:0,netPts:14,transactionGw:1}]);
+  const f=facts([player('Schade',14),player('Rice',10)],[{playerIn:'Schade',playerOut:'Tel',playerInPts:14,playerOutPts:0,netPts:14,transactionGw:2}]);
   f.performances[0].name='Ali';
   const story=performanceStory(data,2,1,f,'Ali');
   assert.match(story.headline,/Schade delivers 14.*\+14 transfer swing.*Ali slipping to second/);

@@ -1,17 +1,17 @@
-team,waiver_or_free,waiver_gw,next_gw,player_in,player_in_pts,player_out,player_out_pts,net_pts
-Business Class,w,10,11,Mykolenko,1,Pedro Porro,11,-10
-dazzoomzzoom,w,10,11,Colwill,0,Guéhi,2,-2
-Tension nae leni FC,w,10,11,Penders,0,Leno,2,-2
-Lulli XI,w,10,11,Bogle,4,Ajer,6,-2
-Lulli XI,w,10,11,Szoboszlai,9,Eze,10,-1
-Mazak United,w,10,11,Smith,6,Ajayi,6,0
-Lulli XI,w,10,11,Palestra,0,Lindelöf,0,0
-Burp Cloth United,f,10,11,Wissa,1,Welbeck,1,0
-Tension nae leni FC,w,10,11,Acheampong,1,Egan,0,1
-Tension nae leni FC,w,10,11,Ayari,3,Tonali,0,3
-Lulli XI,w,10,11,Awoniyi,5,Fernandez-Pardo,0,5
-Business Class,w,10,11,Madueke,8,Foden,2,6
-Business Class,w,10,11,Kerkez,6,Matheus N.,0,6
-dazzoomzzoom,w,10,11,Solanke,7,Ekitiké,0,7
-dazzoomzzoom,w,10,11,Janelt,10,Doku,2,8
-Mazak United,f,10,11,Rudoni,10,Bruno G.,2,8
+team,waiver_or_free,waiver_gw,scored_gw,player_in,player_in_pts,player_out,player_out_pts,net_pts
+Mazak United,w,10,10,Smith,1,Ajayi,6,-5
+Tension nae leni FC,w,10,10,Acheampong,0,Egan,2,-2
+Mazak United,f,10,10,Rudoni,2,Bruno G.,3,-1
+Tension nae leni FC,w,10,10,Penders,2,Leno,3,-1
+Lulli XI,w,10,10,Palestra,2,Lindelöf,2,0
+dazzoomzzoom,w,10,10,Colwill,0,Guéhi,0,0
+dazzoomzzoom,w,10,10,Janelt,2,Doku,2,0
+Burp Cloth United,f,10,10,Wissa,2,Welbeck,1,1
+Business Class,w,10,10,Kerkez,2,Matheus N.,1,1
+Lulli XI,w,10,10,Awoniyi,2,Fernandez-Pardo,1,1
+dazzoomzzoom,w,10,10,Solanke,1,Ekitiké,0,1
+Tension nae leni FC,w,10,10,Ayari,3,Tonali,1,2
+Business Class,w,10,10,Mykolenko,8,Pedro Porro,5,3
+Lulli XI,w,10,10,Bogle,7,Ajer,2,5
+Lulli XI,w,10,10,Szoboszlai,7,Eze,1,6
+Business Class,w,10,10,Madueke,8,Foden,1,7

@@ -24,10 +24,10 @@ test("weekly scoring uses the difference in cumulative points, with ties preserv
   assert.equal(news.fallers[0].name, "Ali");
   assert.equal(editionManagers(standings, points.filter(row => row.gw === 2), null, 2)[0].points, null);
 });
-test("transfer awards include only scored moves from the previous gameweek and preserve ties", () => {
-  const move = {team:"A",waiverGw:1,nextGw:2,playerInPts:10,playerOutPts:0,netPts:10};
+test("transfer awards include only moves effective in the scoring gameweek and preserve ties", () => {
+  const move = {team:"A",waiverGw:2,scoredGw:2,playerInPts:10,playerOutPts:0,netPts:10};
   const news = weeklyNews([], [
-    move, {...move,team:"B"}, {...move,nextGw:3,netPts:50},
+    move, {...move,team:"B"}, {...move,scoredGw:3,netPts:50},
     {...move,playerInPts:0,playerOutPts:8,netPts:-8},
     {...move,playerInPts:NaN,netPts:-20}, {...move,netPts:0}
   ], 2);
@@ -59,4 +59,15 @@ test("bracket table uses edition-week totals, weekly contributions and bracket m
     {name:"Danial",rank:2,total:80,weeklyPoints:30,movement:-1},
   ]);
   assert.equal(editionBracketStandings(week,rows.filter(row=>!(row.name==="Bea" && row.gw===2)),bracket,4),null);
+});
+
+test("GW16 transfer awards include Alysson for Enciso in the effective week", async () => {
+  const fs = await import('node:fs');
+  const {csvParse} = await import('d3');
+  const {mapTransfer} = await import('../src/lib/transfers.ts');
+  const moves = csvParse(fs.readFileSync('public/data/blunders_16.csv','utf8'),mapTransfer);
+  const news = weeklyNews([],moves,16);
+  assert.equal(news.best.length,1);
+  assert.deepEqual([news.best[0].team,news.best[0].playerIn,news.best[0].playerOut,news.best[0].playerInPts,news.best[0].playerOutPts,news.best[0].netPts],['dazzoomzzoom','Alysson','Enciso',15,2,13]);
+  assert.equal(news.worst[0].netPts,-3);
 });

@@ -48,7 +48,8 @@
       "journeyLead": {
         "manager": "Kumail",
         "headline": "Kumail’s opening statement rings out through Hinshelwood"
-      }
+      },
+      "journeyLeadEvidence": "03c05538"
     },
     {
       "season": "2026/2027",
@@ -97,7 +98,8 @@
       "journeyLead": {
         "manager": "Feroze",
         "headline": "Feroze storms the summit on Fernandes’ 23-point thunderbolt"
-      }
+      },
+      "journeyLeadEvidence": "c59d128e"
     },
     {
       "season": "2026/2027",
@@ -146,7 +148,8 @@
       "journeyLead": {
         "manager": "Ammar",
         "headline": "Ammar takes the silver seat as Vuskovic delivers"
-      }
+      },
+      "journeyLeadEvidence": "650fc0fe"
     },
     {
       "season": "2026/2027",
@@ -195,7 +198,8 @@
       "journeyLead": {
         "manager": "Kumail",
         "headline": "Kumail’s seven-man effort wins second place back"
-      }
+      },
+      "journeyLeadEvidence": "b4308355"
     },
     {
       "season": "2026/2027",
@@ -244,7 +248,8 @@
       "journeyLead": {
         "manager": "Sheheryar",
         "headline": "Sheheryar jumps from fourth to first in a 60-point surge"
-      }
+      },
+      "journeyLeadEvidence": "3eebc6bf"
     },
     {
       "season": "2026/2027",
@@ -293,7 +298,8 @@
       "journeyLead": {
         "manager": "Noman",
         "headline": "Noman finds a way off the bottom with Botman and Palmer"
-      }
+      },
+      "journeyLeadEvidence": "cf72ebad"
     },
     {
       "season": "2026/2027",
@@ -342,7 +348,8 @@
       "journeyLead": {
         "manager": "Kumail",
         "headline": "Kumail snatches the lead by a single point"
-      }
+      },
+      "journeyLeadEvidence": "1710e2b6"
     },
     {
       "season": "2026/2027",
@@ -391,7 +398,8 @@
       "journeyLead": {
         "manager": "Feroze",
         "headline": "Feroze fights back as Jackson strikes twice"
-      }
+      },
+      "journeyLeadEvidence": "a3e8cc76"
     },
     {
       "season": "2026/2027",
@@ -440,7 +448,8 @@
       "journeyLead": {
         "manager": "Babar",
         "headline": "Babar crashes the podium with McBurnie’s help"
-      }
+      },
+      "journeyLeadEvidence": "88c11443"
     },
     {
       "season": "2026/2027",
@@ -489,7 +498,8 @@
       "journeyLead": {
         "manager": "Noman",
         "headline": "Noman’s late Barry-inspired raid seals bracket silver"
-      }
+      },
+      "journeyLeadEvidence": "6a61944b"
     },
     {
       "season": "2026/2027",
@@ -538,7 +548,8 @@
       "journeyLead": {
         "manager": "Babar",
         "headline": "Babar hits the ground running in the new bracket"
-      }
+      },
+      "journeyLeadEvidence": "c4854378"
     },
     {
       "season": "2026/2027",
@@ -587,7 +598,8 @@
       "journeyLead": {
         "manager": "Kumail",
         "headline": "Kumail stretches the lead with strength in numbers"
-      }
+      },
+      "journeyLeadEvidence": "3e2d7d97"
     },
     {
       "season": "2026/2027",
@@ -636,7 +648,8 @@
       "journeyLead": {
         "manager": "Kumail",
         "headline": "Kumail stays in front through a quiet week"
-      }
+      },
+      "journeyLeadEvidence": "59c7e38b"
     },
     {
       "season": "2026/2027",
@@ -685,7 +698,8 @@
       "journeyLead": {
         "manager": "Danial",
         "headline": "Danial climbs as Mateta’s brace sparks the week’s best score"
-      }
+      },
+      "journeyLeadEvidence": "7a63aa06"
     },
     {
       "season": "2026/2027",
@@ -734,19 +748,20 @@
       "journeyLead": {
         "manager": "Babar",
         "headline": "Babar overturns the race with a seven-man show"
-      }
+      },
+      "journeyLeadEvidence": "da12530a"
     },
     {
       "season": "2026/2027",
       "leagueCode": 25129,
       "gw": 16,
-      "sourceKey": "238d05f2",
+      "sourceKey": "88763994",
       "provisional": true,
       "lead": {
-        "headline": "Sheheryar reels in Babar as Bracket 2 reaches a dead heat",
-        "description": "The bracket has a new twist: Sheheryar’s 59-point snapshot has erased Babar’s 26-point cushion, leaving both on 295. Barnes leads the chase with 18, while Danial’s 69-point week has carried him from sixth to third on 269. These are provisional GW16 scores; the race can still change."
+        "headline": "Babar feels the squeeze in both races",
+        "description": "Babar still leads the season on 762, but Kumail’s 46-point week has cut the overall gap from 20 to seven. In Bracket 2, Sheheryar’s 59 has wiped out Babar’s 26-point cushion: both sit on 295. Danial’s 69 lifts him three bracket places to third on 269, with Alysson’s 15-point debut making the waiver committee look rather pleased with itself. GW16 is still provisional."
       },
-      "verdict": "Danial’s three big hitters currently total 46 points between them, while Faaiz’s Hume-for-Mykolenko move is seven points ahead in the player comparison. Kumail’s Anderson-for-Alysson swap sits ten behind. The group chat can open the inquiry, but the provisional stamp stays on the receipts.",
+      "verdict": "Danial’s Alysson-for-Enciso move currently leads the GW16 comparisons: 15 points in against two out, a +13 swing. At the other end, Feroze’s Elvedi-for-White swap is three points down. The receipts are provisional, but the recruitment committee has already started the victory lap.",
       "reports": {
         "Babar": {
           "headline": "Babar’s bracket cushion disappears",
@@ -769,8 +784,8 @@
           "description": "De Cuyper’s 14 leads the reported XI, with Maddison adding nine and Havertz eight. Feroze’s provisional 57 moves him up one bracket place to fourth on 261, eight behind Danial."
         },
         "Danial": {
-          "headline": "Danial’s attacking trio launches a bracket charge",
-          "description": "Gomez supplies 16, while Alysson and Gakpo contribute 15 each. Danial’s 69 is the highest reported GW16 total so far and moves him from sixth to third in Bracket 2 on 269."
+          "headline": "Danial’s Alysson call sparks a bracket charge",
+          "description": "Alysson’s 15 against Enciso’s two is the strongest GW16 transfer comparison so far. Gomez adds 16 and Gakpo 15 as Danial reaches 69 provisional points, climbing from sixth to third in Bracket 2 on 269; he remains sixth overall."
         },
         "Ammar": {
           "headline": "Ammar looks to the back line for resistance",
@@ -778,7 +793,7 @@
         },
         "Faaiz": {
           "headline": "Faaiz finds returns from Delap and Hume",
-          "description": "Delap leads the reported XI with nine and Hume adds eight. Faaiz sits seventh in Bracket 2 on 218 after 42 provisional points. Hume’s eight beats Mykolenko’s one in the next-week transfer comparison."
+          "description": "Delap leads the reported XI with nine and Hume adds eight. Faaiz sits seventh in Bracket 2 on 218 after 42 provisional points; his league total is 626."
         }
       },
       "bracketEvidence": {

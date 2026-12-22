@@ -1,18 +1,18 @@
-team,waiver_or_free,waiver_gw,next_gw,player_in,player_in_pts,player_out,player_out_pts,net_pts
-dazzoomzzoom,w,1,2,Enzo,0,Neto,7,-7
-Yurr,f,1,2,M.Sangaré,4,Ndoye,9,-5
-Mazak United,w,1,2,Keane,0,Hill,4,-4
-Yurr,w,1,2,Muharemović,4,Ballard,8,-4
-Lulli XI,w,1,2,Hinshelwood,0,E.Le Fée,3,-3
-Yurr,f,1,2,Moore,1,M.Sangaré,4,-3
-dazzoomzzoom,w,1,2,Dalot,2,Branthwaite,4,-2
-Lulli XI,w,1,2,David,1,Barry,2,-1
-Yurr,w,1,2,Trafford,3,Petrović,3,0
-Tension nae leni FC,w,1,2,Lewis-Skelly,3,Tonali,2,1
-Lulli XI,w,1,2,Konsa,1,Matheus N.,0,1
-Tension nae leni FC,w,1,2,Strand Larsen,2,Rodríguez,1,1
-Business Class,w,1,2,Tel,2,Manzambi,0,2
-Burp Cloth United,f,1,2,N.Jackson,2,Richarlison,0,2
-Yurr,w,1,2,Marmoush,2,Osula,0,2
-Lulli XI,w,1,2,Jacquet,3,De Cuyper,0,3
-Yurr,f,1,2,Ndoye,9,Doku,0,9
+team,waiver_or_free,waiver_gw,scored_gw,player_in,player_in_pts,player_out,player_out_pts,net_pts
+Lulli XI,w,1,1,Jacquet,1,De Cuyper,17,-16
+Yurr,f,1,1,Moore,2,M.Sangaré,14,-12
+Lulli XI,w,1,1,David,0,Barry,8,-8
+dazzoomzzoom,w,1,1,Dalot,1,Branthwaite,6,-5
+Yurr,w,1,1,Marmoush,0,Osula,4,-4
+Burp Cloth United,f,1,1,N.Jackson,0,Richarlison,2,-2
+Lulli XI,w,1,1,Konsa,0,Matheus N.,1,-1
+Mazak United,w,1,1,Keane,0,Hill,1,-1
+dazzoomzzoom,w,1,1,Enzo,1,Neto,1,0
+Tension nae leni FC,w,1,1,Lewis-Skelly,3,Tonali,2,1
+Tension nae leni FC,w,1,1,Strand Larsen,1,Rodríguez,0,1
+Business Class,w,1,1,Tel,2,Manzambi,0,2
+Yurr,f,1,1,Ndoye,3,Doku,0,3
+Yurr,w,1,1,Muharemović,6,Ballard,0,6
+Yurr,w,1,1,Trafford,9,Petrović,2,7
+Yurr,f,1,1,M.Sangaré,14,Ndoye,3,11
+Lulli XI,w,1,1,Hinshelwood,16,E.Le Fée,2,14

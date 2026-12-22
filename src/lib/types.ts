@@ -54,7 +54,7 @@ export interface Transfer {
   team: string;
   waiverOrFree: string;
   waiverGw: number;
-  nextGw: number;
+  scoredGw: number;
   playerIn: string;
   playerInPts: number;
   playerOut: string;

@@ -1,18 +1,18 @@
-team,waiver_or_free,waiver_gw,next_gw,player_in,player_in_pts,player_out,player_out_pts,net_pts
-Lulli XI,w,16,,Doku,,Yeremy,,
-Business Class,w,16,,Gudmundsson,,Pedro Porro,,
-Tension nae leni FC,w,16,,O'Nien,,Robertson,,
-dazzoomzzoom,w,16,,Colwill,,Chavarria,,
-Business Class,w,16,,Rúben,,Burn,,
-Burp Cloth United,w,16,,Anthony,,Ayari,,
-Business Class,w,16,,Fernandez-Pardo,,Emegha,,
-dazzoomzzoom,w,16,,Damsgaard,,Schade,,
-Business Class,f,16,,Boscagli,,Rúben,,
-dazzoomzzoom,w,16,,Alysson,,Enciso,,
-Tension nae leni FC,w,16,,Ampadu,,Schlager,,
-Business Class,w,16,,Madueke,,Kudus,,
-Burp Cloth United,w,16,,Elvedi,,White,,
-bend it like rice,w,16,,Thomas-Asante,,Osula,,
-Lulli XI,w,16,,Khusanov,,Murillo,,
-bend it like rice,w,16,,Kluivert,,Belloumi,,
-Lulli XI,w,16,,Bruno G.,,Caicedo,,
+team,waiver_or_free,waiver_gw,scored_gw,player_in,player_in_pts,player_out,player_out_pts,net_pts
+Burp Cloth United,w,16,16,Elvedi,5,White,8,-3
+Business Class,w,16,16,Madueke,2,Kudus,4,-2
+Lulli XI,w,16,16,Bruno G.,2,Caicedo,4,-2
+Lulli XI,w,16,16,Doku,3,Yeremy,5,-2
+Tension nae leni FC,w,16,16,Ampadu,2,Schlager,4,-2
+Tension nae leni FC,w,16,16,O'Nien,1,Robertson,2,-1
+dazzoomzzoom,w,16,16,Colwill,0,Chavarria,1,-1
+bend it like rice,w,16,16,Kluivert,2,Belloumi,2,0
+dazzoomzzoom,w,16,16,Damsgaard,1,Schade,1,0
+Burp Cloth United,w,16,16,Anthony,2,Ayari,1,1
+Business Class,w,16,16,Rúben,5,Burn,3,2
+Lulli XI,w,16,16,Khusanov,2,Murillo,0,2
+bend it like rice,w,16,16,Thomas-Asante,2,Osula,0,2
+Business Class,f,16,16,Boscagli,9,Rúben,5,4
+Business Class,w,16,16,Gudmundsson,6,Pedro Porro,1,5
+Business Class,w,16,16,Fernandez-Pardo,7,Emegha,0,7
+dazzoomzzoom,w,16,16,Alysson,15,Enciso,2,13

@@ -64,7 +64,7 @@ def build_journey_facts(source):
             if (
                 move.get("result") != "a"
                 or int(move["entry"]) != team
-                or int(move["event"]) != gw - 1
+                or int(move["event"]) != gw
             ):
                 continue
             incoming, outgoing = int(move["element_in"]), int(move["element_out"])
@@ -84,7 +84,7 @@ def build_journey_facts(source):
                     "playerInPts": in_pts,
                     "playerOutPts": out_pts,
                     "netPts": in_pts - out_pts,
-                    "transactionGw": gw - 1,
+                    "transactionGw": gw,
                 }
             )
         entry = entries[team]

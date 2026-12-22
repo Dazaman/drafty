@@ -11,10 +11,7 @@ WITH
     gwl
     as
     (
-        SELECT
-            *,
-            gw - 1 AS prev_week
-        FROM main.gw_live
+        SELECT * FROM main.gw_live
     ),
     players
     as
@@ -27,15 +24,14 @@ WITH
     (
         SELECT
             tr.*,
-            gwl_out.gw,
             gwl_out.total_points as out_pts,
             gwl_in.total_points as in_pts, 
         FROM transactions_c tr
             LEFT JOIN gwl gwl_out
-            ON tr.event = gwl_out.prev_week
+            ON tr.event = gwl_out.gw
                 AND tr.element_out = gwl_out.id
             LEFT JOIN gwl gwl_in
-            ON tr.event = gwl_in.prev_week
+            ON tr.event = gwl_in.gw
                 AND tr.element_in = gwl_in.id
     ),
     details
@@ -59,11 +55,11 @@ SELECT
     team_name as team,
     kind as waiver_or_free,
     event as waiver_gw,
-    gw as next_gw,
+    event as scored_gw,
     element_in_name as player_in,
     in_pts as player_in_pts,
     element_out_name as player_out,
     out_pts as player_out_pts,
     diff as net_pts, 
 FROM details
-ORDER BY diff asc
+ORDER BY diff ASC NULLS LAST, team_name ASC, element_in_name ASC, element_out_name ASC, id ASC

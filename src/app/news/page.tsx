@@ -46,12 +46,12 @@ export default function NewsPage() {
   const provisional = gw === provisionalGw;
   const updatedAt = league.config?.updatedAt;
   const snapshotAt = updatedAt && Number.isFinite(Date.parse(updatedAt)) ? `${new Intl.DateTimeFormat("en-GB", {timeZone: "UTC", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false}).format(new Date(updatedAt))} UTC` : null;
-  const transfers = useCsvData(`/data/blunders_${Math.max(1, gw - 1)}.csv`, mapTransfer);
+  const transfers = useCsvData(`/data/blunders_${Math.max(1, gw)}.csv`, mapTransfer);
   const [exporting, setExporting] = useState<"image" | "pdf" | null>(null);
   const [copyState, setCopyState] = useState<{ gw: number; message: string } | null>(null);
   const ready = !league.loading && !league.error && gw > 0;
   const managers = editionManagers(league.standings, league.points, facts.data, gw);
-  const news = weeklyNews(managers, gw > 1 ? transfers.data ?? [] : [], gw);
+  const news = weeklyNews(managers, transfers.data ?? [], gw);
   const bracketTable = editionBracketStandings(league.standings, league.points, league.config?.brackets ?? [], gw);
   const first = Math.min(...league.standings.map(row => row.gw));
   const defaultStory = performanceStory(league.standings, gw, first, facts.data);
@@ -61,7 +61,7 @@ export default function NewsPage() {
   const period = league.periods.find(period => period.endGw === gw && period.status === "completed");
   const podium = period?.available ? period.teams.slice(0, 2) : [];
   const season = league.config?.datasetSeason?.label ?? league.config?.season.label;
-  const transferLoading = gw > 1 && transfers.loading;
+  const transferLoading = transfers.loading;
   const bothExtremes = [...new Set(news.best.map(row => row.team))].filter(team => news.worst.some(row => row.team === team));
   const weeklySpread = news.high.length && news.low.length ? news.high[0].points! - news.low[0].points! : 0;
   const defaultVerdict = bothExtremes.length
@@ -89,7 +89,7 @@ export default function NewsPage() {
     headline: `${podium[0].fullName || podium[0].name} takes the honours`,
     detail: `${podium[0].points} pts · Runner-up ${podium[1].fullName || podium[1].name}, ${podium[1].points} pts.`,
   } : undefined;
-  const scoredTransfers = gw > 1 ? (transfers.data ?? []).filter(row => row.nextGw === gw) : [];
+  const scoredTransfers = (transfers.data ?? []).filter(row => row.scoredGw === gw);
   const match = selectEditorial(editorials.data, season ?? "", league.config?.leagueCode ?? 0, gw,
     editorialSourceKey(managers, scoredTransfers, bracket), managers.map(manager => manager.name), bracketTable);
   const editorial = match && Boolean(match.provisional) === provisional ? match : null;
@@ -101,11 +101,11 @@ export default function NewsPage() {
     return { manager, headline: identifyTeams(report.headline, league.config?.managers), description: identifyTeams(report.description, league.config?.managers) };
   });
 
-  const transferEmpty = gw <= 1 ? "The waiver wire had yet to be scored." : transfers.error ? "Transfer results are unavailable for this edition." : null;
+  const transferEmpty = transfers.error ? "Transfer results are unavailable for this edition." : null;
   const moveLine = (rows: Transfer[]) => rows.map(row => `${teamLabel(row.team, league.config?.managers)}: ${row.playerIn} for ${row.playerOut} (${signed(row.netPts)})`).join("; ");
   const transferReports = [
-    {title: "Transfer genius", rows: news.best, empty: transferEmpty ?? "No positive next-week transfer swings."},
-    {title: "One that got away", rows: news.worst, empty: transferEmpty ?? "No negative next-week transfer swings."},
+    {title: "Transfer genius", rows: news.best, empty: transferEmpty ?? "No positive gameweek transfer swings."},
+    {title: "One that got away", rows: news.worst, empty: transferEmpty ?? "No negative gameweek transfer swings."},
   ];
   const exportUnavailable = facts.loading || transferLoading || league.bracketsLoading || league.pointsLoading || editorials.loading;
   async function exportEdition(format: "image" | "pdf") {
@@ -202,7 +202,7 @@ export default function NewsPage() {
             {transferReports.map(report => <TransferReport key={report.title} {...report} loading={transferLoading} managers={league.config?.managers}/>)}
           </div>
           <aside className="gazette-verdict"><span className="gazette-kicker">THE GROUP CHAT VERDICT</span><p>{transferLoading ? "The waiver wire is still loading…" : chatVerdict}</p></aside>
-          <p className="gazette-footnote">GW {gw} player scores compared with players released the previous week. These are transfer comparisons, irrespective of starting XI selection.</p>
+          <p className="gazette-footnote">GW {gw} player scores compared with players released for that gameweek. These are transfer comparisons, irrespective of starting XI selection.</p>
         </section>
         <section className="gazette-section">
           <div className="gazette-section-title"><h2>From every dressing room</h2><span>{managers.length} managers, one table</span></div>

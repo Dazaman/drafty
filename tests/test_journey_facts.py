@@ -57,21 +57,21 @@ class JourneyFactsTests(unittest.TestCase):
                     "transactions": [
                         {
                             "entry": 1,
-                            "event": 1,
+                            "event": 2,
                             "result": "a",
                             "element_in": 12,
                             "element_out": 1,
                         },
                         {
                             "entry": 1,
-                            "event": 1,
+                            "event": 2,
                             "result": "a",
                             "element_in": 13,
                             "element_out": 2,
                         },
                         {
                             "entry": 1,
-                            "event": 1,
+                            "event": 2,
                             "result": "r",
                             "element_in": 3,
                             "element_out": 1,

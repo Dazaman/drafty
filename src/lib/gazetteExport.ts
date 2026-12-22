@@ -173,7 +173,7 @@ function front(ctx: Context, data: GazetteExport, crest: HTMLImageElement) {
   line(ctx, MARGIN, y, INNER, GOLD, 2);
   y = text(ctx, "THE GROUP CHAT VERDICT", MARGIN, y + 12, INNER, {size: 16, color: GOLD, bold: true}) + 8;
   y = text(ctx, data.verdict, MARGIN, y, INNER, {size: 23, family: SERIF, italic: true, line: 30}) + 12;
-  return text(ctx, "Transfer returns compare the incoming and outgoing player’s GW scores, irrespective of starting XI selection. Tied awards are shared.", MARGIN, y, INNER, {size: 15, line: 20}) + 14;
+  return text(ctx, "Transfer returns compare both players’ scores in the gameweek the move took effect, irrespective of starting XI selection. Tied awards are shared.", MARGIN, y, INNER, {size: 15, line: 20}) + 14;
 }
 
 function reports(ctx: Context, data: GazetteExport, crest: HTMLImageElement, recaps: GazetteRecap[], start: number) {
