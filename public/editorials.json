@@ -1730,46 +1730,49 @@
       "season": "2026/2027",
       "leagueCode": 25129,
       "gw": 16,
-      "sourceKey": "88763994",
-      "provisional": true,
+      "sourceKey": "b4475b4b",
       "lead": {
-        "headline": "Babar’s overall lead shrinks as the bracket lead vanishes",
-        "description": "Babar leads the overall standings on 762 points, but Kumail’s 46-point GW16 team score cuts his overall lead from 20 points to seven. In Bracket 2, Sheheryar’s 59-point GW16 team score erases Babar’s 26-point bracket lead: both have 295 bracket points. Danial’s 69 GW16 points lift him from sixth to third in the bracket on 269. His Alysson-for-Enciso transfer comparison is +13. GW16 remains provisional."
+        "headline": "Sheheryar steals the bracket lead as Kumail closes on Babar",
+        "description": "Barnes’s 18 points and Calvert-Lewin’s 11 helped Sheheryar to 61 in GW16 and the Bracket 2 lead on 297, two ahead of Babar. The overall race tightened too: Kumail’s 50 took him to 759, just three behind Babar’s 762. Danial’s league-best 69 propelled him from sixth to third in the bracket, while Feroze left Bruno Fernandes’s 15 points on the bench."
       },
-      "verdict": "Danial’s Alysson-for-Enciso move currently leads the GW16 comparisons: 15 points in against two out, a +13 swing. At the other end, Feroze’s Elvedi-for-White swap is three points down. The receipts are provisional, but the recruitment committee has already started the victory lap.",
+      "verdict": "Danial’s Alysson-for-Enciso move wins the GW16 transfer comparison, 15 points to two: a +13 swing. Feroze’s Elvedi-for-White swap returned five against eight, the lowest at −3. Feroze also had Bruno Fernandes’s 15 on the bench; that is an unused player score, not automatically 15 points lost.",
       "reports": {
         "Babar": {
-          "headline": "Babar’s bracket cushion disappears",
-          "description": "Groß leads the reported XI with eight and Hall adds seven. Babar’s provisional 33 takes him to 295 in Bracket 2, where Sheheryar has drawn level. He remains first overall on 762, seven ahead of Kumail."
+          "headline": "Babar keeps the overall lead but loses the bracket summit",
+          "description": "Groß scored eight and Hall seven in a 33-point team week. Babar remains first overall on 762, three ahead of Kumail, but Sheheryar overtakes him in Bracket 2: Babar’s 295 is two points short of first."
         },
         "Kumail": {
-          "headline": "Haaland helps Kumail close the title gap",
-          "description": "Haaland’s 13 and Silva’s ten underpin 46 provisional points. Kumail is seven points behind Babar overall, down from 20. In Bracket 2, he currently sits sixth on 255 after slipping two places."
+          "headline": "Kumail closes to within three in the overall race",
+          "description": "Haaland’s 13, Silva’s ten and Bogle’s seven helped Kumail to 50. Automatic substitutes Dewsbury-Hall and Muniz added two each. He is second overall on 759, three behind Babar, and fifth in Bracket 2 on 259."
         },
         "Sheheryar": {
-          "headline": "Barnes brings Sheheryar level at the top",
-          "description": "Barnes contributes 18, with Calvert-Lewin adding 11 and Verbruggen eight. Sheheryar’s provisional 59 points lift him into a tie with Babar on 295 in Bracket 2, up from second."
+          "headline": "Barnes powers Sheheryar to the Bracket 2 summit",
+          "description": "Barnes delivered 18, Calvert-Lewin 11 and Verbruggen eight. Kluivert’s two points came in through an automatic substitution, completing a 61-point week. Sheheryar leads Bracket 2 on 297, two ahead of Babar, and remains third overall on 745."
         },
         "Noman": {
-          "headline": "Manzambi supplies the spark for Noman",
-          "description": "Manzambi’s 11 leads a reported 47-point GW16 team score, supported by Fernandez-Pardo’s seven. Noman has 258 Bracket 2 points and sits fifth in the bracket, three behind Feroze and down two bracket places from GW15."
+          "headline": "Manzambi’s 11 cannot keep Noman in the bracket top five",
+          "description": "Manzambi led with 11 and Fernandez-Pardo added seven in a 47-point week. Noman is sixth in Bracket 2 on 258, one behind Kumail and three behind Feroze. He remains fourth overall on 728."
         },
         "Feroze": {
-          "headline": "Feroze climbs as De Cuyper delivers",
-          "description": "De Cuyper’s 14 leads the reported XI, with Maddison adding nine and Havertz eight. Feroze’s provisional 57-point GW16 team score moves him up one place in Bracket 2 to fourth on 261 bracket points, eight behind Danial."
+          "headline": "De Cuyper delivers as Fernandes watches from Feroze’s bench",
+          "description": "De Cuyper’s 14, Maddison’s nine and Havertz’s eight helped Feroze to 57 and fourth in Bracket 2 on 261. Bruno Fernandes scored 15 but remained on Feroze’s bench after substitutions: the highest unused player score in the league this week, not necessarily the points lost against a possible starter."
         },
         "Danial": {
           "headline": "Danial’s Alysson call sparks a bracket charge",
-          "description": "Alysson’s 15 against Enciso’s two is the strongest GW16 transfer comparison so far. Gomez adds 16 and Gakpo 15 as Danial reaches 69 provisional points, climbing from sixth to third in Bracket 2 on 269; he remains sixth overall."
+          "description": "Alysson’s 15 against Enciso’s two was the best GW16 transfer comparison. Gomez added 16 and Gakpo 15 as Danial scored a league-high 69, climbing from sixth to third in Bracket 2 on 269; he remains sixth overall on 697."
         },
         "Ammar": {
-          "headline": "Ammar looks to the back line for resistance",
-          "description": "Muharemović, Trafford and Vuskovic each contribute six in the reported XI. Ammar’s provisional week stands at 31 points, leaving him eighth in Bracket 2 on 172."
+          "headline": "Ammar finds resistance in the back line",
+          "description": "Muharemović, Trafford and Vuskovic each supplied six. Gonzalo’s automatic substitution added one point, taking Ammar to 32 for the week. He is eighth in Bracket 2 on 173 and seventh overall on 636."
         },
         "Faaiz": {
-          "headline": "Faaiz finds returns from Delap and Hume",
-          "description": "Delap leads the reported XI with nine and Hume adds eight. Faaiz’s provisional 42-point GW16 team score leaves him seventh in Bracket 2 on 218 bracket points; his overall season total is 626."
+          "headline": "Delap and Hume provide the bright spots for Faaiz",
+          "description": "Delap scored nine and Hume added eight in a 42-point week. Faaiz is seventh in Bracket 2 on 218; his overall total of 626 leaves him eighth, ten points behind Ammar."
         }
+      },
+      "journeyLead": {
+        "manager": "Babar",
+        "headline": "Babar — Groß leads with 8"
       },
       "bracketEvidence": {
         "number": 2,
@@ -1779,18 +1782,18 @@
         "gw": 16,
         "rows": [
           {
+            "name": "Sheheryar",
+            "total": 297,
+            "weeklyPoints": 61,
+            "rank": 1,
+            "movement": 1
+          },
+          {
             "name": "Babar",
             "total": 295,
             "weeklyPoints": 33,
-            "rank": 1,
-            "movement": 0
-          },
-          {
-            "name": "Sheheryar",
-            "total": 295,
-            "weeklyPoints": 59,
-            "rank": 1,
-            "movement": 1
+            "rank": 2,
+            "movement": -1
           },
           {
             "name": "Danial",
@@ -1807,18 +1810,18 @@
             "movement": 1
           },
           {
+            "name": "Kumail",
+            "total": 259,
+            "weeklyPoints": 50,
+            "rank": 5,
+            "movement": -1
+          },
+          {
             "name": "Noman",
             "total": 258,
             "weeklyPoints": 47,
-            "rank": 5,
-            "movement": -2
-          },
-          {
-            "name": "Kumail",
-            "total": 255,
-            "weeklyPoints": 46,
             "rank": 6,
-            "movement": -2
+            "movement": -3
           },
           {
             "name": "Faaiz",
@@ -1829,17 +1832,14 @@
           },
           {
             "name": "Ammar",
-            "total": 172,
-            "weeklyPoints": 31,
+            "total": 173,
+            "weeklyPoints": 32,
             "rank": 8,
             "movement": 0
           }
         ]
       },
-      "journeyLead": {
-        "manager": "Babar",
-        "headline": "Babar — Groß leads with 8"
-      }
+      "benchEvidence": "[[\"Ammar\",[[12,\"Saka\",0],[13,\"Rice\",4],[412,\"Lammens\",2],[595,\"Dedić\",0]]],[\"Babar\",[[28,\"Martinez\",1],[87,\"Ajer\",2],[295,\"McBurnie\",0],[316,\"Emersonn\",0]]],[\"Danial\",[[149,\"Colwill\",0],[279,\"Ajayi\",1],[350,\"A.Becker\",3],[553,\"Isidor\",0]]],[\"Faaiz\",[[25,\"Gyökeres\",0],[54,\"Gomes\",-2],[356,\"Virgil\",0],[384,\"Donnarumma\",3]]],[\"Feroze\",[[112,\"Van Hecke\",3],[426,\"B.Fernandes\",15],[526,\"Solanke\",2],[571,\"Tzolakis\",0]]],[\"Kumail\",[[8,\"Calafiori\",0],[31,\"Konsa\",1],[496,\"Kinsky\",2],[552,\"Brobbey\",0]]],[\"Noman\",[[85,\"Van den Berg\",0],[114,\"Boscagli\",9],[397,\"Semenyo\",1],[597,\"Suzuki\",7]]],[\"Sheheryar\",[[6,\"Saliba\",0],[165,\"João Pedro\",1],[194,\"Thomas-Asante\",2],[226,\"Pickford\",1]]]]"
     }
   ]
 }
