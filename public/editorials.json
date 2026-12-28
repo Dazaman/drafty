@@ -1840,6 +1840,121 @@
         ]
       },
       "benchEvidence": "[[\"Ammar\",[[12,\"Saka\",0],[13,\"Rice\",4],[412,\"Lammens\",2],[595,\"Dedić\",0]]],[\"Babar\",[[28,\"Martinez\",1],[87,\"Ajer\",2],[295,\"McBurnie\",0],[316,\"Emersonn\",0]]],[\"Danial\",[[149,\"Colwill\",0],[279,\"Ajayi\",1],[350,\"A.Becker\",3],[553,\"Isidor\",0]]],[\"Faaiz\",[[25,\"Gyökeres\",0],[54,\"Gomes\",-2],[356,\"Virgil\",0],[384,\"Donnarumma\",3]]],[\"Feroze\",[[112,\"Van Hecke\",3],[426,\"B.Fernandes\",15],[526,\"Solanke\",2],[571,\"Tzolakis\",0]]],[\"Kumail\",[[8,\"Calafiori\",0],[31,\"Konsa\",1],[496,\"Kinsky\",2],[552,\"Brobbey\",0]]],[\"Noman\",[[85,\"Van den Berg\",0],[114,\"Boscagli\",9],[397,\"Semenyo\",1],[597,\"Suzuki\",7]]],[\"Sheheryar\",[[6,\"Saliba\",0],[165,\"João Pedro\",1],[194,\"Thomas-Asante\",2],[226,\"Pickford\",1]]]]"
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 17,
+      "sourceKey": "333d9773",
+      "journeyLead": {
+        "manager": "Kumail",
+        "headline": "Kumail takes first overall with a Hinshelwood double and an 11-point Rashford gamble"
+      },
+      "lead": {
+        "headline": "Kumail takes the overall lead and Babar tumbles to third",
+        "description": "Babar began GW17 three points clear of Kumail and ended it looking up at two managers. Hinshelwood scored twice and new arrival Rashford chipped in 11 as Kumail posted 63 to go top overall on 822. João Pedro’s hat-trick took Sheheryar past Babar by two points into second overall. In Bracket 2, Sheheryar still leads on 346, but there’s a new challenger. Feroze’s league-best 69 put him second, 16 points back."
+      },
+      "verdict": "Kumail found 11 points on the waiver wire and left ten on the bench. Rashford beat Bruno G. 11–0 in the transfer comparison. Kinsky can at least take comfort in being the most productive spectator in The Funding Scheme.",
+      "reports": {
+        "Kumail": {
+          "headline": "Kumail gets the Rashford call right while Kinsky waits",
+          "description": "Hinshelwood’s 16 and Haaland’s 12 helped Kumail open a 28-point overall lead. Rashford’s 11 counted towards his 63 for GW17. Kinsky’s ten stayed on Kumail’s bench after substitutions, the highest unused individual score this week."
+        },
+        "Sheheryar": {
+          "headline": "Three for João Pedro, two points to spare for Sheheryar",
+          "description": "João Pedro turned a hat-trick into 17 points, more than a third of Sheheryar’s 49. That was enough to take second overall on 794, two ahead of Babar. Sheheryar also kept the Bracket 2 lead."
+        },
+        "Babar": {
+          "headline": "Babar loses two places overall in a single week",
+          "description": "Ajer scored seven and Ødegaard added six, but Babar managed only 30 in GW17. Third overall on 792, he’s also third in Bracket 2 on 325. Kumail is just three points behind him in that table."
+        },
+        "Feroze": {
+          "headline": "Feroze catches Noman exactly on the line",
+          "description": "Feroze needed 21 points more than Noman to draw level overall. He got precisely that, 69 to 48. De Cuyper and Maddison delivered ten apiece as Feroze climbed two places to second in Bracket 2."
+        },
+        "Noman": {
+          "headline": "Noman gains a bracket place and a neighbour overall",
+          "description": "Van den Berg and Boscagli supplied 19 of Noman’s 48 points in GW17. He moved up to fifth in Bracket 2 on 306, while fourth overall is now a shared address with Feroze on 776."
+        },
+        "Danial": {
+          "headline": "From 69 to 22 in a week for Danial",
+          "description": "Last week’s top scorer finished bottom of the GW17 scoring chart. Kadıoğlu led the way with six as Danial slipped from third to sixth in Bracket 2 on 291. He remains sixth overall on 719."
+        },
+        "Faaiz": {
+          "headline": "Kostoulas helps Faaiz escape eighth overall",
+          "description": "A goal and an assist earned Kostoulas 11 as Faaiz scored 39 to edge past Ammar by two points overall. The waiver review makes tougher reading. Hincapie scored one against O’Nien’s ten, the week’s lowest transfer comparison at −9."
+        },
+        "Ammar": {
+          "headline": "Ammar’s ten-point overall cushion disappears",
+          "description": "Vuskovic and Mukiele accounted for 14 of Ammar’s 27 points. Faaiz outscored him by 12 this week, enough to send Ammar eighth overall on 663. He’s also eighth in Bracket 2 on 200."
+        }
+      },
+      "bracketEvidence": {
+        "number": 2,
+        "label": "GW 11–20",
+        "startGw": 11,
+        "endGw": 20,
+        "gw": 17,
+        "rows": [
+          {
+            "name": "Sheheryar",
+            "total": 346,
+            "weeklyPoints": 49,
+            "rank": 1,
+            "movement": 0
+          },
+          {
+            "name": "Feroze",
+            "total": 330,
+            "weeklyPoints": 69,
+            "rank": 2,
+            "movement": 2
+          },
+          {
+            "name": "Babar",
+            "total": 325,
+            "weeklyPoints": 30,
+            "rank": 3,
+            "movement": -1
+          },
+          {
+            "name": "Kumail",
+            "total": 322,
+            "weeklyPoints": 63,
+            "rank": 4,
+            "movement": 1
+          },
+          {
+            "name": "Noman",
+            "total": 306,
+            "weeklyPoints": 48,
+            "rank": 5,
+            "movement": 1
+          },
+          {
+            "name": "Danial",
+            "total": 291,
+            "weeklyPoints": 22,
+            "rank": 6,
+            "movement": -3
+          },
+          {
+            "name": "Faaiz",
+            "total": 257,
+            "weeklyPoints": 39,
+            "rank": 7,
+            "movement": 0
+          },
+          {
+            "name": "Ammar",
+            "total": 200,
+            "weeklyPoints": 27,
+            "rank": 8,
+            "movement": 0
+          }
+        ]
+      },
+      "benchEvidence": "[[\"Ammar\",[[12,\"Saka\",0],[401,\"Marmoush\",0],[412,\"Lammens\",7],[439,\"Šeško\",0]]],[\"Babar\",[[250,\"Leno\",1],[295,\"McBurnie\",0],[316,\"Emersonn\",0],[502,\"Robertson\",0]]],[\"Danial\",[[52,\"Alysson\",0],[125,\"Georginio\",0],[223,\"Mateta\",0],[566,\"Horníček\",2]]],[\"Faaiz\",[[338,\"Ampadu\",0],[356,\"Virgil\",0],[384,\"Donnarumma\",3],[428,\"Cunha\",0]]],[\"Feroze\",[[64,\"Smith\",2],[526,\"Solanke\",2],[571,\"Tzolakis\",4],[599,\"Elvedi\",3]]],[\"Kumail\",[[31,\"Konsa\",0],[496,\"Kinsky\",10],[555,\"Silva\",2],[641,\"Ansah\",2]]],[\"Noman\",[[61,\"Truffert\",1],[152,\"Palestra\",0],[597,\"Suzuki\",8],[649,\"Fernandez-Pardo\",2]]],[\"Sheheryar\",[[194,\"Thomas-Asante\",4],[226,\"Pickford\",2],[445,\"Thiaw\",1],[580,\"Araujo\",0]]]]"
     }
   ]
 }
