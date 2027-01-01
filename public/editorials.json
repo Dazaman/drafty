@@ -1955,6 +1955,121 @@
         ]
       },
       "benchEvidence": "[[\"Ammar\",[[12,\"Saka\",0],[401,\"Marmoush\",0],[412,\"Lammens\",7],[439,\"Šeško\",0]]],[\"Babar\",[[250,\"Leno\",1],[295,\"McBurnie\",0],[316,\"Emersonn\",0],[502,\"Robertson\",0]]],[\"Danial\",[[52,\"Alysson\",0],[125,\"Georginio\",0],[223,\"Mateta\",0],[566,\"Horníček\",2]]],[\"Faaiz\",[[338,\"Ampadu\",0],[356,\"Virgil\",0],[384,\"Donnarumma\",3],[428,\"Cunha\",0]]],[\"Feroze\",[[64,\"Smith\",2],[526,\"Solanke\",2],[571,\"Tzolakis\",4],[599,\"Elvedi\",3]]],[\"Kumail\",[[31,\"Konsa\",0],[496,\"Kinsky\",10],[555,\"Silva\",2],[641,\"Ansah\",2]]],[\"Noman\",[[61,\"Truffert\",1],[152,\"Palestra\",0],[597,\"Suzuki\",8],[649,\"Fernandez-Pardo\",2]]],[\"Sheheryar\",[[194,\"Thomas-Asante\",4],[226,\"Pickford\",2],[445,\"Thiaw\",1],[580,\"Araujo\",0]]]]"
+    },
+    {
+      "season": "2026/2027",
+      "leagueCode": 25129,
+      "gw": 18,
+      "sourceKey": "20531823",
+      "lead": {
+        "headline": "Feroze passes Sheheryar twice in a single gameweek",
+        "description": "Sheheryar scored 52 and still had to give way to Feroze in both tables. Rogers, Elvedi and Kluivert supplied 44 between them as Feroze made it back-to-back weekly wins with 72. A 16-point deficit in Bracket 2 has become a four-point lead, 402 to 398, with two weeks to play. Overall, Feroze edged past Sheheryar by two points into second. Catching Kumail will take another 33 just to draw level."
+      },
+      "verdict": "A quick word for the recruitment departments. Noman got the week’s best deal with Soler for Palestra (+8). Danial’s Acheampong for O’Reilly and Kumail’s Murillo for Mykolenko shared last place at −5 apiece. Murillo’s one point stayed on Kumail’s bench.",
+      "reports": {
+        "Feroze": {
+          "headline": "Kluivert makes even an eight-point Anthony expendable",
+          "description": "Anthony scored eight. His replacement Kluivert managed 14 with a goal and an assist, all 14 counting towards Feroze’s 72. Add 16 from Rogers and 14 from Elvedi and Burp Cloth United have followed up last week’s 69 with an encore."
+        },
+        "Sheheryar": {
+          "headline": "Barnes scores twice and Sheheryar still sees double",
+          "description": "Two goals from Barnes earned 15 points and Tzolis chipped in ten. Yet Sheheryar’s 52 left him chasing the same man twice. He trails Feroze by four in Bracket 2 and by just two in the race for second overall."
+        },
+        "Kumail": {
+          "headline": "Rashford’s second instalment takes Kumail to 881",
+          "description": "Eleven points on arrival last week, another 14 from a goal and an assist this time. Rashford and Szoboszlai supplied 25 of Kumail’s 59 as the overall leader climbed to third in Bracket 2, 17 points off second."
+        },
+        "Babar": {
+          "headline": "Babar’s top scorer Justin watches from the bench",
+          "description": "Guéhi’s ten led Babar’s scoring XI, but Justin finished with 12 on the bench after substitutions, the league’s highest unused score. Babar’s 47 left Mazak United fourth in both tables, nine points behind Kumail in Bracket 2."
+        },
+        "Noman": {
+          "headline": "Wirtz does a third of the work, Soler wins the paperwork",
+          "description": "A goal and two assists brought Wirtz 16 of Noman’s 48. Soler supplied eight more against the departing Palestra’s zero, the best GW18 transfer comparison. Noman started level with Feroze overall and finished 24 points behind him in fifth."
+        },
+        "Danial": {
+          "headline": "Thiago 15, the rest of Danial’s XI 17",
+          "description": "One goal and two assists put Thiago within two points of matching his ten team-mates combined. Nobody else in Danial’s scoring XI managed more than three. The league’s lowest weekly score of 32 leaves him sixth overall and sixth in Bracket 2."
+        },
+        "Ammar": {
+          "headline": "Ammar borrows seventh back by a single point",
+          "description": "Marmoush scored for seven points, with Trafford and Muharemović adding six each. Ammar needed to beat Faaiz by three to reclaim seventh overall outright. The weekly scores came in at 40 and 37. That’ll do nicely."
+        },
+        "Faaiz": {
+          "headline": "Three goals and a one-point sting for Faaiz",
+          "description": "Hincapie, Kostoulas and Delap all scored, accounting for 23 of Faaiz’s 37 points. The overall table now reads Ammar 703, Faaiz 702. In Bracket 2 the order is reversed, with seventh-placed Faaiz a rather more comfortable 54 points clear of Ammar."
+        }
+      },
+      "journeyLead": {
+        "manager": "Feroze",
+        "headline": "Feroze hits 72 to snatch the bracket lead and go second overall"
+      },
+      "bracketEvidence": {
+        "number": 2,
+        "label": "GW 11–20",
+        "startGw": 11,
+        "endGw": 20,
+        "gw": 18,
+        "rows": [
+          {
+            "name": "Feroze",
+            "total": 402,
+            "weeklyPoints": 72,
+            "rank": 1,
+            "movement": 1
+          },
+          {
+            "name": "Sheheryar",
+            "total": 398,
+            "weeklyPoints": 52,
+            "rank": 2,
+            "movement": -1
+          },
+          {
+            "name": "Kumail",
+            "total": 381,
+            "weeklyPoints": 59,
+            "rank": 3,
+            "movement": 1
+          },
+          {
+            "name": "Babar",
+            "total": 372,
+            "weeklyPoints": 47,
+            "rank": 4,
+            "movement": -1
+          },
+          {
+            "name": "Noman",
+            "total": 354,
+            "weeklyPoints": 48,
+            "rank": 5,
+            "movement": 0
+          },
+          {
+            "name": "Danial",
+            "total": 323,
+            "weeklyPoints": 32,
+            "rank": 6,
+            "movement": 0
+          },
+          {
+            "name": "Faaiz",
+            "total": 294,
+            "weeklyPoints": 37,
+            "rank": 7,
+            "movement": 0
+          },
+          {
+            "name": "Ammar",
+            "total": 240,
+            "weeklyPoints": 40,
+            "rank": 8,
+            "movement": 0
+          }
+        ]
+      },
+      "benchEvidence": "[[\"Ammar\",[[12,\"Saka\",0],[201,\"Muñoz\",0],[412,\"Lammens\",6],[439,\"Šeško\",0]]],[\"Babar\",[[250,\"Leno\",2],[295,\"McBurnie\",0],[316,\"Emersonn\",1],[332,\"Justin\",12]]],[\"Danial\",[[10,\"White\",0],[223,\"Mateta\",0],[367,\"Gakpo\",0],[566,\"Horníček\",3]]],[\"Faaiz\",[[356,\"Virgil\",0],[384,\"Donnarumma\",0],[428,\"Cunha\",0],[534,\"Hume\",1]]],[\"Feroze\",[[64,\"Smith\",0],[82,\"Kelleher\",3],[136,\"Welbeck\",0],[391,\"Gvardiol\",0]]],[\"Kumail\",[[8,\"Calafiori\",0],[271,\"Muniz\",2],[472,\"Murillo\",1],[496,\"Kinsky\",3]]],[\"Noman\",[[61,\"Truffert\",0],[94,\"Schade\",5],[328,\"Struijk\",2],[597,\"Suzuki\",1]]],[\"Sheheryar\",[[194,\"Thomas-Asante\",2],[226,\"Pickford\",6],[445,\"Thiaw\",5],[580,\"Araujo\",2]]]]"
     }
   ]
 }
